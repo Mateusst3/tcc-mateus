@@ -1,0 +1,41 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.3.2'
+	id 'io.spring.dependency-management' version '1.1.5'
+}
+
+group = 'com.poker.tcc'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+
+	maven {
+		url "https://raw.githubusercontent.com/jacamo-lang/mvn-repo/master"
+	}
+
+	maven {
+		url "https://raw.githubusercontent.com/jason-lang/mvn-repo/master"
+	}
+}
+
+dependencies {
+
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	implementation('org.jacamo:jacamo:1.2.2') {
+		exclude group: 'org.gradle', module: 'gradle-tooling-api'
+		exclude group: 'org.slf4j', module: 'slf4j-nop'
+	}
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

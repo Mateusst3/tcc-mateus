@@ -1,0 +1,8 @@
+mas poker_ai {
+
+    agent advisorAgent {
+    }
+
+    asl-path: "src/main/resources/agt"
+
+}
