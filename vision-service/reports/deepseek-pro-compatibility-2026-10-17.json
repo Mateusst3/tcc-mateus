@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-10-17T17:31:30.287673+00:00",
+  "configured_model": "deepseek-v4-pro",
+  "scope": "Exploratory sample; partial references; no bounding-box/hero-role scoring",
+  "results": [
+    {
+      "id": "showdown",
+      "source": "https://commons.wikimedia.org/wiki/File:Texas_hold_%27em_showdown.jpg",
+      "status": 200,
+      "seconds": 6.09,
+      "response": {
+        "detection_id": "det_f195924ee64c42cf82f0398e03d9cdd7",
+        "model_version": "deepseek-v4-pro",
+        "image": {
+          "width": 4000,
+          "height": 1848,
+          "format": "JPEG"
+        },
+        "detections": [],
+        "table_context": {
+          "street": null,
+          "street_confidence": null,
+          "pot_size": null,
+          "pot_size_confidence": null,
+          "amount_to_call": null,
+          "amount_to_call_confidence": null
+        }
+      },
+      "reference_complete": true,
+      "correct_reference_cards": 0,
+      "reference_cards": 9,
+      "missing": [
+        [
+          "THREE",
+          "HEARTS"
+        ],
+        [
+          "JACK",
+          "DIAMONDS"
+        ],
+        [
+          "SIX",
+          "HEARTS"
+        ],
+        [
+          "EIGHT",
+          "CLUBS"
+        ],
+        [
+          "FIVE",
+          "SPADES"
+        ],
+        [
+          "ACE",
+          "SPADES"
+        ],
+        [
+          "KING",
+          "CLUBS"
+        ],
+        [
+          "FOUR",
+          "HEARTS"
+        ],
+        [
+          "SEVEN",
+          "DIAMONDS"
+        ]
+      ],
+      "extra_or_unverified": [],
+      "exact_cards": false,
+      "street_correct": false,
+      "unreadable_amounts_left_null": true
+    }
+  ]
+}

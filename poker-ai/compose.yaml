@@ -1,0 +1,32 @@
+name: poker-assist
+
+services:
+  poker-ai:
+    build:
+      context: .
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 45s
+    restart: unless-stopped
+
+  vision-service:
+    build:
+      context: ../vision-service
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ../vision-service/.env
+        required: false
+    volumes:
+      - ../vision-service/models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped

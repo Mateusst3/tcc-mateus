@@ -1,0 +1,181 @@
+\documentclass[12pt,openright,oneside,a4paper,chapter=TITLE,section=TITLE,english,brazil]{abntex2}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{lastpage}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{enumitem}
+\usepackage{amsmath}
+
+\graphicspath{{figuras/}}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{noitemsep,topsep=.5\baselineskip,leftmargin=1.25cm}
+\SingleSpacing
+
+% NBR 14724:2024 e orientacao BU/UFSC: 3 cm superior/esquerda,
+% 2 cm inferior/direita, corpo 12 e entrelinha 1,5.
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+
+\titulo{Sistema multiagente para reconhecimento de jogadas, auxílio estratégico e predição de movimentos em pôquer por meio de aplicativo móvel de realidade aumentada}
+\autor{Mateus Silva Teixeira}
+\local{Florianópolis}
+\data{2026}
+\instituicao{%
+  Universidade Federal de Santa Catarina
+  \par Centro Tecnológico
+  \par Departamento de Informática e Estatística
+  \par Bacharelado em Sistemas de Informação}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+\preambulo{Trabalho de Conclusão de Curso submetido ao curso de Sistemas de Informação do Centro Tecnológico da Universidade Federal de Santa Catarina como requisito parcial para a obtenção do título de Bacharel em Sistemas de Informação.}
+\orientador{Prof. Dr. Maicon Rafael Zatelli}
+
+\hypersetup{
+  pdftitle={\imprimirtitulo},
+  pdfauthor={\imprimirautor},
+  pdfsubject={Trabalho de Conclusão de Curso em Sistemas de Informação},
+  colorlinks=false,
+  pdfborder={0 0 0}
+}
+
+\renewcommand{\imprimircapa}{%
+  \begin{capa}
+    \begin{center}
+      \includegraphics[height=2cm]{figuras/imagem-1.png}
+      \par\vspace{.4cm}
+      {\normalsize\textbf{UNIVERSIDADE FEDERAL DE SANTA CATARINA}\par}
+      {\normalsize CENTRO TECNOLÓGICO\par}
+      {\normalsize DEPARTAMENTO DE INFORMÁTICA E ESTATÍSTICA\par}
+      {\normalsize BACHARELADO EM SISTEMAS DE INFORMAÇÃO\par}
+      \vfill
+      {\normalsize\imprimirautor\par}
+      \vfill
+      {\bfseries\normalsize\imprimirtitulo\par}
+      \vfill
+      {\normalsize\imprimirlocal\par}
+      {\normalsize\imprimirdata\par}
+    \end{center}
+  \end{capa}
+}
+
+% Paginação no canto superior direito, sem o rótulo "Capítulo" no cabeçalho.
+\makepagestyle{ufsc}
+\makeoddhead{ufsc}{}{}{\thepage}
+\makeevenhead{ufsc}{}{}{\thepage}
+\makeoddfoot{ufsc}{}{}{}
+\makeevenfoot{ufsc}{}{}{}
+\aliaspagestyle{chapter}{ufsc}
+
+\renewcommand{\ABNTEXchapterfont}{\bfseries\normalsize}
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize}
+\renewcommand{\ABNTEXsectionfont}{\bfseries\normalsize}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+\pretextual
+\imprimircapa
+\imprimirfolhaderosto*
+
+% Substitua os campos abaixo depois da defesa.
+\begin{folhadeaprovacao}
+  \begin{center}
+    {\ABNTEXchapterfont\large\imprimirautor}
+    \vspace*{1cm}
+
+    {\ABNTEXchapterfont\bfseries\imprimirtitulo}
+    \vspace*{1cm}
+
+    \hspace{.45\textwidth}
+    \begin{minipage}{.5\textwidth}
+      \SingleSpacing
+      \imprimirpreambulo
+    \end{minipage}
+    \vspace*{1cm}
+
+    Aprovado em: \rule{1cm}{.4pt} de \rule{3cm}{.4pt} de 2026.
+    \vfill
+
+    \assinatura{Prof. Dr. Maicon Rafael Zatelli\\Orientador\\Universidade Federal de Santa Catarina}
+    \assinatura{Nome do membro da banca\\Universidade ou instituição}
+    \assinatura{Nome do membro da banca\\Universidade ou instituição}
+    \vfill
+    {\imprimirlocal}
+  \end{center}
+\end{folhadeaprovacao}
+
+\begin{resumo}
+Este trabalho apresenta um protótipo móvel de apoio à decisão em partidas presenciais de \textit{poker}. O aplicativo, desenvolvido com Expo e React Native, captura ou seleciona uma fotografia e envia a imagem a um serviço de visão em Python e FastAPI. Após revisar as cartas e os demais dados reconhecidos, o usuário encaminha o estado da partida a uma API Spring Boot integrada a agentes Jason. Os agentes analisam o estado e retornam uma recomendação com justificativa. A identificação visual utiliza DeepSeek, enquanto a decisão de jogo permanece no sistema multiagente. O protótipo permite correção manual e não apresenta sobreposições em tempo real. A precisão do reconhecimento em condições variadas, a usabilidade no dispositivo e a qualidade estratégica das recomendações ainda exigem avaliação adicional.
+
+\vspace{\onelineskip}
+\noindent
+\textbf{Palavras-chave}: aplicações móveis; visão computacional; sistemas multiagentes; \textit{poker}; React Native.
+\end{resumo}
+
+\begin{resumo}[Abstract]
+\begin{otherlanguage*}{english}
+This work presents a mobile prototype to support decisions in in-person poker games. The application, built with Expo and React Native, captures or selects a photograph and sends it to a Python and FastAPI vision service. After reviewing the recognized cards and other data, the user submits the game state to a Spring Boot API integrated with Jason agents. The agents analyze the state and return a recommendation with an explanation. The vision service uses DeepSeek, while the multi-agent system makes the game decision. The prototype supports manual correction and does not provide real-time overlays. Recognition accuracy under varied conditions, usability on a physical device, and the strategic quality of recommendations require further evaluation.
+
+\vspace{\onelineskip}
+\noindent
+\textbf{Keywords}: mobile applications; computer vision; multi-agent systems; poker; React Native.
+\end{otherlanguage*}
+\end{resumo}
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+\textual
+\OnehalfSpacing
+\pagestyle{ufsc}
+\input{conteudo}
+
+\postextual
+\SingleSpacing
+\renewcommand{\bibname}{Referências}
+\chapter*{Referências}
+\addcontentsline{toc}{chapter}{Referências}
+\begin{flushleft}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+BORDINI, Rafael H.; HÜBNER, Jomi Fred; WOOLDRIDGE, Michael. \textbf{Programming Multi-Agent Systems in AgentSpeak using Jason}. Chichester: John Wiley \& Sons, 2007.
+
+BROWN, Noam; SANDHOLM, Tuomas. Superhuman AI for heads-up no-limit poker: Libratus beats top professionals. \textbf{Science}, v. 359, n. 6374, p. 418--424, 2018.
+
+CAMPBELL, Murray; HOANE JR., A. Joseph; HSU, Feng-hsiung. Deep Blue. \textbf{Artificial Intelligence}, v. 134, n. 1--2, p. 57--83, 2002.
+
+CHEN, Bill; ANKENMAN, Jerrod. \textbf{The Mathematics of Poker}. Pittsburgh: ConJelCo, 2006.
+
+GIL, Antonio Carlos. \textbf{Métodos e técnicas de pesquisa social}. 7. ed. São Paulo: Atlas, 2019.
+
+EXPO. \textbf{Expo documentation}. Disponível em: \url{https://docs.expo.dev/}. Acesso em: 16 set. 2026.
+
+FASTAPI. \textbf{FastAPI documentation}. Disponível em: \url{https://fastapi.tiangolo.com/}. Acesso em: 18 set. 2026.
+
+RAO, Anand S.; GEORGEFF, Michael P. BDI agents: from theory to practice. In: INTERNATIONAL CONFERENCE ON MULTI-AGENT SYSTEMS, 1., 1995, San Francisco. \textbf{Proceedings [...]}. Menlo Park: AAAI Press, 1995. p. 312--319.
+
+RUSSELL, Stuart; NORVIG, Peter. \textbf{Artificial Intelligence: A Modern Approach}. 3. ed. Upper Saddle River: Prentice Hall, 2010.
+
+SILVER, David et al. Mastering the game of Go with deep neural networks and tree search. \textbf{Nature}, v. 529, p. 484--489, 2016.
+
+SKLANSKY, David. \textbf{The Theory of Poker}. Henderson: Two Plus Two Publishing, 1999.
+
+META PLATFORMS. \textbf{React Native: learn once, write anywhere}. Disponível em: \url{https://reactnative.dev/}. Acesso em: 16 set. 2026.
+
+VON NEUMANN, John; MORGENSTERN, Oskar. \textbf{Theory of Games and Economic Behavior}. Princeton: Princeton University Press, 1944.
+
+WOOLDRIDGE, Michael. \textbf{An Introduction to MultiAgent Systems}. 2. ed. Chichester: John Wiley \& Sons, 2009.
+\end{flushleft}
+
+\end{document}

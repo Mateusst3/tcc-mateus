@@ -1,0 +1,52 @@
+[
+  {
+    "id": "multiplayer", "file": "multiplayer.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Poker-Texas-Holdem-multiplayer.jpg",
+    "author": "Nyks", "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Poker-Texas-Holdem-multiplayer.jpg",
+    "reference_complete": true,
+    "cards": [["KING", "DIAMONDS"], ["SIX", "SPADES"], ["ACE", "DIAMONDS"], ["TEN", "CLUBS"], ["SIX", "DIAMONDS"]],
+    "street": "RIVER",
+    "notes": "Scanned arrangement of real cards, not a candid game photograph. Five community cards; other cards face down."
+  },
+  {
+    "id": "showdown", "file": "showdown.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Texas_hold_%27em_showdown.jpg",
+    "author": "Tarlby", "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Texas_hold_%27em_showdown.jpg",
+    "reference_complete": true,
+    "cards": [["THREE", "HEARTS"], ["JACK", "DIAMONDS"], ["SIX", "HEARTS"], ["EIGHT", "CLUBS"], ["FIVE", "SPADES"], ["ACE", "SPADES"], ["KING", "CLUBS"], ["FOUR", "HEARTS"], ["SEVEN", "DIAMONDS"]],
+    "street": "RIVER",
+    "notes": "Five community cards and two revealed player hands. Hero identity cannot be determined from this photograph."
+  },
+  {
+    "id": "turn", "file": "turn.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Texas_Hold_%27em_Turn.jpg",
+    "author": "David Singleton", "license": "https://creativecommons.org/licenses/by/2.0/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Texas_Hold_%27em_Turn.jpg",
+    "reference_complete": true,
+    "cards": [["KING", "SPADES"], ["ACE", "SPADES"], ["FIVE", "CLUBS"]],
+    "street": null,
+    "notes": "Three readable community cards; another card is edge-on while being dealt. Street is deliberately not scored."
+  },
+  {
+    "id": "holdem", "file": "holdem.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Holdem.jpg",
+    "author": "Todd Klassy", "license": "https://creativecommons.org/licenses/by/2.5/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/1/14/Holdem.jpg",
+    "reference_complete": false,
+    "cards": [["FIVE", "SPADES"], ["FOUR", "SPADES"], ["ACE", "SPADES"], ["SEVEN", "DIAMONDS"]],
+    "street": "RIVER",
+    "notes": "Black and white, perspective and defocus. Fifth face-up court card is not confidently annotated; extra detections are unverified, not scored as false positives."
+  },
+  {
+    "id": "night", "file": "night.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Poker_Night_(4461228175).jpg",
+    "author": "Sharat Ganapati", "license": "https://creativecommons.org/licenses/by/2.0/",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/45/Poker_Night_%284461228175%29.jpg",
+    "reference_complete": false,
+    "cards": [["SIX", "CLUBS"], ["FIVE", "CLUBS"]],
+    "street": "FLOP",
+    "notes": "Low light and defocus. Only two cards confidently annotated; leftmost card excluded. Extra detections are unverified."
+  }
+]

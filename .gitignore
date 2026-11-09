@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# LaTeX build intermediates
+monografia-latex/*.aux
+monografia-latex/*.log
+monografia-latex/*.toc
+monografia-latex/*.out
+monografia-latex/*.fls
+monografia-latex/*.fdb_latexmk

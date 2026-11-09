@@ -1,0 +1,118 @@
+[
+  {
+    "id": "showdown",
+    "error": "O DeepSeek retornou uma leitura em formato inválido.",
+    "cause": "'NONE' is not a valid Rank",
+    "provider_response": [
+      {
+        "model": "deepseek-flash",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"cards\":[{\"rank\":\"THREE\",\"suit\":\"HEARTS\",\"confidence\":0.98,\"role\":\"UNKNOWN\",\"box\":{\"x\":0.115,\"y\":0.14,\"width\":0.08,\"height\":0.25}},{\"rank\":\"JACK\",\"suit\":\"DIAMONDS\",\"confidence\":0.98,\"role\":\"UNKNOWN\",\"box\":{\"x\":0.178,\"y\":0.12,\"width\":0.095,\"height\":0.265}},{\"rank\":\"SIX\",\"suit\":\"HEARTS\",\"confidence\":0.98,\"role\":\"UNKNOWN\",\"box\":{\"x\":0.66,\"y\":0.15,\"width\":0.08,\"height\":0.255}},{\"rank\":\"EIGHT\",\"suit\":\"CLUBS\",\"confidence\":0.98,\"role\":\"UNKNOWN\",\"box\":{\"x\":0.723,\"y\":0.17,\"width\":0.08,\"height\":0.225}},{\"rank\":\"FIVE\",\"suit\":\"SPADES\",\"confidence\":0.99,\"role\":\"COMMUNITY\",\"box\":{\"x\":0.304,\"y\":0.393,\"width\":0.073,\"height\":0.243}},{\"rank\":\"ACE\",\"suit\":\"SPADES\",\"confidence\":0.98,\"role\":\"COMMUNITY\",\"box\":{\"x\":0.385,\"y\":0.465,\"width\":0.073,\"height\":0.243}},{\"rank\":\"KING\",\"suit\":\"CLUBS\",\"confidence\":0.98,\"role\":\"COMMUNITY\",\"box\":{\"x\":0.456,\"y\":0.465,\"width\":0.076,\"height\":0.243}},{\"rank\":\"FOUR\",\"suit\":\"HEARTS\",\"confidence\":0.99,\"role\":\"COMMUNITY\",\"box\":{\"x\":0.537,\"y\":0.431,\"width\":0.071,\"height\":0.222}},{\"rank\":\"SEVEN\",\"suit\":\"DIAMONDS\",\"confidence\":0.99,\"role\":\"COMMUNITY\",\"box\":{\"x\":0.616,\"y\":0.431,\"width\":0.073,\"height\":0.222}},{\"rank\":null,\"suit\":null,\"confidence\":0.0,\"role\":\"UNKNOWN\",\"box\":{\"x\":0.715,\"y\":0.675,\"width\":0.068,\"height\":0.222}},{\"rank\":null,\"suit\":null,\"confidence\":0.0,\"role\":\"UNKNOWN\",\"box\":{\"x\":0.763,\"y\":0.686,\"width\":0.068,\"height\":0.222}},{\"rank\":null,\"suit\":null,\"confidence\":0.0,\"role\":\"UNKNOWN\",\"box\":{\"x\":0.811,\"y\":0.697,\"width\":0.068,\"height\":0.222}}],\"table_context\":{\"street\":\"RIVER\",\"street_confidence\":0.99,\"pot_size\":null,\"pot_size_confidence\":0.0,\"amount_to_call\":null,\"amount_to_call_confidence\":0.0}}"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1299,
+          "completion_tokens": 5139,
+          "total_tokens": 6438,
+          "prompt_tokens_details": {
+            "cached_tokens": 1152
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4494
+          },
+          "prompt_cache_hit_tokens": 1152,
+          "prompt_cache_miss_tokens": 147
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "turn",
+    "analysis": {
+      "detections": [
+        {
+          "rank": "JACK",
+          "suit": "SPADES",
+          "confidence": 0.8,
+          "box": {
+            "x": 0.505,
+            "y": 0.482,
+            "width": 0.177,
+            "height": 0.116
+          },
+          "role": "COMMUNITY"
+        },
+        {
+          "rank": "SEVEN",
+          "suit": "SPADES",
+          "confidence": 0.55,
+          "box": {
+            "x": 0.671,
+            "y": 0.475,
+            "width": 0.161,
+            "height": 0.105
+          },
+          "role": "COMMUNITY"
+        },
+        {
+          "rank": "TWO",
+          "suit": "SPADES",
+          "confidence": 0.6,
+          "box": {
+            "x": 0.812,
+            "y": 0.467,
+            "width": 0.177,
+            "height": 0.103
+          },
+          "role": "COMMUNITY"
+        }
+      ],
+      "table_context": {
+        "street": "FLOP",
+        "street_confidence": 0.95,
+        "pot_size": null,
+        "pot_size_confidence": null,
+        "amount_to_call": null,
+        "amount_to_call_confidence": null
+      }
+    },
+    "provider_response": [
+      {
+        "model": "deepseek-flash",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"cards\":[{\"rank\":\"JACK\",\"suit\":\"SPADES\",\"confidence\":0.8,\"role\":\"COMMUNITY\",\"box\":{\"x\":0.505,\"y\":0.482,\"width\":0.177,\"height\":0.116}},{\"rank\":\"SEVEN\",\"suit\":\"SPADES\",\"confidence\":0.55,\"role\":\"COMMUNITY\",\"box\":{\"x\":0.671,\"y\":0.475,\"width\":0.161,\"height\":0.105}},{\"rank\":\"TWO\",\"suit\":\"SPADES\",\"confidence\":0.6,\"role\":\"COMMUNITY\",\"box\":{\"x\":0.812,\"y\":0.467,\"width\":0.177,\"height\":0.103}}],\"table_context\":{\"street\":\"FLOP\",\"street_confidence\":0.95,\"pot_size\":null,\"pot_size_confidence\":null,\"amount_to_call\":null,\"amount_to_call_confidence\":null}}"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 585,
+          "completion_tokens": 5316,
+          "total_tokens": 5901,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 5116
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 201
+        },
+        "error": null
+      }
+    ]
+  }
+]

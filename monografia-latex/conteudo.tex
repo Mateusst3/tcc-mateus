@@ -1,0 +1,234 @@
+\chapter{Introdução}
+
+Interfaces móveis permitem acessar sistemas de apoio à decisão em dispositivos de uso cotidiano. Este trabalho investiga o uso de um aplicativo desenvolvido com Expo e React Native para registrar o estado de uma partida de \textit{poker} e apresentar uma recomendação ao jogador.
+
+O \textit{poker} é um jogo de informação incompleta: os participantes não conhecem, por exemplo, as cartas dos adversários. Suas decisões envolvem probabilidade, gestão de risco e interpretação das ações dos demais jogadores. O registro da partida em uma mesa física apresenta desafios diferentes daqueles encontrados no ambiente \textit{online}.
+
+O objetivo é desenvolver um protótipo que utilize fotografias para apoiar o registro da partida e apresente recomendações produzidas por um sistema multiagente. A contribuição da ferramenta para a qualidade das decisões e para a carga cognitiva do jogador ainda precisa ser avaliada com usuários.
+
+A lógica de decisão utiliza agentes Jason, interpretados em AgentSpeak e organizados segundo o modelo BDI (\textit{Belief-Desire-Intention}). Os agentes validam o estado recebido, analisam o histórico e as métricas disponíveis e produzem uma recomendação baseada em heurísticas.
+
+O projeto reúne desenvolvimento móvel, visão computacional e sistemas multiagentes. A separação entre esses componentes permite estudar a integração dos serviços e revisar as sugestões antes de atribuir qualidade estratégica a elas.
+
+O protótipo captura a imagem da mesa, solicita a identificação das cartas, submete o estado confirmado ao sistema multiagente e apresenta uma sugestão. Ele serve como base para investigar reconhecimento de cartas, usabilidade móvel e tomada de decisão em ambientes de incerteza.
+
+\chapter{Metodologia}
+
+Este capítulo descreve os procedimentos metodológicos adotados para a concepção, o desenvolvimento e a validação do sistema proposto. A abordagem detalha a classificação da pesquisa, as ferramentas de hardware e software utilizadas e as etapas do desenvolvimento do aplicativo móvel integrado ao sistema multiagente.
+
+\section{Classificação da pesquisa}
+
+Quanto à sua natureza, esta pesquisa classifica-se como aplicada. Segundo Gil (2019), a pesquisa aplicada busca gerar conhecimentos voltados a problemas práticos. Neste trabalho, o problema é o apoio à decisão em partidas presenciais de poker.
+
+Quanto aos objetivos, a pesquisa é caracterizada como exploratória. O caráter exploratório justifica-se pela necessidade de investigar a integração entre desenvolvimento móvel multiplataforma, visão computacional e Inteligência Artificial Distribuída, especialmente quanto à comunicação entre uma interface React Native, um serviço Python de identificação visual e agentes implementados em Jason. O trabalho envolve a avaliação de técnicas de interação, representação do estado da partida e processamento distribuído dos dados.
+
+Do ponto de vista da abordagem, o trabalho utiliza um método misto (qualitativo e quantitativo). A etapa de desenvolvimento e modelagem dos agentes segue uma abordagem qualitativa ao definir comportamentos e regras de inferência. A validação envolve aspectos quantitativos, como a precisão da identificação das cartas, a aferição das probabilidades calculadas, a latência dos serviços HTTP e o tempo decorrido entre a captura da imagem e a apresentação da recomendação no aplicativo.
+
+\section{Materiais e ferramentas}
+
+Para a execução do projeto, foi selecionado um conjunto de tecnologias compatíveis com os requisitos de portabilidade, manutenção e comunicação em rede de uma aplicação móvel multiplataforma.
+
+\subsection{Hardware}
+
+O aplicativo é destinado a smartphones Android ou iOS com câmera e acesso à rede. O aparelho captura ou seleciona uma fotografia, permite revisar o estado identificado e consulta as APIs. O uso em dispositivo físico ainda precisa ser validado.
+
+\subsection{Software e frameworks}
+
+Expo e React Native: conjunto adotado para implementar a interface móvel com uma base de código em TypeScript para Android e iOS. O Expo fornece ferramentas de desenvolvimento, módulos nativos e serviços de compilação, enquanto o React Native renderiza componentes por meio das interfaces nativas das plataformas.
+
+Expo Image Picker: módulo usado para abrir a câmera do sistema ou selecionar uma imagem da galeria. O aplicativo utiliza \textit{expo-image-manipulator} para preparar a fotografia antes do envio.
+
+Python e FastAPI: tecnologias adotadas no serviço independente de visão computacional. O Python permite integrar bibliotecas e modelos voltados ao processamento de imagens, enquanto o FastAPI disponibiliza endpoints HTTP tipados para receber as capturas e devolver as cartas detectadas, suas confianças e caixas delimitadoras normalizadas (FastAPI, 2026).
+
+Plataforma Jason: Interpretador para a linguagem AgentSpeak, utilizado para a implementação do Sistema Multiagente. O Jason, rodando sobre a máquina virtual Java, foi responsável por processar a lógica BDI (Belief-Desire-Intention), gerenciando as crenças e objetivos dos agentes estratégicos.
+
+Spring Boot e Java Development Kit (JDK 17): tecnologias utilizadas na API HTTP que recebe o estado estruturado e confirmado da partida, integra-se ao Jason e devolve a recomendação ao aplicativo. A API Java não processa imagens.
+
+Visual Studio Code e IntelliJ IDEA: ambientes de desenvolvimento utilizados para a codificação em TypeScript/React Native, Python e Java/AgentSpeak.
+
+\section{Modelagem do sistema multiagente}
+
+O estado da partida é representado por cartas, rodada, valores e histórico opcional. Os agentes recebem essas informações por meio da API e se comunicam para validar, analisar e produzir a recomendação.
+
+\section{Implementação e integração}
+
+A etapa de codificação foi subdividida em três frentes paralelas:
+
+\begin{itemize}
+
+\item Aplicativo móvel (Expo/React Native): captura ou seleção de fotografia, revisão das cartas, comunicação HTTP e apresentação da recomendação.
+
+\item Serviço de visão computacional (Python/FastAPI): recebimento e validação das imagens, execução do detector de cartas e devolução das classes, níveis de confiança e coordenadas normalizadas.
+
+\item Backend estratégico (Spring Boot e Jason): programação das regras lógicas dos agentes e disponibilização de uma API REST. Após a confirmação do usuário, o aplicativo envia o estado da mesa em JSON, e o backend devolve a ação recomendada e sua justificativa.
+
+\end{itemize}
+
+\section{Testes e refinamento}
+
+A fase final consiste na execução de testes unitários para validar os cálculos probabilísticos e o contrato do serviço de visão, testes de integração entre os três componentes e testes de usabilidade no dispositivo móvel. Partidas simuladas permitirão avaliar a precisão da identificação das cartas, a clareza da correção manual, a legibilidade das recomendações, a latência percebida e a calibração da ``agressividade'' das sugestões dadas pelos agentes.
+
+\chapter{Fundamentação teórica}
+
+Para o desenvolvimento de um sistema de suporte à decisão eficaz, é imprescindível compreender os fundamentos teóricos que regem o ambiente do problema. Este capítulo aborda os conceitos essenciais do poker, especificamente a modalidade Texas Hold'em, e sua relação com a Teoria dos Jogos e a análise probabilística.
+
+\section{O poker e a modalidade Texas Hold'em}
+
+O poker é uma família de jogos de cartas que combina elementos de aposta, estratégia e psicologia. Embora historicamente associado a jogos de azar, o poker é modernamente reconhecido como um ``jogo de habilidade'' (game of skill), onde a competência matemática e a leitura comportamental prevalecem sobre a sorte no longo prazo (Sklansky, 1999).
+
+Dentre as diversas variações, o Texas Hold'em consolidou-se como a modalidade mais popular e competitiva mundialmente. A dinâmica do jogo consiste na distribuição de duas cartas fechadas (hole cards) para cada jogador, seguidas pela abertura progressiva de cinco cartas comunitárias (community cards) no centro da mesa. O objetivo é formar a melhor mão de cinco cartas possível, combinando as cartas individuais com as comunitárias.
+
+A estrutura de uma mão de Texas Hold'em divide-se em quatro rodadas de apostas, que representam pontos críticos de tomada de decisão para o sistema proposto neste trabalho:
+
+\begin{itemize}
+
+\item Pré-Flop: Ocorre após a distribuição das cartas individuais, antes da abertura das cartas comunitárias. É o momento de avaliar a força inicial da mão.
+
+\item Flop: abertura das três primeiras cartas comunitárias, seguida de uma rodada de apostas.
+
+\item Turn: Abertura da quarta carta comunitária.
+
+\item River: Abertura da quinta e última carta comunitária, seguida pelo showdown (revelação das cartas), caso haja mais de um jogador ativo.
+
+\end{itemize}
+
+\section{O poker sob a ótica da teoria dos jogos}
+
+Do ponto de vista da Ciência da Computação e da Matemática, o poker difere fundamentalmente de jogos como Xadrez ou Go. Enquanto estes são classificados como jogos de informação perfeita (onde todo o estado do jogo é visível para ambos os jogadores), o poker é um jogo de informação incompleta.
+
+Segundo von Neumann e Morgenstern (1944), em sua obra seminal sobre Teoria dos Jogos, a informação incompleta introduz a incerteza não apenas sobre o resultado futuro (estocástica), mas sobre o estado atual do sistema. O jogador deve tomar decisões ótimas sem saber as cartas do oponente, baseando-se em distribuições de probabilidade e inferência bayesiana.
+
+Em um equilíbrio de Nash, nenhum jogador aumenta seu ganho esperado ao mudar unilateralmente de estratégia, mantendo fixas as estratégias dos demais. Esse conceito fundamenta pesquisas sobre estratégias próximas do equilíbrio; as heurísticas deste protótipo não calculam tal equilíbrio nem comprovam resistência à exploração.
+
+\section{Conceitos matemáticos fundamentais}
+
+Para que o Sistema Multiagente (SMA) proposto neste trabalho possa oferecer sugestões válidas, ele deve codificar conceitos matemáticos intrínsecos ao jogo profissional. Destacam-se três métricas principais:
+
+\subsection{Pot odds (chances do pote)}
+
+As Pot Odds representam a relação entre o tamanho atual do pote (valor total apostado) e o custo de uma chamada (call) para continuar na mão. Matematicamente, pode ser expresso pela equação:
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.48\textwidth]{figuras/imagem-2.png}
+\caption{Equação das pot odds}
+\fonte{Elaboração própria.}
+\end{figure}
+
+\textbf{Onde:}
+
+\begin{itemize}
+
+\item Podds: Pot Odds (em decimal ou porcentagem).
+
+\item Vcall: Valor que você precisa pagar (o \textit{Call}).
+
+\item Vpote: Valor que já está no pote antes do seu pagamento.
+
+\end{itemize}
+
+\subsection{Equity (equidade)}
+
+A equity representa a parcela esperada do pote no confronto, considerando vitórias e empates. Ela pode ser estimada por simulações de cartas ainda desconhecidas, de acordo com as hipóteses adotadas para as mãos adversárias.
+
+No protótipo, a estimativa é calculada quando o usuário confirma e envia o estado da partida. Ela depende da quantidade informada de adversários e não representa uma garantia de vitória.
+
+\subsection{Valor esperado (EV)}
+
+O Valor Esperado (Expected Value - EV) é o somatório de todos os resultados possíveis de uma jogada, ponderados pela sua probabilidade. A fórmula geral para uma decisão de aposta é:
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.58\textwidth]{figuras/imagem-3.png}
+\caption{Equação do valor esperado}
+\fonte{Elaboração própria.}
+\end{figure}
+
+\textbf{Onde:}
+
+\begin{itemize}
+
+\item EV: Valor Esperado.
+
+\item \%W: Probabilidade de vencer a mão (\textit{Equity}).
+
+\item \$W: Valor total que você ganhará se vencer.
+
+\item \%L: Probabilidade de perder a mão.
+
+\item \$L: Valor que você está investindo/arriscando na aposta.
+
+\end{itemize}
+
+O valor esperado é uma referência para analisar decisões. A política implementada usa heurísticas e métricas disponíveis, mas não calcula o EV completo de cada ação nem garante lucro a longo prazo.
+
+\section{Estado da arte: a evolução da IA em jogos}
+
+A utilização de jogos como ambiente de teste para Inteligência Artificial é uma prática consolidada na Ciência da Computação, servindo como um benchmark para medir o avanço da capacidade de processamento e de algoritmos de decisão. A evolução histórica pode ser dividida em duas eras distintas baseadas na natureza da informação disponível.
+
+\subsection{A era da informação perfeita: do xadrez ao Go}
+
+Os primeiros grandes marcos da IA ocorreram em jogos de informação perfeita, onde todo o estado do tabuleiro é visível para ambos os jogadores.
+
+O exemplo mais emblemático ocorreu em 1997, quando o supercomputador Deep Blue, desenvolvido pela IBM, derrotou o então campeão mundial de xadrez, Garry Kasparov. Embora Kasparov tenha vencido o primeiro confronto em 1996, a versão aprimorada de 1997 marcou a primeira vez que uma máquina venceu um campeão mundial em uma série de partidas sob regras de torneio oficiais (Campbell et al., 2002).
+
+A arquitetura do Deep Blue baseava-se fundamentalmente em \textit{força bruta} computacional e heurísticas manuais. O sistema utilizava algoritmos de busca Minimax com poda Alpha-Beta para analisar aproximadamente 200 milhões de posições por segundo, calculando desdobramentos futuros da árvore de jogo (game tree) com uma profundidade que superava a capacidade humana de previsão.
+
+Quase duas décadas depois, em 2016, a IA enfrentou um desafio de complexidade exponencialmente maior: o jogo Go. Devido ao número astronômico de possibilidades de movimentos no tabuleiro ($10^{170}$, superior ao número de átomos no universo observável), a força bruta do Deep Blue seria ineficaz. A solução veio com o AlphaGo, da DeepMind, que derrotou o campeão Lee Sedol por 4 a 1. Diferente de seu antecessor, o AlphaGo utilizou Aprendizado por Reforço Profundo (Deep Reinforcement Learning) e Árvores de Busca Monte Carlo (MCTS), permitindo que o sistema desenvolvesse ``intuição'' estratégica ao invés de apenas calcular todas as variantes (Silver et al., 2016).
+
+\subsection{A fronteira da informação incompleta: o desafio do poker}
+
+Os avanços no xadrez e no Go não significam que esses jogos tenham sido resolvidos. No poker, a busca por uma decisão também precisa considerar informações ocultas, como as cartas dos oponentes.
+
+Além disso, o poker envolve conceitos de blefe e engano, exigindo que o agente atue de forma estocástica (aleatória balanceada) para não se tornar previsível. O marco nesta área ocorreu com o desenvolvimento do Libratus (2017) e posteriormente do Pluribus (2019), desenvolvidos pela Carnegie Mellon University.
+
+O Libratus foi capaz de derrotar quatro dos melhores jogadores profissionais de Heads-Up No-Limit Texas Hold'em ao longo de 20 dias de competição. Sua arquitetura utilizou uma técnica inovadora chamada Counterfactual Regret Minimization (CFR - Minimização de Arrependimento Contrafactual). Em termos simplificados, o algoritmo aprende jogando trilhões de mãos contra si mesmo e, a cada erro, calcula ``o quanto se arrepende'' de não ter tomado outra ação, ajustando sua estratégia futura para minimizar esse arrependimento (Brown; Sandholm, 2018).
+
+O presente trabalho se inspira nessa evolução, mas adota uma abordagem distinta: em vez de buscar a criação de um ``oráculo'' invencível que exige supercomputadores, propõe-se a utilização de agentes BDI leves (Belief-Desire-Intention) para oferecer suporte tático acessível ao jogador por meio de um aplicativo móvel.
+
+\section{Aplicativo móvel com Expo e React Native}
+
+O React Native permite desenvolver interfaces para Android e iOS com componentes React. O Expo reúne ferramentas e módulos usados para acessar recursos do aparelho, incluindo a seleção e captura de imagens (Meta Platforms, 2026; Expo, 2026).
+
+O protótipo utiliza fotografias, sem visualização contínua ou sobreposição de elementos à mesa. A imagem é enviada ao serviço de visão; após a revisão pelo usuário, o estado estruturado é enviado à API estratégica. A separação permite evoluir o reconhecimento e as regras de decisão de forma independente.
+
+\chapter{Desenvolvimento do protótipo}
+
+\section{Arquitetura geral}
+
+O aplicativo captura ou seleciona uma fotografia e a envia ao serviço Python/FastAPI. O serviço devolve cartas e contexto identificados; o usuário pode corrigir a leitura antes de enviar o estado da partida à API Spring Boot. Esta encaminha a solicitação ao sistema multiagente e devolve a recomendação com sua justificativa.
+
+\section{Entrada e revisão dos dados}
+
+O aplicativo usa a câmera do sistema ou a galeria e converte a imagem para JPEG. A revisão permite corrigir cartas e informar rodada, pote, valor para pagar, adversários e histórico opcional. Cartas ausentes, duplicadas ou incompatíveis com a rodada impedem a confirmação.
+
+\section{Serviço de visão computacional}
+
+O endpoint de detecção recebe imagens JPEG, PNG ou WebP. O backend DeepSeek interpreta a imagem e retorna cartas, confiança, papel e, quando disponível, contexto e coordenadas normalizadas. Os backends \textit{noop} e ONNX também estão disponíveis; não há pesos próprios de detecção neste repositório. A confirmação manual é necessária porque o reconhecimento pode falhar.
+
+\section{Sistema multiagente}
+
+O sistema possui sete agentes: Proxy, Controller, Observer, History, Analyzer, Decision e Executor. Eles encaminham e validam a solicitação, resumem o histórico, analisam a mão e produzem a resposta. A análise inclui estimativa de equity por simulação quando a quantidade de adversários é informada e pot odds quando os valores necessários estão disponíveis. A decisão usa heurísticas e não constitui uma estratégia ótima comprovada.
+
+\section{Interface e limitações}
+
+A interface apresenta a leitura, as opções de correção, a recomendação e sua justificativa. Erros de leitura e rede são informados ao usuário. Não há captura contínua, rastreamento espacial ou sobreposição de cartas na imagem.
+
+\chapter{Conclusões e trabalhos futuros}
+
+O protótipo integra captura de fotografias, leitura visual, confirmação pelo usuário e recomendações de um sistema multiagente. Essa integração demonstra o fluxo entre os componentes, mas não comprova precisão suficiente em condições variadas nem melhora nas decisões dos jogadores. A avaliação com imagens revisadas e testes de uso permanece necessária.
+
+\section{Trabalhos futuros}
+
+As próximas etapas incluem:
+
+\begin{itemize}
+\item Avaliar a captura, as permissões e o envio de imagens em dispositivos físicos.
+\item Reunir e revisar um conjunto de fotografias representativas para medir precisão e latência do reconhecimento.
+\item Ampliar os cenários de teste e revisar a política de decisão, incluindo limitações de ranges, apostas e potes paralelos.
+\item Avaliar a usabilidade e a utilidade das recomendações com participantes, antes de propor conclusões sobre seu efeito nas decisões.
+\item Investigar sobreposições ou outras formas de interação como possíveis evoluções, caso voltem ao escopo.
+
+
+
+\end{itemize}

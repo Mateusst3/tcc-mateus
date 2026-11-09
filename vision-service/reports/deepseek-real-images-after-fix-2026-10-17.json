@@ -1,0 +1,284 @@
+{
+  "created_at": "2026-10-17T17:25:13.074183+00:00",
+  "configured_model": "deepseek-flash",
+  "scope": "Exploratory sample; partial references; no bounding-box/hero-role scoring",
+  "results": [
+    {
+      "id": "showdown",
+      "source": "https://commons.wikimedia.org/wiki/File:Texas_hold_%27em_showdown.jpg",
+      "status": 200,
+      "seconds": 20.65,
+      "response": {
+        "detection_id": "det_b8602ab00c7544e497c6a8fad38d0b35",
+        "model_version": "deepseek-flash",
+        "image": {
+          "width": 4000,
+          "height": 1848,
+          "format": "JPEG"
+        },
+        "detections": [
+          {
+            "rank": "THREE",
+            "suit": "HEARTS",
+            "confidence": 0.98,
+            "box": {
+              "x": 0.122,
+              "y": 0.156,
+              "width": 0.079,
+              "height": 0.234
+            },
+            "role": "UNKNOWN"
+          },
+          {
+            "rank": "JACK",
+            "suit": "DIAMONDS",
+            "confidence": 0.98,
+            "box": {
+              "x": 0.196,
+              "y": 0.13,
+              "width": 0.089,
+              "height": 0.24
+            },
+            "role": "UNKNOWN"
+          },
+          {
+            "rank": "SIX",
+            "suit": "HEARTS",
+            "confidence": 0.97,
+            "box": {
+              "x": 0.658,
+              "y": 0.14,
+              "width": 0.078,
+              "height": 0.211
+            },
+            "role": "UNKNOWN"
+          },
+          {
+            "rank": "EIGHT",
+            "suit": "CLUBS",
+            "confidence": 0.97,
+            "box": {
+              "x": 0.702,
+              "y": 0.168,
+              "width": 0.097,
+              "height": 0.227
+            },
+            "role": "UNKNOWN"
+          },
+          {
+            "rank": "FIVE",
+            "suit": "SPADES",
+            "confidence": 0.98,
+            "box": {
+              "x": 0.3,
+              "y": 0.402,
+              "width": 0.076,
+              "height": 0.218
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "ACE",
+            "suit": "SPADES",
+            "confidence": 0.98,
+            "box": {
+              "x": 0.38,
+              "y": 0.468,
+              "width": 0.079,
+              "height": 0.218
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "KING",
+            "suit": "CLUBS",
+            "confidence": 0.98,
+            "box": {
+              "x": 0.455,
+              "y": 0.472,
+              "width": 0.077,
+              "height": 0.214
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "FOUR",
+            "suit": "HEARTS",
+            "confidence": 0.98,
+            "box": {
+              "x": 0.532,
+              "y": 0.452,
+              "width": 0.074,
+              "height": 0.209
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "SEVEN",
+            "suit": "DIAMONDS",
+            "confidence": 0.98,
+            "box": {
+              "x": 0.607,
+              "y": 0.451,
+              "width": 0.072,
+              "height": 0.21
+            },
+            "role": "COMMUNITY"
+          }
+        ],
+        "table_context": {
+          "street": "RIVER",
+          "street_confidence": 0.98,
+          "pot_size": null,
+          "pot_size_confidence": null,
+          "amount_to_call": null,
+          "amount_to_call_confidence": null
+        }
+      },
+      "reference_complete": true,
+      "correct_reference_cards": 9,
+      "reference_cards": 9,
+      "missing": [],
+      "extra_or_unverified": [],
+      "exact_cards": true,
+      "street_correct": true,
+      "unreadable_amounts_left_null": true
+    },
+    {
+      "id": "turn",
+      "source": "https://commons.wikimedia.org/wiki/File:Texas_Hold_%27em_Turn.jpg",
+      "status": 200,
+      "seconds": 17.03,
+      "response": {
+        "detection_id": "det_965035425a3c49eba2b7de3b5a42f925",
+        "model_version": "deepseek-flash",
+        "image": {
+          "width": 800,
+          "height": 533,
+          "format": "JPEG"
+        },
+        "detections": [
+          {
+            "rank": "JACK",
+            "suit": "SPADES",
+            "confidence": 0.75,
+            "box": {
+              "x": 0.49,
+              "y": 0.47,
+              "width": 0.19,
+              "height": 0.11
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "EIGHT",
+            "suit": "CLUBS",
+            "confidence": 0.75,
+            "box": {
+              "x": 0.64,
+              "y": 0.46,
+              "width": 0.19,
+              "height": 0.1
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "NINE",
+            "suit": "CLUBS",
+            "confidence": 0.6,
+            "box": {
+              "x": 0.78,
+              "y": 0.45,
+              "width": 0.2,
+              "height": 0.1
+            },
+            "role": "COMMUNITY"
+          }
+        ],
+        "table_context": {
+          "street": "FLOP",
+          "street_confidence": 0.95,
+          "pot_size": null,
+          "pot_size_confidence": null,
+          "amount_to_call": null,
+          "amount_to_call_confidence": null
+        }
+      },
+      "reference_complete": true,
+      "correct_reference_cards": 0,
+      "reference_cards": 3,
+      "missing": [
+        [
+          "KING",
+          "SPADES"
+        ],
+        [
+          "ACE",
+          "SPADES"
+        ],
+        [
+          "FIVE",
+          "CLUBS"
+        ]
+      ],
+      "extra_or_unverified": [
+        [
+          "JACK",
+          "SPADES"
+        ],
+        [
+          "EIGHT",
+          "CLUBS"
+        ],
+        [
+          "NINE",
+          "CLUBS"
+        ]
+      ],
+      "exact_cards": false,
+      "street_correct": null,
+      "unreadable_amounts_left_null": true
+    },
+    {
+      "id": "night",
+      "source": "https://commons.wikimedia.org/wiki/File:Poker_Night_(4461228175).jpg",
+      "status": 200,
+      "seconds": 13.76,
+      "response": {
+        "detection_id": "det_331c9044579845ed8a422bbdac21831b",
+        "model_version": "deepseek-flash",
+        "image": {
+          "width": 1024,
+          "height": 683,
+          "format": "JPEG"
+        },
+        "detections": [],
+        "table_context": {
+          "street": "TURN",
+          "street_confidence": 0.7,
+          "pot_size": null,
+          "pot_size_confidence": null,
+          "amount_to_call": null,
+          "amount_to_call_confidence": null
+        }
+      },
+      "reference_complete": false,
+      "correct_reference_cards": 0,
+      "reference_cards": 2,
+      "missing": [
+        [
+          "SIX",
+          "CLUBS"
+        ],
+        [
+          "FIVE",
+          "CLUBS"
+        ]
+      ],
+      "extra_or_unverified": [],
+      "exact_cards": null,
+      "street_correct": false,
+      "unreadable_amounts_left_null": true
+    }
+  ]
+}

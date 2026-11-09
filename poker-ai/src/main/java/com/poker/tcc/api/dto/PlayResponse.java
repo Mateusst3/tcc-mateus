@@ -4,13 +4,19 @@ public class PlayResponse {
 
     private String action;
     private String reason;
+    private AnalysisResultDto analysis;
 
     public PlayResponse() {
     }
 
     public PlayResponse(String action, String reason) {
+        this(action, reason, null);
+    }
+
+    public PlayResponse(String action, String reason, AnalysisResultDto analysis) {
         this.action = action;
         this.reason = reason;
+        this.analysis = analysis;
     }
 
     public String getAction() {
@@ -28,4 +34,8 @@ public class PlayResponse {
     public void setReason(String reason) {
         this.reason = reason;
     }
+
+    public AnalysisResultDto getAnalysis() { return analysis; }
+
+    public void setAnalysis(AnalysisResultDto analysis) { this.analysis = analysis; }
 }

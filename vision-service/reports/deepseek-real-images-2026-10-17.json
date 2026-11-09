@@ -1,0 +1,252 @@
+{
+  "created_at": "2026-10-17T17:18:40.626795+00:00",
+  "configured_model": "deepseek-flash",
+  "scope": "Exploratory sample; partial references; no bounding-box/hero-role scoring",
+  "results": [
+    {
+      "id": "multiplayer",
+      "source": "https://commons.wikimedia.org/wiki/File:Poker-Texas-Holdem-multiplayer.jpg",
+      "status": 200,
+      "seconds": 16.92,
+      "response": {
+        "detection_id": "det_9ca6b186846d49d3886b5248728ceabf",
+        "model_version": "deepseek-flash",
+        "image": {
+          "width": 3000,
+          "height": 1902,
+          "format": "JPEG"
+        },
+        "detections": [
+          {
+            "rank": "KING",
+            "suit": "HEARTS",
+            "confidence": 0.9,
+            "box": {
+              "x": 0.228,
+              "y": 0.345,
+              "width": 0.1,
+              "height": 0.235
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "SIX",
+            "suit": "SPADES",
+            "confidence": 0.99,
+            "box": {
+              "x": 0.339,
+              "y": 0.345,
+              "width": 0.1,
+              "height": 0.235
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "ACE",
+            "suit": "DIAMONDS",
+            "confidence": 0.99,
+            "box": {
+              "x": 0.448,
+              "y": 0.345,
+              "width": 0.1,
+              "height": 0.235
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "TEN",
+            "suit": "CLUBS",
+            "confidence": 0.99,
+            "box": {
+              "x": 0.556,
+              "y": 0.345,
+              "width": 0.1,
+              "height": 0.235
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "SIX",
+            "suit": "DIAMONDS",
+            "confidence": 0.99,
+            "box": {
+              "x": 0.664,
+              "y": 0.345,
+              "width": 0.1,
+              "height": 0.235
+            },
+            "role": "COMMUNITY"
+          }
+        ],
+        "table_context": {
+          "street": "RIVER",
+          "street_confidence": 0.99,
+          "pot_size": null,
+          "pot_size_confidence": null,
+          "amount_to_call": null,
+          "amount_to_call_confidence": null
+        }
+      },
+      "reference_complete": true,
+      "correct_reference_cards": 4,
+      "reference_cards": 5,
+      "missing": [
+        [
+          "KING",
+          "DIAMONDS"
+        ]
+      ],
+      "extra_or_unverified": [
+        [
+          "KING",
+          "HEARTS"
+        ]
+      ],
+      "exact_cards": false,
+      "street_correct": true,
+      "unreadable_amounts_left_null": true
+    },
+    {
+      "id": "showdown",
+      "source": "https://commons.wikimedia.org/wiki/File:Texas_hold_%27em_showdown.jpg",
+      "status": 502,
+      "seconds": 19.52,
+      "response": {
+        "detail": "O DeepSeek retornou uma leitura em formato inválido."
+      }
+    },
+    {
+      "id": "turn",
+      "source": "https://commons.wikimedia.org/wiki/File:Texas_Hold_%27em_Turn.jpg",
+      "status": 502,
+      "seconds": 23.93,
+      "response": {
+        "detail": "O DeepSeek retornou uma leitura em formato inválido."
+      }
+    },
+    {
+      "id": "holdem",
+      "source": "https://commons.wikimedia.org/wiki/File:Holdem.jpg",
+      "status": 200,
+      "seconds": 26.68,
+      "response": {
+        "detection_id": "det_f0a14992891f4f99803315b09b7febec",
+        "model_version": "deepseek-flash",
+        "image": {
+          "width": 1024,
+          "height": 731,
+          "format": "JPEG"
+        },
+        "detections": [
+          {
+            "rank": "TEN",
+            "suit": "CLUBS",
+            "confidence": 0.55,
+            "box": {
+              "x": 0.086,
+              "y": 0.365,
+              "width": 0.168,
+              "height": 0.109
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "SIX",
+            "suit": "SPADES",
+            "confidence": 0.8,
+            "box": {
+              "x": 0.109,
+              "y": 0.455,
+              "width": 0.196,
+              "height": 0.109
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "FOUR",
+            "suit": "SPADES",
+            "confidence": 0.8,
+            "box": {
+              "x": 0.121,
+              "y": 0.534,
+              "width": 0.219,
+              "height": 0.109
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "ACE",
+            "suit": "SPADES",
+            "confidence": 0.95,
+            "box": {
+              "x": 0.14,
+              "y": 0.616,
+              "width": 0.242,
+              "height": 0.108
+            },
+            "role": "COMMUNITY"
+          },
+          {
+            "rank": "TEN",
+            "suit": "DIAMONDS",
+            "confidence": 0.8,
+            "box": {
+              "x": 0.199,
+              "y": 0.741,
+              "width": 0.261,
+              "height": 0.154
+            },
+            "role": "COMMUNITY"
+          }
+        ],
+        "table_context": {
+          "street": "RIVER",
+          "street_confidence": 0.95,
+          "pot_size": null,
+          "pot_size_confidence": null,
+          "amount_to_call": null,
+          "amount_to_call_confidence": null
+        }
+      },
+      "reference_complete": false,
+      "correct_reference_cards": 2,
+      "reference_cards": 4,
+      "missing": [
+        [
+          "FIVE",
+          "SPADES"
+        ],
+        [
+          "SEVEN",
+          "DIAMONDS"
+        ]
+      ],
+      "extra_or_unverified": [
+        [
+          "TEN",
+          "CLUBS"
+        ],
+        [
+          "SIX",
+          "SPADES"
+        ],
+        [
+          "TEN",
+          "DIAMONDS"
+        ]
+      ],
+      "exact_cards": null,
+      "street_correct": true,
+      "unreadable_amounts_left_null": true
+    },
+    {
+      "id": "night",
+      "source": "https://commons.wikimedia.org/wiki/File:Poker_Night_(4461228175).jpg",
+      "status": 502,
+      "seconds": 13.31,
+      "response": {
+        "detail": "O DeepSeek retornou uma leitura em formato inválido."
+      }
+    }
+  ]
+}

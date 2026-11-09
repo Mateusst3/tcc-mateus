@@ -1,0 +1,4 @@
+name: poker-assist
+
+include:
+  - ./poker-ai/compose.yaml
