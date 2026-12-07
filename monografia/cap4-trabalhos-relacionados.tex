@@ -8,9 +8,15 @@ Os trabalhos são apresentados individualmente em relação à proposta do Poker
 
 Zagre Junior (2022) apresenta o Kitsune AI, uma arquitetura voltada ao desenvolvimento de um agente capaz de interagir com jogos eletrônicos do Nintendo Entertainment System. Como estudo de caso, o autor utiliza o jogo \textit{Super Mario Bros.}, no qual o agente deve interpretar elementos do ambiente e executar ações para avançar no jogo.
 
-A arquitetura combina um agente baseado no modelo BDI com técnicas de aprendizado por reforço. O trabalho organiza a solução em módulos responsáveis pelo ambiente, pela obtenção de informações visuais e pelo agente. Com isso, as informações extraídas do jogo podem ser utilizadas no processo de decisão, enquanto diferentes algoritmos de aprendizado são experimentados na arquitetura. A Figura 6 sintetiza esse fluxo.
+A arquitetura combina um agente baseado no modelo BDI com técnicas de aprendizado por reforço. O trabalho organiza a solução em módulos responsáveis pelo ambiente, pela obtenção de informações visuais e pelo agente. Com isso, as informações extraídas do jogo podem ser utilizadas no processo de decisão, enquanto diferentes algoritmos de aprendizado são experimentados na arquitetura. A Figura~\ref{fig:6} sintetiza esse fluxo.
 
-%%FLOAT Figura 6
+\begin{figure}[htbp]
+\centering
+\caption{Fluxo conceitual do Kitsune AI}\label{fig:6}
+\includegraphics[width=0.9\textwidth,height=0.42\textheight,keepaspectratio]{figuras/fig06.png}
+\fonte{elaboração própria, com base em Zagre Junior (2022).}
+\end{figure}
+
 
 O Kitsune se aproxima da proposta deste trabalho por integrar percepção, representação do estado e raciocínio de um agente BDI. Em ambos os casos, as informações obtidas do ambiente são utilizadas para orientar ações relacionadas a um jogo. Entretanto, as finalidades são diferentes: no Kitsune, o agente atua diretamente em um jogo eletrônico e utiliza aprendizado para aperfeiçoar seu comportamento; no Poker Assist, os agentes produzem uma recomendação para o jogador, a partir de informações confirmadas por ele.
 
@@ -20,9 +26,15 @@ Outra diferença está nas características dos jogos. No pôquer, o sistema pre
 
 Montes et al. (2023) apresentam um modelo de agentes que combina teoria da mente e raciocínio abdutivo. O modelo permite que um agente considere a perspectiva de outro e formule explicações para ações observadas. Sua implementação utiliza a plataforma Jason, e sua avaliação é realizada no jogo de cartas Hanabi.
 
-Hanabi é um jogo cooperativo com informação imperfeita. Os participantes precisam tomar decisões sem conhecer integralmente as informações relevantes e podem utilizar as ações e comunicações dos demais para reduzir incertezas. No estudo, os autores avaliam o comportamento dos agentes por meio de métricas associadas à pontuação, à comunicação e à informação disponível durante o jogo. A Figura 7 representa, de forma simplificada, a ideia investigada.
+Hanabi é um jogo cooperativo com informação imperfeita. Os participantes precisam tomar decisões sem conhecer integralmente as informações relevantes e podem utilizar as ações e comunicações dos demais para reduzir incertezas. No estudo, os autores avaliam o comportamento dos agentes por meio de métricas associadas à pontuação, à comunicação e à informação disponível durante o jogo. A Figura~\ref{fig:7} representa, de forma simplificada, a ideia investigada.
 
-%%FLOAT Figura 7
+\begin{figure}[htbp]
+\centering
+\caption{Raciocínio sobre ações de outros agentes em Hanabi}\label{fig:7}
+\includegraphics[width=0.9\textwidth,height=0.42\textheight,keepaspectratio]{figuras/fig07.png}
+\fonte{elaboração própria, com base em Montes et al. (2023).}
+\end{figure}
+
 
 A relação com o Poker Assist está no uso de agentes programados com Jason em um jogo de cartas com informação imperfeita. Os dois trabalhos também envolvem agentes que precisam operar a partir de uma representação parcial do estado do jogo.
 
@@ -34,9 +46,15 @@ Esse trabalho é relevante para a pesquisa por demonstrar uma forma de aplicar e
 
 Hung, Moberly e Souliman (2024) apresentam um projeto que busca identificar o estado de uma partida presencial de pôquer a partir de vídeo. A solução reúne reconhecimento de cartas, identificação de ações, contagem de fichas, acompanhamento do estado do jogo e sugestão de jogadas por um componente estratégico.
 
-Para obter informações da mesa, os autores utilizam técnicas de visão computacional e definem regiões associadas às cartas comunitárias e às ações dos jogadores. As informações extraídas são encaminhadas a um componente que acompanha o estado da partida e produz sugestões com base em uma abordagem de resolução estratégica. A Figura 8 resume os componentes desse processo.
+Para obter informações da mesa, os autores utilizam técnicas de visão computacional e definem regiões associadas às cartas comunitárias e às ações dos jogadores. As informações extraídas são encaminhadas a um componente que acompanha o estado da partida e produz sugestões com base em uma abordagem de resolução estratégica. A Figura~\ref{fig:8} resume os componentes desse processo.
 
-%%FLOAT Figura 8
+\begin{figure}[htbp]
+\centering
+\caption{Fluxo conceitual do Poker Game State Detection}\label{fig:8}
+\includegraphics[width=0.9\textwidth,height=0.42\textheight,keepaspectratio]{figuras/fig08.png}
+\fonte{elaboração própria, com base em Hung, Moberly e Souliman (2024).}
+\end{figure}
+
 
 O trabalho possui uma finalidade próxima à do Poker Assist: obter informações de uma mesa física e utilizá-las para apoiar uma decisão de pôquer. As soluções diferem na forma de interação e no tratamento da decisão. O projeto de Hung, Moberly e Souliman utiliza vídeo contínuo e uma abordagem baseada em simulações e em um \textit{solver}. Já o protótipo deste trabalho utiliza fotografias, solicita a confirmação das informações pelo usuário e emprega um sistema multiagente com regras e métricas para produzir a recomendação.
 
@@ -44,14 +62,41 @@ Os autores relatam que um dos modelos apresentou resultados elevados no conjunto
 
 \section{Poker Vision}\label{sec:4-4}
 
-Martins, Reis e Teófilo (2011) apresentam uma abordagem de visão computacional para identificar cartas e contar fichas em um ambiente de pôquer. O trabalho utiliza imagens obtidas por uma webcam e emprega técnicas de processamento de imagem para localizar e identificar os elementos presentes na mesa.
+Martins, Reis e Teófilo (2011) apresentam uma abordagem de visão computacional para identificar cartas e contar fichas em um ambiente de pôquer. O trabalho utiliza imagens obtidas por uma \textit{webcam} e emprega técnicas de processamento de imagem para localizar e identificar os elementos presentes na mesa.
 
-Para o reconhecimento das cartas, a solução utiliza comparação com modelos previamente definidos. Para as fichas, os autores combinam segmentação por cor e detecção de formas circulares. A avaliação descreve condições como o posicionamento da câmera, a distância das cartas e a resolução utilizada, permitindo compreender em que contexto os resultados foram obtidos. A Figura 9 apresenta as duas frentes da leitura visual.
+Para o reconhecimento das cartas, a solução utiliza comparação com modelos previamente definidos. Para as fichas, os autores combinam segmentação por cor e detecção de formas circulares. A avaliação descreve condições como o posicionamento da câmera, a distância das cartas e a resolução utilizada, permitindo compreender em que contexto os resultados foram obtidos. A Figura~\ref{fig:9} apresenta as duas frentes da leitura visual.
 
-%%FLOAT Figura 9
+\begin{figure}[htbp]
+\centering
+\caption{Leitura de cartas e fichas no Poker Vision}\label{fig:9}
+\includegraphics[width=0.9\textwidth,height=0.42\textheight,keepaspectratio]{figuras/fig09.png}
+\fonte{elaboração própria, com base em Martins, Reis e Teófilo (2011).}
+\end{figure}
+
 
 O Poker Vision se relaciona à etapa de entrada de dados do Poker Assist, pois ambos precisam transformar informações visuais de uma mesa em dados que possam ser processados. A diferença é que o estudo de Martins, Reis e Teófilo se concentra na identificação visual, enquanto este trabalho utiliza um serviço de visão como parte de uma solução cujo foco é a análise realizada pelos agentes.
 
 A descrição das condições experimentais no Poker Vision também é relevante para a avaliação do protótipo. Aspectos como iluminação, distância e posicionamento da câmera podem afetar a leitura e devem ser considerados ao analisar os resultados obtidos.
 
-Os trabalhos apresentados abordam partes complementares do problema investigado. Kitsune AI e o estudo de agentes em Hanabi exemplificam o uso de agentes BDI em jogos, com ênfase, respectivamente, na integração com aprendizado e no raciocínio sobre outros agentes. Poker Game State Detection e Poker Vision concentram-se na obtenção de informações visuais de uma mesa física, ainda que o primeiro também inclua um componente de sugestão de jogadas. A proposta deste trabalho reúne a leitura de fotografias e a revisão dos dados pelo usuário com um sistema multiagente que analisa o estado confirmado e retorna uma sugestão acompanhada de justificativa.
+\section{Síntese comparativa}\label{sec:4-5}
+
+Os trabalhos apresentados abordam partes complementares do problema investigado. Kitsune AI e o estudo de agentes em Hanabi exemplificam o uso de agentes BDI em jogos, com ênfase, respectivamente, na integração com aprendizado e no raciocínio sobre outros agentes. Poker Game State Detection e Poker Vision concentram-se na obtenção de informações visuais de uma mesa física, ainda que o primeiro também inclua um componente de sugestão de jogadas. O Quadro~\ref{qua:5} resume as principais características de cada trabalho e posiciona a proposta deste trabalho em relação a eles.
+
+\begin{quadro}[htbp]
+\centering
+\caption{Síntese dos trabalhos relacionados e do Poker Assist}\label{qua:5}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.35cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Trabalho} & \textbf{Domínio} & \textbf{Obtenção do estado} & \textbf{Tomada de decisão} & \textbf{Agentes BDI (Jason)} & \textbf{Resultado entregue} \\ \hline
+Kitsune AI (ZAGRE JUNIOR, 2022) & Jogo eletrônico \textit{Super Mario Bros.} (NES) & Informações visuais extraídas do jogo & Agente BDI combinado com aprendizado por reforço & Sim & O agente executa as ações diretamente no jogo \\ \hline
+Montes et al. (2023) & Hanabi: cartas, cooperativo, informação imperfeita & Estado do jogo e ações e comunicações dos demais agentes & Teoria da mente e raciocínio abdutivo & Sim (Jason) & Agentes que jogam entre si, avaliados por pontuação e comunicação \\ \hline
+Hung, Moberly e Souliman (2024) & Pôquer em mesa física & Vídeo contínuo: cartas, ações e fichas & Simulações e \textit{solver} & Não & Estado da partida e sugestão de jogadas \\ \hline
+Martins, Reis e Teófilo (2011) & Pôquer em mesa física & Imagens de \textit{webcam}: comparação com modelos (cartas), cor e formas circulares (fichas) & Não abordada & Não & Identificação de cartas e contagem de fichas \\ \hline
+Poker Assist (este trabalho) & Texas Hold'em em mesa física & Fotografia lida por modelo multimodal, revisada e confirmada pelo usuário & Regras heurísticas com \textit{equity} por Monte Carlo e \textit{pot odds} & Sim (Jason/ JaCaMo) & Sugestão de ação com justificativa ao jogador \\ \hline
+\end{tabularx}
+\fonte{elaboração própria, com base em Zagre Junior (2022), Montes et al. (2023), Hung, Moberly e Souliman (2024) e Martins, Reis e Teófilo (2011).}
+\end{quadro}
+
+Como se observa no quadro, nenhum dos trabalhos analisados combina a obtenção do estado de uma mesa física de pôquer com um sistema de agentes BDI para a recomendação. Os trabalhos baseados em Jason ou em agentes BDI atuam em jogos nos quais o próprio agente é o jogador, enquanto os trabalhos voltados ao pôquer físico não empregam agentes BDI. A proposta deste trabalho reúne a leitura de fotografias e a revisão dos dados pelo usuário com um sistema multiagente que analisa o estado confirmado e retorna uma sugestão acompanhada de justificativa.

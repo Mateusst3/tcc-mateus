@@ -77,6 +77,9 @@
 \captionsetup[codigo]{font=small,labelsep=endash,justification=centering}
 \captionsetup[quadro]{font=small,labelsep=endash,justification=centering}
 
+% Espaço entre o conteúdo do float e a linha "Fonte" (comentário da banca)
+\renewcommand{\fonte}[1]{\par\vspace{6pt}{\small\centering Fonte: #1\par}}
+
 % ---------------- Listagens ----------------
 \definecolor{codegray}{gray}{0.45}
 \lstdefinestyle{tcc}{
@@ -195,8 +198,8 @@
 \pagestyle{simple}
 \OnehalfSpacing
 \input{cap1-introducao}
-\input{cap3-metodologia}
 \input{cap2-fundamentacao}
+\input{cap3-metodologia}
 \input{cap4-trabalhos-relacionados}
 \input{cap5-desenvolvimento}
 \input{cap6-resultados}
@@ -207,5 +210,9 @@
 \SingleSpacing
 \input{referencias}
 
+\begin{apendicesenv}
+\partapendices
+\input{apendice-codigo}
+\end{apendicesenv}
 
 \end{document}

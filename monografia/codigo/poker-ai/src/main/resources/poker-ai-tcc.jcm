@@ -1,0 +1,26 @@
+mas poker_ai {
+
+    agent proxyAgent {
+    }
+
+    agent controllerAgent {
+    }
+
+    agent observerAgent {
+    }
+
+    agent historyAgent {
+    }
+
+    agent analyzerAgent {
+    }
+
+    agent decisionAgent {
+    }
+
+    agent executorAgent {
+    }
+
+    asl-path: "src/main/resources/agt"
+
+}

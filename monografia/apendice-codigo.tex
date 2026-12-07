@@ -1,0 +1,22 @@
+\chapter{Código-fonte do protótipo}\label{ap:codigo}
+
+O código-fonte completo do Poker Assist está disponível no repositório \repourl{}, organizado em três diretórios: \nolinkurl{poker-indentifier-ai}, com o aplicativo móvel em Expo e React Native; \nolinkurl{vision-service}, com o serviço de visão computacional em Python e FastAPI; e \texttt{poker-ai}, com a API em Spring Boot e o sistema multiagente em Jason. Este apêndice reproduz integralmente os arquivos centrais do sistema multiagente, da análise probabilística e do serviço de visão, além do módulo de comunicação do aplicativo. A numeração das linhas corresponde à dos arquivos no repositório e é a mesma utilizada nas referências feitas ao longo do texto. Os demais arquivos, incluindo a interface do aplicativo, os testes automatizados e os programas de validação, podem ser consultados no repositório.
+
+\newcommand{\apfile}[2]{\section{#1}\noindent Arquivo: \nolinkurl{#2}\par\lstinputlisting[firstnumber=1]{\codepath/#2}}
+\lstset{style=tcc,frame=none,basicstyle=\ttfamily\scriptsize}
+
+\apfile{Configuração do sistema multiagente}{poker-ai/src/main/resources/poker-ai-tcc.jcm}
+\apfile{Agente Proxy}{poker-ai/src/main/resources/agt/proxyAgent.asl}
+\apfile{Agente Controller}{poker-ai/src/main/resources/agt/controllerAgent.asl}
+\apfile{Agente Observer}{poker-ai/src/main/resources/agt/observerAgent.asl}
+\apfile{Agente History}{poker-ai/src/main/resources/agt/historyAgent.asl}
+\apfile{Agente Analyzer}{poker-ai/src/main/resources/agt/analyzerAgent.asl}
+\apfile{Agente Decision}{poker-ai/src/main/resources/agt/decisionAgent.asl}
+\apfile{Agente Executor}{poker-ai/src/main/resources/agt/executorAgent.asl}
+\apfile{Inicialização do JaCaMo}{poker-ai/src/main/java/com/poker/tcc/mas/JacamoService.java}
+\apfile{Integração entre a API e os agentes}{poker-ai/src/main/java/com/poker/tcc/mas/MasRequestGateway.java}
+\apfile{Ação interna do Analyzer}{poker-ai/src/main/java/com/poker/tcc/mas/analyzer/analyze.java}
+\apfile{Análise da mão e estimativa de \textit{equity}}{poker-ai/src/main/java/com/poker/tcc/mas/analyzer/PokerAnalyzer.java}
+\apfile{\textit{Endpoint} de detecção de cartas}{vision-service/app/api/detections.py}
+\apfile{Leitura de imagens com DeepSeek}{vision-service/app/detectors/deepseek.py}
+\apfile{Comunicação do aplicativo com os serviços}{poker-indentifier-ai/src/features/poker/api.ts}

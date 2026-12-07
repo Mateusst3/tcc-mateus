@@ -6,7 +6,7 @@ Este trabalho investiga como um sistema multiagente pode analisar o estado de um
 
 Para permitir a interação com o sistema, foi desenvolvido um protótipo móvel que captura ou seleciona uma fotografia e solicita a identificação visual das informações. O usuário pode revisar e corrigir a leitura antes de enviar o estado confirmado para análise; a sugestão retornada é apresentada no aplicativo. A separação entre interface, serviço de visão e sistema multiagente permite examinar o processamento e as respostas dos agentes sem presumir a qualidade estratégica das recomendações.
 
-A avaliação apresentada concentra-se nas respostas do sistema em cenários selecionados, na comparação da estimativa de equity com uma referência independente e em uma demonstração pontual do fluxo no Android. A precisão do reconhecimento visual em condições variadas, a usabilidade e a utilidade estratégica das sugestões permanecem como questões para avaliação futura.
+A avaliação apresentada concentra-se nas respostas do sistema em cenários selecionados, na comparação da estimativa de \textit{equity} com uma referência independente e em uma demonstração pontual do fluxo no Android. A precisão do reconhecimento visual em condições variadas, a usabilidade e a utilidade estratégica das sugestões permanecem como questões para avaliação futura.
 
 \section{Problema de pesquisa}\label{sec:1-1}
 
@@ -20,19 +20,24 @@ Desenvolver um sistema multiagente implementado em Jason, no contexto da platafo
 
 \section{Objetivos específicos}\label{sec:1-3}
 
-Para alcançar o objetivo geral, são definidos os seguintes objetivos específicos:
+Para alcançar o objetivo geral, foram definidos objetivos específicos que se encadeiam ao longo do trabalho. Inicialmente, busca-se identificar e representar as informações relevantes de uma partida de Texas Hold'em para o apoio à decisão, incluindo as cartas conhecidas, a rodada, o contexto de apostas e o histórico disponível. A partir dessa representação, pretende-se modelar um sistema multiagente baseado na arquitetura BDI, definindo as responsabilidades dos agentes, os objetivos que perseguem e as informações trocadas entre eles, e implementá-lo em AgentSpeak, com execução em Jason e integração pela plataforma JaCaMo, de modo que analise o estado confirmado da partida e produza uma recomendação acompanhada de justificativa.
 
-\begin{itemize}
-  \item Identificar e representar as informações relevantes de uma partida de Texas Hold'em para o apoio à decisão, incluindo cartas conhecidas, rodada, contexto de apostas e histórico disponível.
-  \item Modelar um sistema multiagente baseado na arquitetura BDI, definindo as responsabilidades dos agentes, os objetivos que perseguem e as informações trocadas entre eles.
-  \item Implementar o sistema multiagente em AgentSpeak, com execução em Jason e integração pela plataforma JaCaMo, para analisar o estado confirmado da partida e produzir uma recomendação acompanhada de justificativa.
-  \item Integrar o sistema multiagente aos demais componentes do protótipo, permitindo a captura ou seleção de uma fotografia, a revisão das informações pelo usuário e a apresentação da recomendação no aplicativo móvel.
-  \item Examinar o processamento e as recomendações em cenários selecionados de Texas Hold'em, considerando as responsabilidades dos agentes e os limites das evidências obtidas.
-  \item Comparar as estimativas de equity produzidas pelo sistema com uma referência obtida por enumeração independente em cenários selecionados.
-\end{itemize}
+Em seguida, o sistema multiagente deve ser integrado aos demais componentes do protótipo, permitindo a captura ou a seleção de uma fotografia, a revisão das informações pelo usuário e a apresentação da recomendação no aplicativo móvel. Por fim, pretende-se examinar o processamento e as recomendações em cenários selecionados de Texas Hold'em, considerando as responsabilidades dos agentes e os limites das evidências obtidas, e comparar as estimativas de \textit{equity} produzidas pelo sistema com uma referência obtida por enumeração independente em cenários selecionados.
 
 \section{Delimitação do escopo}\label{sec:1-4}
 
 O trabalho concentra-se na análise do estado da partida e nas recomendações dos agentes. O aplicativo e o serviço de visão utilizam fotografias para apoiar a entrada de dados; o usuário revisa e confirma a leitura antes do envio.
 
 O protótipo não apresenta sobreposições em tempo real. Suas recomendações são heurísticas, sem garantia de estratégia ótima ou lucro. A avaliação dos agentes com estados confirmados é distinta da avaliação do reconhecimento visual.
+
+\section{Classificação da pesquisa}\label{sec:2-1}
+
+Quanto à sua natureza, esta pesquisa classifica-se como aplicada. Segundo Gil (2019), a pesquisa aplicada busca gerar conhecimentos voltados a problemas práticos. Neste trabalho, o problema é o apoio à decisão em partidas presenciais de pôquer.
+
+Quanto aos objetivos, a pesquisa é caracterizada como exploratória. O caráter exploratório justifica-se pela necessidade de investigar a integração entre desenvolvimento móvel multiplataforma, visão computacional e Inteligência Artificial Distribuída, especialmente quanto à comunicação entre uma interface React Native, um serviço Python de identificação visual e agentes implementados em Jason. O trabalho envolve a avaliação de técnicas de interação, de representação do estado da partida e de processamento distribuído dos dados.
+
+Do ponto de vista da abordagem, o trabalho combina análise qualitativa e quantitativa. A modelagem e a análise dos planos e das responsabilidades dos agentes são examinadas qualitativamente, enquanto a avaliação quantitativa compara estimativas de \textit{equity} com resultados de enumeração independente em cenários selecionados. A precisão da identificação das cartas, a latência dos serviços e a experiência de uso em dispositivo físico não foram medidas nesta avaliação.
+
+\section{Organização do trabalho}\label{sec:1-6}
+
+Além desta introdução, o trabalho está organizado em seis capítulos. O Capítulo~\ref{sec:3} apresenta a fundamentação teórica, abordando o Texas Hold'em, os conceitos matemáticos e as técnicas de resolução de jogos de informação imperfeita, os sistemas multiagentes e as tecnologias empregadas. O Capítulo~\ref{sec:2} descreve a metodologia adotada no desenvolvimento e na avaliação do protótipo, e o Capítulo~\ref{sec:4} discute trabalhos relacionados. O desenvolvimento do protótipo é detalhado no Capítulo~\ref{sec:5}, e os resultados obtidos são apresentados e discutidos no Capítulo~\ref{sec:6}. Por fim, o Capítulo~\ref{sec:7} apresenta as conclusões e os trabalhos futuros. O código-fonte do protótipo está disponível no repositório \repourl{} e seus principais arquivos são reproduzidos no Apêndice~\ref{ap:codigo}.

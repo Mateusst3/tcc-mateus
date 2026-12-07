@@ -1,29 +1,38 @@
 \chapter{Fundamentação teórica}\label{sec:3}
 
-Para compreender o funcionamento do sistema multiagente proposto, é necessário apresentar os fundamentos teóricos que caracterizam o problema e as técnicas utilizadas. O capítulo aborda o Texas Hold'em, a teoria dos jogos e a análise probabilística, além de sistemas multiagentes, AgentSpeak, Jason e tecnologias utilizadas na interação móvel e na leitura visual.
+Para compreender o funcionamento do sistema multiagente proposto, é necessário apresentar os fundamentos teóricos que caracterizam o problema e as técnicas utilizadas. O capítulo aborda o Texas Hold'em, a teoria dos jogos, a análise probabilística e o método de Monte Carlo, as técnicas empregadas na resolução de jogos de informação imperfeita, além de sistemas multiagentes, AgentSpeak, Jason e tecnologias utilizadas na interação móvel e na leitura visual.
 
 \section{O pôquer e a modalidade Texas Hold'em}\label{sec:3-1}
 
-O pôquer é uma família de jogos de cartas que combina elementos de aposta, estratégia e psicologia. Embora historicamente associado a jogos de azar, o pôquer é modernamente reconhecido como um ``jogo de habilidade'' (game of skill), onde a competência matemática e a leitura comportamental prevalecem sobre a sorte no longo prazo (SKLANSKY, 1999).
+O pôquer é uma família de jogos de cartas que combina elementos de aposta, estratégia e psicologia. Embora historicamente associado a jogos de azar, o pôquer é modernamente reconhecido como um ``jogo de habilidade'' (\textit{game of skill}), em que a competência matemática e a leitura comportamental prevalecem sobre a sorte no longo prazo (SKLANSKY, 1999).
 
-Dentre as diversas variações, o Texas Hold'em consolidou-se como a modalidade mais popular e competitiva mundialmente. A dinâmica do jogo consiste na distribuição de duas cartas fechadas (hole cards) para cada jogador, seguidas pela abertura progressiva de cinco cartas comunitárias (community cards) no centro da mesa. O objetivo é formar a melhor mão de cinco cartas possível, combinando as cartas individuais com as comunitárias.
+Dentre as diversas variações, o Texas Hold'em consolidou-se como a modalidade mais popular e competitiva mundialmente. A dinâmica do jogo consiste na distribuição de duas cartas fechadas (\textit{hole cards}) para cada jogador, seguidas pela abertura progressiva de cinco cartas comunitárias (\textit{community cards}) no centro da mesa. O objetivo é formar a melhor mão de cinco cartas possível, combinando as cartas individuais com as comunitárias.
 
-A estrutura de uma mão de Texas Hold'em divide-se em quatro rodadas de apostas, que representam pontos críticos de tomada de decisão para o sistema proposto neste trabalho:
-
-\begin{itemize}
-  \item Pré-flop: ocorre após a distribuição das cartas individuais, antes da abertura das cartas comunitárias. É o momento de avaliar a força inicial da mão.
-  \item Flop: abertura das três primeiras cartas comunitárias, seguida de uma rodada de apostas.
-  \item Turn: abertura da quarta carta comunitária.
-  \item River: abertura da quinta e última carta comunitária, seguida pelo showdown (revelação das cartas), caso haja mais de um jogador ativo.
-\end{itemize}
+A estrutura de uma mão de Texas Hold'em divide-se em quatro rodadas de apostas, que representam pontos críticos de tomada de decisão para o sistema proposto neste trabalho. O \textit{pré-flop} ocorre após a distribuição das cartas individuais e antes da abertura das cartas comunitárias, sendo o momento de avaliar a força inicial da mão. No \textit{flop}, são abertas as três primeiras cartas comunitárias, seguidas de uma nova rodada de apostas; no \textit{turn}, abre-se a quarta carta comunitária; e, no \textit{river}, a quinta e última. Se, ao final das apostas do \textit{river}, houver mais de um jogador ativo, ocorre o \textit{showdown}, isto é, a revelação das cartas para definir o vencedor do pote.
 
 \subsection{Apostas, ações e posição}\label{sec:3-1-1}
 
 Antes da distribuição das cartas, dois jogadores normalmente realizam apostas obrigatórias chamadas \textit{small blind} e \textit{big blind}. Elas contribuem para o pote e iniciam as apostas da mão; em geral, o \textit{big blind} é o dobro do \textit{small blind}. O pote reúne as fichas disputadas pelos jogadores. A ordem de ação depende da posição em relação ao botão do distribuidor e da rodada de apostas (SKLANSKY, 1999).
 
-Durante uma rodada, as ações disponíveis dependem das apostas anteriores e das regras da partida. O Quadro 1 apresenta as ações relevantes para a leitura deste trabalho.
+Durante uma rodada, as ações disponíveis dependem das apostas anteriores e das regras da partida. O Quadro~\ref{qua:1} apresenta as ações relevantes para a leitura deste trabalho.
 
-%%FLOAT Quadro 1
+\begin{quadro}[htbp]
+\centering
+\caption{Ações em uma rodada de apostas}\label{qua:1}
+\small
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Ação} & \textbf{Descrição} \\ \hline
+\textit{Fold} & Desistir da mão e abandonar a disputa pelo pote. \\ \hline
+\textit{Check} & Passar a vez sem apostar, quando não há aposta a igualar. \\ \hline
+\textit{Bet} & Fazer uma aposta quando ainda não há aposta a igualar na rodada. \\ \hline
+\textit{Call} & Igualar o valor necessário para continuar na mão. \\ \hline
+\textit{Raise} & Aumentar a aposta existente, sujeito às regras e aos limites da partida. \\ \hline
+\textit{All-in} & Colocar todas as fichas disponíveis em jogo; pode ocorrer como pagamento, aposta ou aumento, conforme o contexto. \\ \hline
+\end{tabularx}
+\fonte{elaboração própria, com base em Sklansky (1999).}
+\end{quadro}
+
 
 A posição indica a ordem em que os jogadores agem em relação aos demais. Agir depois de um adversário permite observar sua ação antes de decidir, embora não revele suas cartas. No protótipo, a posição não é fornecida como entrada para as regras de decisão; portanto, essa informação não é incorporada à recomendação.
 
@@ -31,15 +40,21 @@ Neste trabalho, o termo \textit{hero} identifica o jogador cuja situação está
 
 \subsection{Hierarquia das mãos}\label{sec:3-1-2}
 
-No Texas Hold'em, a mão final é a melhor combinação de cinco cartas formada entre as duas cartas individuais e as cinco comunitárias. O jogador pode utilizar as duas cartas individuais, apenas uma ou nenhuma delas. A Figura 3 apresenta as categorias em ordem decrescente de força, com um exemplo para cada uma (SKLANSKY, 1999).
+No Texas Hold'em, a mão final é a melhor combinação de cinco cartas formada entre as duas cartas individuais e as cinco comunitárias. O jogador pode utilizar as duas cartas individuais, apenas uma ou nenhuma delas. A Figura~\ref{fig:3} apresenta as categorias em ordem decrescente de força, com um exemplo para cada uma (SKLANSKY, 1999).
 
-%%FLOAT Figura 3
+\begin{figure}[htbp]
+\centering
+\caption{Hierarquia das mãos no Texas Hold'em}\label{fig:3}
+\includegraphics[width=0.85\textwidth,height=0.42\textheight,keepaspectratio]{figuras/fig03-hierarquia.png}
+\fonte{PokerStars ([s.d.]).}
+\end{figure}
+
 
 O \textit{royal flush} é a sequência de dez a ás do mesmo naipe, caso particular mais alto do \textit{straight flush}, que reúne cinco cartas consecutivas do mesmo naipe. A quadra contém quatro cartas de mesmo valor; o \textit{full house}, uma trinca e um par. O \textit{flush} reúne cinco cartas do mesmo naipe, e a sequência, cinco valores consecutivos de naipes que não formem um \textit{flush}. O ás pode iniciar uma sequência baixa (ás, dois, três, quatro e cinco) ou encerrar a mais alta.
 
 A trinca possui três cartas de mesmo valor; dois pares e um par contêm, respectivamente, dois e um conjunto de duas cartas de mesmo valor. Quando não há nenhuma dessas combinações, considera-se a carta alta. Nas categorias inferiores, as demais cartas completam a mão de cinco cartas. Na figura, os nomes das categorias são apresentados em inglês; suas definições em português são descritas neste texto.
 
-Entre mãos da mesma categoria, os valores das cartas relevantes e, quando necessário, das cartas restantes (\textit{kickers}) determinam o desempate. Se as melhores mãos de cinco cartas forem equivalentes, ocorre empate e o pote é dividido. Esse caso é considerado no cálculo de equity apresentado neste trabalho.
+Entre mãos da mesma categoria, os valores das cartas relevantes e, quando necessário, das cartas restantes (\textit{kickers}) determinam o desempate. Se as melhores mãos de cinco cartas forem equivalentes, ocorre empate e o pote é dividido. Esse caso é considerado no cálculo de \textit{equity} apresentado neste trabalho.
 
 \section{O pôquer sob a ótica da teoria dos jogos}\label{sec:3-2}
 
@@ -47,47 +62,66 @@ Do ponto de vista da Ciência da Computação e da Matemática, o pôquer difere
 
 Em uma partida de pôquer, as cartas ocultas dos adversários introduzem incerteza sobre informações relevantes para a decisão. O jogador pode considerar diferentes combinações de cartas adversárias e atribuir probabilidades a elas a partir das informações disponíveis, sem que isso garanta uma decisão ótima.
 
-Em um equilíbrio de Nash, nenhum jogador aumenta seu ganho esperado ao mudar unilateralmente de estratégia, mantendo fixas as estratégias dos demais. Esse conceito fundamenta pesquisas sobre estratégias próximas do equilíbrio; as heurísticas deste protótipo não calculam tal equilíbrio nem comprovam resistência à exploração.
+Em um equilíbrio de Nash, nenhum jogador aumenta seu ganho esperado ao mudar unilateralmente de estratégia, mantendo fixas as estratégias dos demais (NASH, 1951). Esse conceito fundamenta pesquisas sobre estratégias próximas do equilíbrio, cujas principais técnicas de cálculo são apresentadas na Seção~\ref{sec:3-res}; as heurísticas deste protótipo não calculam tal equilíbrio nem comprovam resistência à exploração.
 
 \section{Conceitos matemáticos fundamentais}\label{sec:3-3}
 
-A análise de uma situação de pôquer pode utilizar conceitos matemáticos para relacionar os valores em disputa e os possíveis resultados. A seguir são apresentados pot odds, equity e valor esperado; o protótipo usa os dois primeiros quando disponíveis, mas não calcula o valor esperado completo das ações.
+A análise de uma situação de pôquer pode utilizar conceitos matemáticos para relacionar os valores em disputa e os possíveis resultados. A seguir são apresentados as \textit{pot odds}, a \textit{equity}, o método de Monte Carlo, utilizado para estimá-la, e o valor esperado; o protótipo usa as duas primeiras métricas quando disponíveis, mas não calcula o valor esperado completo das ações.
 
-\subsection{Pot odds (chances do pote)}\label{sec:3-3-1}
+\subsection{\textit{Pot odds} (chances do pote)}\label{sec:3-3-1}
 
-As pot odds relacionam o valor necessário para pagar ao pote total após esse pagamento. Para o pote atual P e o valor adicional a pagar C, calculam-se por: C pot odds =P + C .(3.1)
+As \textit{pot odds} relacionam o valor necessário para pagar ao pote total após esse pagamento. Para o pote atual $P$ e o valor adicional a pagar $C$, calculam-se por:
+\begin{equation}
+\text{\textit{pot odds}} = \frac{C}{P + C}. \label{eq:potodds}
+\end{equation}
 
-O pote P inclui as apostas já realizadas, inclusive a aposta adversária, e C representa o valor adicional a pagar.
+O pote $P$ inclui as apostas já realizadas, inclusive a aposta adversária, e $C$ representa o valor adicional a pagar.
 
-\subsection{Equity (equidade)}\label{sec:3-3-2}
+\subsection{\textit{Equity} (equidade)}\label{sec:3-3-2}
 
-A equity representa a parcela esperada do pote no confronto, considerando vitórias e empates. Ela pode ser estimada por simulações de cartas ainda desconhecidas, de acordo com as hipóteses adotadas para as mãos adversárias. A simulação Monte Carlo utiliza amostras aleatórias de cenários possíveis para aproximar uma grandeza de interesse (METROPOLIS; ULAM, 1949).
+A \textit{equity} representa a parcela esperada do pote no confronto, considerando vitórias e empates. Ela pode ser calculada exatamente, pela enumeração de todas as combinações de cartas desconhecidas, ou estimada por simulações dessas cartas, de acordo com as hipóteses adotadas para as mãos adversárias. A estimativa por simulação utiliza o método de Monte Carlo, apresentado na Seção~\ref{sec:3-3-mc}.
 
 No protótipo, a estimativa é calculada após o envio do estado confirmado quando a quantidade de adversários é informada e as condições para a simulação são atendidas. Ela não representa uma garantia de vitória.
 
-Uma faixa de mãos, ou \textit{range}, representa um conjunto de combinações que um adversário pode possuir. As combinações podem receber pesos distintos conforme as hipóteses sobre suas ações. No protótipo, esses pesos são heurísticos e podem depender do histórico informado; eles não comprovam quais cartas o adversário possui. Quando não há histórico, a comparação de equity apresentada na avaliação utiliza distribuição uniforme das combinações disponíveis.
+Uma faixa de mãos, ou \textit{range}, representa um conjunto de combinações que um adversário pode possuir. As combinações podem receber pesos distintos conforme as hipóteses sobre suas ações. No protótipo, esses pesos são heurísticos e podem depender do histórico informado; eles não comprovam quais cartas o adversário possui. Quando não há histórico, a comparação de \textit{equity} apresentada na avaliação utiliza distribuição uniforme das combinações disponíveis.
 
-Por exemplo, com 100 fichas no pote, incluindo a aposta adversária e antes do pagamento do jogador, e 20 fichas a pagar, as pot odds são 20/(100+20), aproximadamente 16,67\%. Se a equity estimada for 30\%, ela supera esse limiar. Essa comparação é uma referência simplificada para pagar: seu significado depende das hipóteses sobre as mãos adversárias e os resultados futuros, e não determina por si só a melhor ação em todas as situações. No protótipo, os planos aplicam ainda uma margem de cinco pontos percentuais quando suas condições de ajuste são atendidas.
+Por exemplo, com 100 fichas no pote, incluindo a aposta adversária e antes do pagamento do jogador, e 20 fichas a pagar, as \textit{pot odds} são $20/(100+20)$, aproximadamente 16,67\%. Se a equity estimada for 30\%, ela supera esse limiar. Essa comparação é uma referência simplificada para pagar: seu significado depende das hipóteses sobre as mãos adversárias e os resultados futuros, e não determina por si só a melhor ação em todas as situações. No protótipo, os planos aplicam ainda uma margem de cinco pontos percentuais quando suas condições de ajuste são atendidas.
+
+\subsection{Método de Monte Carlo}\label{sec:3-3-mc}
+
+O método de Monte Carlo reúne técnicas que aproximam grandezas numéricas por meio de amostragem aleatória. Em sua formulação original, Metropolis e Ulam (1949) propuseram substituir o tratamento analítico de problemas com um número muito grande de combinações possíveis pela observação estatística de experimentos simulados. A ideia central consiste em expressar a grandeza de interesse como o valor esperado de uma variável aleatória e estimá-lo pela média de amostras independentes dessa variável (ROBERT; CASELLA, 2004).
+
+Seja $X$ uma variável aleatória com valor esperado $\mu = \mathbb{E}[X]$ e variância $\sigma^2$ finita. Dadas $N$ amostras independentes $x_1, \dots, x_N$ de $X$, o estimador de Monte Carlo é a média amostral
+\begin{equation}
+\hat{\mu}_N = \frac{1}{N}\sum_{i=1}^{N} x_i. \label{eq:mc}
+\end{equation}
+Pela lei dos grandes números, $\hat{\mu}_N$ converge para $\mu$ à medida que $N$ cresce; pelo teorema central do limite, o erro da estimativa tem distribuição aproximadamente normal, com desvio padrão, denominado erro padrão, igual a $\sigma/\sqrt{N}$ (ROBERT; CASELLA, 2004). Assim, reduzir o erro pela metade exige quadruplicar o número de amostras, independentemente da quantidade de variáveis envolvidas no problema. Essa propriedade torna o método adequado a situações em que a enumeração completa dos casos é custosa, mas a simulação de um caso individual é simples.
+
+No pôquer, a \textit{equity} de uma mão pode ser interpretada como o valor esperado da parcela do pote obtida pelo jogador, considerando a distribuição das cartas desconhecidas. Em vez de enumerar todas as combinações de cartas adversárias e de cartas comunitárias futuras, sorteiam-se cenários compatíveis com as cartas conhecidas, avalia-se o resultado de cada confronto e calcula-se a média das parcelas obtidas. Billings et al. (2002) descrevem o uso de simulações desse tipo no programa Poki, em que mãos adversárias e cartas futuras são amostradas, com probabilidades ponderadas por um modelo dos oponentes, para estimar o valor das ações disponíveis.
+
+Como a parcela do jogador em cada cenário pertence ao intervalo $[0,1]$, sua variância é de, no máximo, $1/4$, de modo que o erro padrão da estimativa é limitado por $\sqrt{0{,}25/N}$. Com $N = 5.000$ amostras, quantidade utilizada pelo protótipo, esse limite corresponde a aproximadamente 0,71 ponto percentual. A forma como o método é aplicado no protótipo é descrita na Seção~\ref{sec:5-5-1}.
 
 \subsection{Valor esperado (EV)}\label{sec:3-3-3}
 
-O Valor Esperado (Expected Value - EV) é o somatório de todos os resultados possíveis de uma jogada, ponderados pela sua probabilidade. Para uma situação simplificada com apenas vitória e derrota, a expressão pode ser escrita como: EV = pvGv −pdLd,(3.2)
-
-em que pv e pd são as probabilidades de vitória e derrota, respectivamente; Gv é o ganho líquido em caso de vitória e Ld é a perda líquida em caso de derrota, ambos medidos a partir do estado anterior à decisão.
+O Valor Esperado (Expected Value - EV) é o somatório de todos os resultados possíveis de uma jogada, ponderados pela sua probabilidade. Para uma situação simplificada com apenas vitória e derrota, a expressão pode ser escrita como:
+\begin{equation}
+EV = p_v G_v - p_d L_d, \label{eq:ev}
+\end{equation}
+em que $p_v$ e $p_d$ são as probabilidades de vitória e derrota, respectivamente; $G_v$ é o ganho líquido em caso de vitória e $L_d$ é a perda líquida em caso de derrota, ambos medidos a partir do estado anterior à decisão.
 
 Essa expressão simplificada pressupõe apenas vitória e derrota; se houver empate com resultado líquido diferente de zero, é necessário incluir sua probabilidade e seu resultado. Em situações com apostas futuras ou outros desfechos, esses resultados também precisam ser considerados. O valor esperado é uma referência para analisar decisões. A política implementada usa heurísticas e métricas disponíveis, mas não calcula o EV completo de cada ação nem garante lucro a longo prazo.
 
 \section{Estado da arte: a evolução da IA em jogos}\label{sec:3-4}
 
-A utilização de jogos como ambiente de teste para Inteligência Artificial é uma prática consolidada na Ciência da Computação, servindo como um benchmark para medir o avanço da capacidade de processamento e de algoritmos de decisão. A evolução histórica pode ser dividida em duas eras distintas baseadas na natureza da informação disponível.
+A utilização de jogos como ambiente de teste para Inteligência Artificial é uma prática consolidada na Ciência da Computação, servindo como um \textit{benchmark} para medir o avanço da capacidade de processamento e de algoritmos de decisão. A evolução histórica pode ser dividida em duas eras distintas baseadas na natureza da informação disponível.
 
 \subsection{A era da informação perfeita: do xadrez ao Go}\label{sec:3-4-1}
 
-Os primeiros grandes marcos da IA ocorreram em jogos de informação perfeita, onde todo o estado do tabuleiro é visível para ambos os jogadores.
+Os primeiros grandes marcos da IA ocorreram em jogos de informação perfeita, em que todo o estado do tabuleiro é visível para ambos os jogadores.
 
 O exemplo mais emblemático ocorreu em 1997, quando o supercomputador Deep Blue, desenvolvido pela IBM, derrotou o então campeão mundial de xadrez, Garry Kasparov. Embora Kasparov tenha vencido o primeiro confronto em 1996, a versão aprimorada de 1997 marcou a primeira vez que uma máquina venceu um campeão mundial em uma série de partidas sob regras de torneio oficiais (CAMPBELL et al., 2002).
 
-A arquitetura do Deep Blue baseava-se fundamentalmente em \textit{força bruta} computacional e heurísticas manuais. O sistema utilizava algoritmos de busca Minimax com poda Alpha-Beta para analisar aproximadamente 200 milhões de posições por segundo, calculando desdobramentos futuros da árvore de jogo (game tree) com uma profundidade que superava a capacidade humana de previsão.
+A arquitetura do Deep Blue baseava-se fundamentalmente em \textit{força bruta} computacional e heurísticas manuais. O sistema utilizava algoritmos de busca Minimax com poda Alpha-Beta para analisar aproximadamente 200 milhões de posições por segundo, calculando desdobramentos futuros da árvore de jogo (\textit{game tree}) com uma profundidade que superava a capacidade humana de previsão.
 
 O jogo Go apresenta um espaço de busca muito amplo, tornando inviável a busca exaustiva das sequências de jogadas. Para enfrentar esse desafio, o AlphaGo combinou redes neurais profundas com busca em árvore e simulações Monte Carlo. As redes foram treinadas por meio de aprendizado supervisionado a partir de partidas humanas e de aprendizado por reforço em partidas contra versões do próprio sistema (SILVER et al., 2016). Em março de 2016, o AlphaGo derrotou o jogador profissional Lee Sedol por 4 a 1 (SILVER, 2016).
 
@@ -97,9 +131,45 @@ Os avanços no xadrez e no Go não significam que esses jogos tenham sido resolv
 
 Além disso, estratégias de pôquer podem combinar ações de forma probabilística para reduzir a previsibilidade diante de adversários. Entre os avanços na área estão o Libratus e, posteriormente, o Pluribus (BROWN; SANDHOLM, 2018; BROWN; SANDHOLM, 2019).
 
-O Libratus superou quatro jogadores profissionais em uma competição de HeadsUp No-Limit Texas Hold'em. Sua estratégia combinou uma estratégia inicial calculada com uma variante de minimização de arrependimento contrafactual (CFR) e o refinamento de estratégias para situações alcançadas durante a partida. O CFR ajusta iterativamente a estratégia com base nos ganhos contrafactuais das ações disponíveis, sem exigir que cada ajuste corresponda a um erro observado em uma mão real (BROWN; SANDHOLM, 2018).
+O Libratus superou quatro jogadores profissionais em uma competição de \textit{Heads-Up} \textit{No-Limit} Texas Hold'em. Sua estratégia combinou uma estratégia inicial calculada com uma variante de minimização de arrependimento contrafactual (CFR) e o refinamento de estratégias para situações alcançadas durante a partida. O CFR ajusta iterativamente a estratégia com base nos ganhos contrafactuais das ações disponíveis, sem exigir que cada ajuste corresponda a um erro observado em uma mão real (BROWN; SANDHOLM, 2018).
 
-O presente trabalho se inspira nessa evolução, mas adota uma abordagem distinta: em vez de buscar a criação de um ``oráculo'' invencível que exige supercomputadores, propõe-se a utilização de agentes BDI leves (Belief-Desire-Intention) para oferecer suporte tático acessível ao jogador por meio de um aplicativo móvel.
+O presente trabalho se inspira nessa evolução, mas adota uma abordagem distinta: em vez de buscar a criação de um ``oráculo'' invencível que exige supercomputadores, propõe-se a utilização de agentes BDI (\textit{Belief-Desire-Intention}) que aplicam regras simples para oferecer suporte tático acessível ao jogador por meio de um aplicativo móvel.
+
+\section{Técnicas para a resolução de jogos de informação imperfeita}\label{sec:3-res}
+
+Na teoria dos jogos, resolver um jogo de dois jogadores de soma zero significa calcular um equilíbrio de Nash, isto é, um par de estratégias em que nenhum jogador pode aumentar seu ganho esperado mudando apenas a própria estratégia. Os sistemas que alcançaram desempenho de alto nível no pôquer, mencionados na seção anterior, não calculam esse equilíbrio diretamente sobre o jogo completo, que é grande demais para isso. Eles combinam uma representação adequada do jogo, a redução de seu tamanho por abstração, algoritmos iterativos que aproximam o equilíbrio e a resolução de partes do jogo, os subjogos, à medida que a partida avança. Esta seção apresenta essas técnicas. Elas não são implementadas no protótipo, mas indicam o que seria necessário para aproximar suas recomendações de estratégias de equilíbrio, possibilidade discutida nos trabalhos futuros (Seção~\ref{sec:7-1}).
+
+\subsection{Forma extensiva e conjuntos de informação}\label{sec:3-res-1}
+
+Jogos sequenciais podem ser representados na forma extensiva, por uma árvore em que cada nó corresponde a um histórico de ações, incluindo as ações do acaso, como a distribuição das cartas, e em que as folhas registram os ganhos de cada jogador. Em jogos de informação imperfeita, os nós que um jogador não consegue distinguir, como históricos que diferem apenas nas cartas privadas do adversário, são agrupados em conjuntos de informação. A estratégia do jogador deve atribuir a mesma distribuição de probabilidade às ações em todos os nós de um mesmo conjunto, já que ele não sabe em qual deles se encontra (KOLLER; PFEFFER, 1995; ZINKEVICH et al., 2007). No Texas Hold'em, um conjunto de informação reúne todos os estados compatíveis com as cartas do jogador, as cartas comunitárias e a sequência de apostas observada.
+
+Koller e Pfeffer (1995) mostram que jogos de dois jogadores de soma zero representados dessa forma podem ser resolvidos por programação linear, utilizando a chamada forma sequencial, com custo polinomial no tamanho da árvore. Ainda assim, o tamanho da árvore do pôquer impede essa solução direta: mesmo a variante de duas pessoas com apostas limitadas (\textit{heads-up limit hold'em}), a menor disputada competitivamente por humanos, possui cerca de $3{,}16 \times 10^{17}$ estados e $3{,}19 \times 10^{14}$ conjuntos de informação (BOWLING et al., 2015). Na variante sem limite de apostas, o número de ações possíveis em cada decisão torna o jogo ainda maior.
+
+\subsection{Abstração}\label{sec:3-res-2}
+
+Para tornar o problema tratável, é comum construir uma abstração, isto é, um jogo menor que agrupa situações estrategicamente semelhantes, como mãos de força equivalente (abstração de informação) ou valores de aposta próximos (abstração de ações). A abstração é resolvida, e sua estratégia é utilizada no jogo original. Gilpin e Sandholm (2007) apresentam o algoritmo GameShrink, que identifica isomorfismos entre situações do jogo e o reduz sem perda, de modo que os equilíbrios da abstração correspondam a equilíbrios do jogo original; com ele, os autores resolveram uma variante reduzida de pôquer com cerca de 3,1 bilhões de nós. Abstrações com perda permitem reduções muito maiores, mas a estratégia resultante pode ser explorada em situações que a abstração não diferencia. Quando o adversário executa uma ação que não existe na abstração, como uma aposta de valor não previsto, é necessário mapeá-la para uma ação próxima ou recalcular a estratégia, problema tratado pelas técnicas de resolução de subjogos (BROWN; SANDHOLM, 2017).
+
+\subsection{Minimização de arrependimento contrafactual}\label{sec:3-res-3}
+
+A minimização de arrependimento contrafactual (\textit{Counterfactual Regret Minimization}, CFR), proposta por Zinkevich et al. (2007), é um algoritmo iterativo para aproximar equilíbrios de Nash em jogos extensivos de informação imperfeita. A cada iteração, o algoritmo percorre a árvore do jogo e calcula, para cada conjunto de informação $I$ e cada ação $a$, o arrependimento contrafactual: quanto o jogador teria ganho a mais se tivesse escolhido $a$ sempre que alcançasse $I$, considerando a probabilidade de os demais jogadores e o acaso conduzirem a esse conjunto. Sendo $R_i^{T,+}(I,a)$ o arrependimento acumulado positivo após $T$ iterações, a estratégia da iteração seguinte é obtida por correspondência de arrependimento (\textit{regret matching}):
+\begin{equation}
+\sigma_i^{T+1}(I)(a) = \frac{R_i^{T,+}(I,a)}{\sum_{b \in A(I)} R_i^{T,+}(I,b)}, \label{eq:cfr}
+\end{equation}
+em que $A(I)$ é o conjunto de ações disponíveis em $I$; quando o denominador é zero, as ações recebem probabilidades iguais (ZINKEVICH et al., 2007). Os autores mostram que o arrependimento total do jogador é limitado pela soma dos arrependimentos contrafactuais de seus conjuntos de informação e que, em jogos de dois jogadores de soma zero, a estratégia média obtida quando o algoritmo joga contra si mesmo converge para um equilíbrio de Nash. Com essa técnica, resolveram abstrações do Texas Hold'em com limite de apostas com até $10^{12}$ estados.
+
+O custo de percorrer toda a árvore a cada iteração motivou variantes baseadas em amostragem. Lanctot et al. (2009) propõem a família de algoritmos MCCFR (\textit{Monte Carlo Counterfactual Regret Minimization}), que, em cada iteração, amostram apenas parte da árvore, por exemplo um único resultado do acaso e das ações (\textit{outcome sampling}) ou as ações dos demais jogadores (\textit{external sampling}). As atualizações coincidem, em valor esperado, com as do CFR, e o menor custo de cada iteração pode levar a uma convergência muito mais rápida na prática. Outra variante, o CFR+, restringe os arrependimentos acumulados a valores não negativos e foi empregada por Bowling et al. (2015) para resolver essencialmente o \textit{heads-up limit hold'em}, obtendo uma estratégia cuja explorabilidade é pequena o suficiente para não ser distinguida estatisticamente do equilíbrio em uma vida inteira de jogo humano.
+
+\subsection{Resolução de subjogos}\label{sec:3-res-4}
+
+Em jogos de informação perfeita, um subjogo, isto é, a parte da árvore a partir de um determinado estado, pode ser resolvido de forma independente do restante do jogo. Em jogos de informação imperfeita, isso não é possível: a estratégia ótima em um subjogo depende das estratégias adotadas em partes do jogo que não foram alcançadas, pois elas determinam quais mãos o adversário pode ter ao chegar àquele ponto (BROWN; SANDHOLM, 2017). As técnicas de resolução de subjogos lidam com essa dificuldade calculando, inicialmente, uma estratégia aproximada para o jogo inteiro, a estratégia base (\textit{blueprint}), e refinando-a durante a partida apenas no subjogo efetivamente alcançado, com uma abstração mais detalhada.
+
+Burch, Johanson e Bowling (2014) apresentam uma decomposição que permite resolver subjogos separadamente, com garantia de limite para o erro em relação ao equilíbrio, reduzindo a memória necessária. Brown e Sandholm (2017) introduzem a resolução segura e aninhada de subjogos (\textit{safe and nested subgame solving}): o refinamento é calculado de modo a não tornar a estratégia mais explorável que a estratégia base, e o procedimento é repetido à medida que a partida avança e sempre que o adversário executa uma ação fora da abstração. Essas técnicas foram um componente central do Libratus (BROWN; SANDHOLM, 2018). O DeepStack segue uma abordagem semelhante, recalculando a estratégia a cada decisão apenas para o estado público atual, com uma busca de profundidade limitada em que redes neurais profundas, treinadas previamente, estimam o valor das situações nas quais a busca é interrompida; em um estudo com 44.000 mãos, o sistema derrotou jogadores profissionais de \textit{heads-up no-limit} Texas Hold'em com significância estatística (MORAVČÍK et al., 2017). O Pluribus estendeu a ideia ao jogo com seis participantes, combinando uma estratégia base calculada por uma variante de MCCFR com busca de profundidade limitada durante a partida (BROWN; SANDHOLM, 2019).
+
+\subsection{Busca em árvore de Monte Carlo}\label{sec:3-res-5}
+
+A busca em árvore de Monte Carlo (\textit{Monte Carlo Tree Search}, MCTS) constrói incrementalmente uma árvore de busca guiada por simulações aleatórias. Cada iteração seleciona um caminho na árvore, equilibrando a exploração de ações pouco visitadas e o aproveitamento das mais promissoras, expande um novo nó, simula a partida a partir dele até o fim e propaga o resultado de volta pelos nós visitados (BROWNE et al., 2012). Essa técnica foi utilizada, combinada com redes neurais, pelo AlphaGo (SILVER et al., 2016). Browne et al. (2012) descrevem também variantes para jogos de informação imperfeita, como as que amostram estados completos compatíveis com a informação observada, procedimento conhecido como determinização.
+
+As técnicas apresentadas nesta seção diferem do uso do método de Monte Carlo feito neste trabalho. No protótipo, a simulação estima a \textit{equity} de um único ponto de decisão, avaliando a força da mão sob hipóteses sobre as cartas adversárias, e a ação é escolhida por regras heurísticas aplicadas a essa e a outras informações. Não há construção da árvore do jogo, cálculo de equilíbrio nem resolução de subjogos; a integração dessas técnicas ao sistema multiagente é proposta como trabalho futuro na Seção~\ref{sec:7-1}.
 
 \section{Sistemas multiagentes}\label{sec:3-5}
 
@@ -111,11 +181,11 @@ Um sistema multiagente é composto por entidades computacionais que interagem em
 
 A distribuição de responsabilidades entre agentes permite tratar diferentes aspectos de um problema por componentes especializados. Essa divisão, por si só, não garante que o sistema seja mais eficiente ou produza melhores resultados: é necessário definir como os agentes se comunicam, quais informações são compartilhadas e como suas atividades contribuem para o objetivo do sistema.
 
-No contexto deste trabalho, o apoio à decisão em uma partida de Texas Hold'em envolve tarefas diferentes, como verificar a consistência do estado da mesa, interpretar o histórico e analisar as informações disponíveis. Uma organização multiagente permite atribuir essas responsabilidades a agentes distintos, que colaboram para produzir uma recomendação. A forma específica dessa divisão é apresentada posteriormente, no capítulo de desenvolvimento.
+No contexto deste trabalho, o apoio à decisão em uma partida de Texas Hold'em envolve tarefas diferentes, como verificar a consistência do estado da mesa, interpretar o histórico e analisar as informações disponíveis. Uma organização multiagente permite atribuir essas responsabilidades a agentes distintos, que colaboram para produzir uma recomendação. A forma específica dessa divisão é apresentada posteriormente, no Capítulo~\ref{sec:5}.
 
 Uma abordagem para modelar o comportamento de agentes é a arquitetura BDI, sigla para \textit{Belief, Desire, Intention}, traduzida como crença, desejo e intenção. Nesse modelo, o comportamento do agente é descrito considerando as informações de que dispõe, os estados que pode buscar alcançar e os cursos de ação com os quais se compromete.
 
-Rao e Georgeff(1995) relacionam esses três elementos, respectivamente, aos estados informacional, motivacional e deliberativo do agente. A terminologia é inspirada na descrição do comportamento humano, mas é empregada para modelar processos computacionais. Assim, dizer que um agente ``acredita'' em uma informação ou ``deseja'' alcançar um objetivo não pressupõe consciência ou vontade humana.
+Rao e Georgeff (1995) relacionam esses três elementos, respectivamente, aos estados informacional, motivacional e deliberativo do agente. A terminologia é inspirada na descrição do comportamento humano, mas é empregada para modelar processos computacionais. Assim, dizer que um agente ``acredita'' em uma informação ou ``deseja'' alcançar um objetivo não pressupõe consciência ou vontade humana.
 
 As \textbf{crenças} representam as informações que o agente mantém sobre o ambiente, sobre si mesmo ou sobre outros agentes. Elas constituem a base utilizada para interpretar eventos e determinar quais planos podem ser aplicados em uma situação.
 
@@ -137,9 +207,33 @@ No contexto do protótipo, um agente pode receber a tarefa de decidir uma ação
 
 Os elementos do modelo BDI não atuam de forma isolada. As crenças fornecem o contexto para que o agente interprete uma situação; os objetivos expressam o que se busca alcançar; e as intenções estão relacionadas aos planos selecionados para lidar com esses objetivos.
 
-A Figura 4 apresenta uma representação conceitual dessa relação. As setas indicam como as informações recebidas, os objetivos e os planos disponíveis participam da atuação do agente. O esquema simplifica o ciclo para destacar seus elementos principais.
+A Figura~\ref{fig:4} apresenta uma representação conceitual dessa relação. As setas indicam como as informações recebidas, os objetivos e os planos disponíveis participam da atuação do agente. O esquema simplifica o ciclo para destacar seus elementos principais.
 
-%%FLOAT Figura 4
+\begin{figure}[htbp]
+\centering
+\caption{Representação conceitual de um agente BDI}\label{fig:4}
+\begin{tikzpicture}[scale=0.88, transform shape,
+  box/.style={draw, rounded corners=2pt, minimum width=3.1cm, minimum height=1.25cm, align=center, font=\small},
+  arr/.style={-{Stealth[length=2.6mm]}, semithick},
+  darr/.style={{Stealth[length=2.6mm]}-{Stealth[length=2.6mm]}, semithick}]
+  \node[box] (des) at (-4.3, 1.1) {Desejos e\\objetivos};
+  \node[box] (cre) at (-4.3,-1.1) {Crenças};
+  \node[box] (rac) at ( 0.0, 0.0) {Raciocínio};
+  \node[box] (bib) at ( 4.3, 1.1) {Biblioteca\\de planos};
+  \node[box] (int) at ( 4.3,-1.1) {Intenções};
+  \node[draw, rounded corners=4pt, fit=(des)(cre)(bib)(int), inner xsep=0.45cm, inner ysep=0.35cm, yshift=0.25cm, minimum height=4.3cm] (ag) {};
+  \node[font=\small\bfseries, anchor=north] at (ag.north) {AGENTE};
+  \draw[darr] (des.east) to[out=0,in=150] (rac.north west);
+  \draw[darr] (cre.east) to[out=0,in=210] (rac.south west);
+  \draw[darr] (bib.west) to[out=180,in=30] (rac.north east);
+  \draw[darr] (int.west) to[out=180,in=330] (rac.south east);
+  \node[box, minimum width=5.2cm] (amb) at (0,-4.4) {Ambiente e outros agentes};
+  \draw[arr] (amb.west) -- ++(-3.4,0) coordinate (c1) |- node[pos=0.25, left, font=\small, align=right] {Informações} (cre.west);
+  \draw[arr] (int.east) -- ++(1.0,0) coordinate (c2) |- node[pos=0.25, right, font=\small, align=left] {Ações e\\mensagens} (amb.east);
+\end{tikzpicture}
+\fonte{adaptado de Zagre Junior (2022, p. 25), que reproduz Norling (2001).}
+\end{figure}
+
 
 Em um exemplo simplificado, um agente recebe informações sobre a rodada e as cartas de uma partida. Essas informações passam a compor o contexto disponível para sua análise. Ao receber o objetivo de produzir uma recomendação, o agente verifica quais planos podem tratar essa tarefa nas condições conhecidas e executa um deles. Durante a execução, pode registrar novas informações, acionar subobjetivos ou comunicar um resultado a outro agente.
 
@@ -151,19 +245,26 @@ AgentSpeak é uma linguagem de programação orientada a agentes, proposta por R
 
 Nessa abordagem, o comportamento do agente não é apresentado apenas como uma sequência única de instruções. O programa reúne crenças e planos que podem ser utilizados conforme os eventos recebidos e as condições existentes durante a execução. Dessa maneira, um mesmo agente pode possuir diferentes formas de responder a uma situação, de acordo com as informações disponíveis em sua base de crenças.
 
-As crenças são representadas por fatos ou regras. Uma crença como \texttt{rodada(preflop)}, por exemplo, pode indicar que o agente considera a partida na rodada pré-flop. Os objetivos, por sua vez, expressam tarefas que o agente deve tentar realizar. Na notação utilizada pelo Jason, o símbolo \texttt{!} é empregado para indicar um objetivo de realização, como \texttt{!analisar\_mao}.
+As crenças são representadas por fatos ou regras. Uma crença como \nolinkurl{rodada(preflop)}, por exemplo, pode indicar que o agente considera a partida na rodada \textit{pré-flop}. Os objetivos, por sua vez, expressam tarefas que o agente deve tentar realizar. Na notação utilizada pelo Jason, o símbolo \texttt{!} é empregado para indicar um objetivo de realização, como \nolinkurl{!analisar_mao}.
 
 Os planos relacionam eventos a ações ou subobjetivos. Um plano possui três partes principais: o evento que pode ativá-lo, o contexto que determina se ele é aplicável e o corpo que descreve o que deve ser executado (BORDINI; HÜBNER; WOOLDRIDGE, 2007). Essa estrutura pode ser representada de forma simplificada como: \texttt{evento : contexto <- corpo.}
 
 O evento indica a situação que torna o plano relevante, como a adição de uma crença ou a necessidade de alcançar um objetivo. O contexto estabelece condições que devem ser satisfeitas para que o plano possa ser utilizado. O corpo contém as ações, atualizações de crenças ou subobjetivos a serem executados caso o plano seja selecionado.
 
-O Código 3.1 apresenta um plano simplificado para um agente que analisa uma mão.
+O Código~\ref{cod:3.1} apresenta um plano simplificado para um agente que analisa uma mão.
 
-%%FLOAT Código 3.1
+\begin{codigo}[htbp]
+\caption{Plano AgentSpeak ilustrativo}\label{cod:3.1}
+\begin{lstlisting}[numbers=none]
++!analisar_mao : rodada(preflop) <- !avaliar_cartas.
+\end{lstlisting}
+\fonte{elaboração própria; exemplo conceitual, não extraído do repositório.}
+\end{codigo}
 
-Nesse exemplo, \texttt{+!analisar\_mao} representa o evento relacionado ao objetivo de analisar a mão. O contexto \texttt{rodada(preflop)} indica que o plano é aplicável quando essa crença está presente. Se selecionado, o plano executa o subobjetivo \texttt{!avaliar\_cartas}.
 
-Outros planos poderiam tratar o mesmo objetivo em contextos diferentes, como após a abertura das cartas comunitárias. A escolha do plano depende dos planos disponíveis e das crenças do agente no momento em que o evento é processado. O exemplo é apenas ilustrativo; as regras estratégicas e os agentes efetivamente implementados neste trabalho são apresentados no capítulo de desenvolvimento.
+Nesse exemplo, \nolinkurl{+!analisar_mao} representa o evento relacionado ao objetivo de analisar a mão. O contexto \nolinkurl{rodada(preflop)} indica que o plano é aplicável quando essa crença está presente. Se selecionado, o plano executa o subobjetivo \nolinkurl{!avaliar_cartas}.
+
+Outros planos poderiam tratar o mesmo objetivo em contextos diferentes, como após a abertura das cartas comunitárias. A escolha do plano depende dos planos disponíveis e das crenças do agente no momento em que o evento é processado. O exemplo é apenas ilustrativo; as regras estratégicas e os agentes efetivamente implementados neste trabalho são apresentados no Capítulo~\ref{sec:5}.
 
 Para executar programas escritos nessa abordagem, é necessário um interpretador que processe as crenças, os eventos e os planos definidos. Neste trabalho, essa função é exercida pelo Jason, que interpreta uma versão estendida de AgentSpeak e oferece recursos para a execução e a comunicação dos agentes.
 
@@ -181,13 +282,19 @@ Além da execução individual, o Jason oferece mecanismos de comunicação entr
 
 Considere, de maneira ilustrativa, dois agentes: um responsável por observar uma situação e outro responsável por coordenar a análise. Após concluir uma verificação, o primeiro pode enviar uma mensagem informando o resultado ao segundo. Ao receber essa informação, o agente coordenador pode iniciar outra etapa ou encaminhar uma nova solicitação. Assim, a comunicação permite que uma tarefa seja distribuída entre agentes com responsabilidades distintas.
 
-No sistema desenvolvido neste trabalho, o Jason é utilizado para executar os agentes responsáveis pelo processamento de uma solicitação de análise de pôquer. A API encaminha o estado confirmado da partida ao sistema multiagente; os agentes, por sua vez, trocam mensagens para validar as informações, analisar o contexto e produzir uma recomendação. A organização desses agentes e os detalhes da integração são apresentados no capítulo de desenvolvimento.
+No sistema desenvolvido neste trabalho, o Jason é utilizado para executar os agentes responsáveis pelo processamento de uma solicitação de análise de pôquer. A API encaminha o estado confirmado da partida ao sistema multiagente; os agentes, por sua vez, trocam mensagens para validar as informações, analisar o contexto e produzir uma recomendação. A organização desses agentes e os detalhes da integração são apresentados no Capítulo~\ref{sec:5}.
 
 Neste trabalho, o sistema multiagente é executado no contexto da plataforma JaCaMo. A plataforma integra tecnologias voltadas à programação de agentes, à representação de ambientes compartilhados e à organização de sistemas multiagentes. Entre essas tecnologias, o Jason é responsável pela execução de agentes programados em uma versão estendida de AgentSpeak, permitindo utilizar crenças, objetivos e planos associados à abordagem BDI (BOISSIER et al., 2013). No protótipo, a configuração JaCaMo identifica os agentes que compõem o sistema, enquanto seus comportamentos e a comunicação entre eles são definidos nos programas AgentSpeak. A integração com a API Java permite encaminhar o estado confirmado da partida aos agentes e receber a recomendação produzida.
 
-A Figura 5 resume a relação entre as tecnologias e o modelo conceitual adotados. O diagrama destaca o papel do Jason na execução dos agentes e da linguagem usada para expressar seus comportamentos.
+A Figura~\ref{fig:5} resume a relação entre as tecnologias e o modelo conceitual adotados. O diagrama destaca o papel do Jason na execução dos agentes e da linguagem usada para expressar seus comportamentos.
 
-%%FLOAT Figura 5
+\begin{figure}[htbp]
+\centering
+\caption{Relação entre JaCaMo, Jason, AgentSpeak e BDI}\label{fig:5}
+\includegraphics[width=0.9\textwidth,height=0.42\textheight,keepaspectratio]{figuras/fig05.png}
+\fonte{elaboração própria, com base em Rao (1996), Bordini, Hübner e Wooldridge (2007) e Boissier et al. (2013).}
+\end{figure}
+
 
 \section{Aplicativo móvel com Expo e React Native}\label{sec:3-6}
 
