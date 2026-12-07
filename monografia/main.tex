@@ -1,0 +1,211 @@
+% Versão final do TCC — Mateus Silva Teixeira (UFSC / Sistemas de Informação)
+% Compilação: tectonic main.tex  (ou xelatex main.tex duas vezes)
+\documentclass[12pt,openright,oneside,a4paper,chapter=TITLE,section=TITLE,english,brazil]{abntex2}
+
+\usepackage{fontspec}            % Latin Modern (padrão do XeLaTeX), como no rascunho
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{lastpage}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,tabularx,multirow}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{subcaption}
+\usepackage{newfloat}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{bookmark}
+
+\hypersetup{hidelinks,pdftitle={Sistema multiagente desenvolvido em Jason para apoio à decisão em partidas de pôquer Texas Hold'em por meio de aplicativo móvel},pdfauthor={Mateus Silva Teixeira},pdfsubject={Trabalho de Conclusão de Curso},pdfkeywords={sistemas multiagentes; BDI; Jason; apoio à decisão; Texas Hold'em}}
+
+% ---------------- Margens e espaçamento (ABNT / UFSC) ----------------
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+\setlength{\parindent}{1.5cm}
+\setlength{\parskip}{0.2cm}
+\setlength{\emergencystretch}{2em}
+
+% ---------------- Títulos ----------------
+\renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXchapterfontsize}{\normalsize}
+\renewcommand{\ABNTEXsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsubsectionfontsize}{\normalsize}
+\renewcommand{\ABNTEXsubsubsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
+
+% ---------------- Floats: quadros, códigos e algoritmos ----------------
+\DeclareFloatingEnvironment[fileext=loq,listname={Lista de quadros},name=Quadro,placement=htbp,within=none]{quadro}
+\DeclareFloatingEnvironment[fileext=loc,listname={Lista de códigos},name=Código,placement=htbp,within=chapter]{codigo}
+\makeatletter
+\let\l@quadro\relax \let\l@codigo\relax
+\newlistentry{quadro}{loq}{0}
+\newlistentry[chapter]{codigo}{loc}{0}
+\renewcommand{\cftquadroname}{Quadro\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill\textendash\hfill}
+\setlength{\cftquadronumwidth}{\cftfigurenumwidth}\setlength{\cftquadroindent}{0pt}
+\renewcommand{\cftcodigoname}{Código\space}
+\renewcommand*{\cftcodigoaftersnum}{\hfill\textendash\hfill}
+\setlength{\cftcodigonumwidth}{\cftfigurenumwidth}\addtolength{\cftcodigonumwidth}{0.6em}\setlength{\cftcodigoindent}{0pt}
+\makeatother
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\listalgorithmname}{Lista de algoritmos}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Saída:}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicdo{\textbf{faça}}
+\algrenewcommand\algorithmicif{\textbf{se}}
+\algrenewcommand\algorithmicthen{\textbf{então}}
+\algrenewcommand\algorithmicelse{\textbf{senão}}
+\algrenewcommand\algorithmicwhile{\textbf{enquanto}}
+\algrenewcommand\algorithmicreturn{\textbf{retorne}}
+\algrenewcommand\algorithmicend{\textbf{fim}}
+\algrenewcommand\algorithmicforall{\textbf{para cada}}
+
+\captionsetup{font=small,labelsep=endash,justification=centering}
+\captionsetup[codigo]{font=small,labelsep=endash,justification=centering}
+\captionsetup[quadro]{font=small,labelsep=endash,justification=centering}
+
+% ---------------- Listagens ----------------
+\definecolor{codegray}{gray}{0.45}
+\lstdefinestyle{tcc}{
+  basicstyle=\ttfamily\footnotesize,
+  numbers=left, numberstyle=\tiny\color{codegray}, numbersep=6pt,
+  breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true,
+  frame=single, framesep=4pt, xleftmargin=18pt, xrightmargin=4pt,
+  showstringspaces=false, tabsize=2, upquote=true,
+  literate={á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1 {É}{{\'E}}1
+}
+\lstset{style=tcc}
+\newcommand{\repourl}{\url{https://github.com/Mateusst3/tcc-mateus}}
+\newcommand{\codepath}{codigo}
+% \codigofonte{arquivo no repositório}{intervalos}{legenda}{rótulo}{nota da fonte}
+\newcommand{\codigofonte}[5]{%
+  \begin{codigo}[htbp]
+  \caption{#3}\label{#4}
+  \lstinputlisting[linerange={#2},consecutivenumbers=false]{\codepath/#1}
+  \fonte{elaboração própria, a partir do arquivo \texttt{\detokenize{#1}} do repositório do projeto, linhas #5.}
+  \end{codigo}}
+
+\newcommand{\ingl}[1]{\textit{#1}}
+
+% ---------------- Dados do trabalho ----------------
+\titulo{Sistema multiagente desenvolvido em Jason para apoio à decisão em partidas de pôquer Texas Hold'em por meio de aplicativo móvel}
+\autor{Mateus Silva Teixeira}
+\local{Florianópolis}
+\data{2026}
+\orientador{Prof. Dr. Maicon Rafael Zatelli}
+\instituicao{Universidade Federal de Santa Catarina\par Centro Tecnológico\par Departamento de Informática e Estatística\par Bacharelado em Sistemas de Informação}
+\tipotrabalho{Trabalho de Conclusão de Curso (Graduação)}
+\preambulo{Trabalho de Conclusão de Curso submetido ao curso de Sistemas de Informação do Centro Tecnológico da Universidade Federal de Santa Catarina como requisito parcial para a obtenção do título de Bacharel em Sistemas de Informação.}
+
+\makeatletter
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    \includegraphics[width=1.6cm]{figuras/brasao-ufsc.png}\par\vspace{0.4cm}
+    {\textbf{UNIVERSIDADE FEDERAL DE SANTA CATARINA}\par
+     CENTRO TECNOLÓGICO\par
+     DEPARTAMENTO DE INFORMÁTICA E ESTATÍSTICA\par
+     BACHARELADO EM SISTEMAS DE INFORMAÇÃO\par}
+    \vspace*{3cm}
+    {\imprimirautor\par}
+    \vfill
+    \begin{center}\textbf{\imprimirtitulo}\end{center}
+    \vfill\vfill
+    \imprimirlocal\par
+    \imprimirdata
+    \vspace*{0.5cm}
+  \end{capa}}
+\makeatother
+
+\makeindex
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+% ================= ELEMENTOS PRÉ-TEXTUAIS =================
+\pretextual
+\imprimircapa
+\imprimirfolhaderosto*
+
+% Ficha catalográfica: gerada pela BU/UFSC; inserir aqui o PDF recebido
+% (ex.: \includepdf{ficha.pdf} com o pacote pdfpages) antes do depósito no repositório.
+
+\begin{folhadeaprovacao}
+  \begin{center}
+    {\imprimirautor}\par\vspace*{1cm}
+    \textbf{\imprimirtitulo}\par\vspace*{1cm}
+  \end{center}
+  \noindent O presente trabalho em nível de bacharelado foi avaliado e aprovado, em 26 de novembro de 2026, pela banca examinadora composta pelos seguintes membros:
+  \vspace*{1cm}
+  \begin{center}
+  Prof. Dr. Maicon Rafael Zatelli\\ Orientador\\ Universidade Federal de Santa Catarina\par\vspace*{1cm}
+  Prof. Dr. Alexandre Gonçalves Silva\\ Universidade Federal de Santa Catarina\par\vspace*{1cm}
+  Prof.ª Dr.ª Jerusa Marchi\\ Universidade Federal de Santa Catarina\par\vspace*{1.5cm}
+  \end{center}
+  \noindent Certificamos que esta é a versão original e final do trabalho de conclusão que foi julgado adequado para obtenção do título de Bacharel em Sistemas de Informação.\par\vspace*{1.5cm}
+  \begin{center}
+  \rule{9cm}{0.4pt}\\ Prof. Dr. Maicon Rafael Zatelli\\ Orientador
+  \end{center}
+  \vfill
+  \begin{center}Florianópolis, 2026.\end{center}
+\end{folhadeaprovacao}
+
+% Agradecimentos: a redação é pessoal do autor e não constava no rascunho.
+%\begin{agradecimentos}
+%\end{agradecimentos}
+
+\input{resumo}
+
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+\pdfbookmark[0]{Lista de quadros}{loq}
+\listofquadros*
+\cleardoublepage
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+\pdfbookmark[0]{Lista de códigos}{loc}
+\listofcodigos*
+\cleardoublepage
+\pdfbookmark[0]{Lista de algoritmos}{loa}
+\begin{KeepFromToc}\listofalgorithms\end{KeepFromToc}
+\cleardoublepage
+\input{siglas}
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ================= ELEMENTOS TEXTUAIS =================
+\textual
+\pagestyle{simple}
+\OnehalfSpacing
+\input{cap1-introducao}
+\input{cap3-metodologia}
+\input{cap2-fundamentacao}
+\input{cap4-trabalhos-relacionados}
+\input{cap5-desenvolvimento}
+\input{cap6-resultados}
+\input{cap7-conclusoes}
+
+% ================= ELEMENTOS PÓS-TEXTUAIS =================
+\postextual
+\SingleSpacing
+\input{referencias}
+
+
+\end{document}

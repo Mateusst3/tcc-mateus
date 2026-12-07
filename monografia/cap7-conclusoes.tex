@@ -1,0 +1,26 @@
+\chapter{Conclusões e trabalhos futuros}\label{sec:7}
+
+Este trabalho demonstrou, nos cenários examinados, que um sistema multiagente implementado em Jason, no contexto da plataforma JaCaMo, pode analisar informações representadas de uma partida de Texas Hold'em e gerar sugestões de ação acompanhadas de justificativa. A abordagem BDI permitiu organizar o processamento em agentes com responsabilidades, crenças, objetivos e planos definidos. A partir do estado confirmado pelo usuário, os agentes são responsáveis pela validação, pela interpretação do histórico, pela análise da mão e pela seleção e encaminhamento de uma recomendação.
+
+As execuções dos casos do par de damas no pré-flop e da mão histórica reconstruída retornaram sugestões e justificativas para situações distintas. A leitura dos planos permitiu relacionar essas respostas às responsabilidades dos agentes e às regras implementadas; as respostas da API, contudo, não registram uma trilha completa das mensagens internas. O protótipo também integrou captura de fotografia, leitura visual, revisão pelo usuário e apresentação da recomendação, percurso demonstrado em uma execução no Android.
+
+Essas sugestões seguem regras identificáveis aplicadas às informações da solicitação. No caso do par de damas, a regra para um par no pré-flop seleciona \texttt{raise}, e a justificativa retornada foi \texttt{preflop\_pair}. No caso histórico, a regra que reconhece um valor da mão também presente na mesa seleciona \texttt{call}, com a justificativa \texttt{flop\_pair\_with\_board}; a equity e as pot odds disponíveis são consideradas no ajuste posterior, que preserva a ação nessa execução. A relação entre essas regras e as respostas, inferida pela leitura da implementação, mostra como a seleção da ação segue heurísticas aplicadas ao estado e às métricas. A estimativa de equity, por sua vez, utiliza amostragem aleatória pelo método de Monte Carlo. Isso caracteriza o comportamento implementado, mas não demonstra, por si só, a qualidade estratégica das regras.
+
+Como parte da análise empregada pelo sistema, a estimativa de equity foi comparada à enumeração independente em 64 estados de turn e river, com um adversário e sem histórico. A diferença absoluta média foi de 0,39 ponto percentual. Esse resultado se limita às entradas e sementes utilizadas e não valida a estimativa para outras condições ou faixas ponderadas.
+
+As evidências obtidas demonstram o funcionamento do protótipo nas condições examinadas, mas não estabelecem que as sugestões sejam úteis, melhorem decisões ou constituam uma estratégia ótima. No caso histórico, a sugestão de pagar diferiu do aumento relatado, sem que essa comparação permita concluir qual ação seria superior. A precisão do reconhecimento em condições variadas e a experiência em dispositivo físico também permanecem sem avaliação suficiente. Uma avaliação com jogadores ou especialistas é necessária para investigar a clareza e a utilidade das recomendações.
+
+\section{Trabalhos futuros}\label{sec:7-1}
+
+As próximas etapas incluem:
+
+\begin{itemize}
+  \item Avaliar a captura, as permissões e o envio de imagens em dispositivos físicos.
+  \item Reunir e revisar um conjunto de fotografias representativas para medir precisão e latência do reconhecimento.
+  \item Ampliar os cenários de teste e revisar a política de decisão, incluindo limitações de ranges, apostas e potes paralelos.
+  \item Avaliar, com jogadores ou especialistas e cenários definidos, a clareza, a pertinência e a utilidade das recomendações e justificativas, antes de propor conclusões sobre seu efeito nas decisões.
+  \item Investigar a captura e o acompanhamento contínuos da mesa, com identificação das informações e atualização das sugestões em tempo real.
+  \item Explorar a apresentação das informações e recomendações por meio de realidade aumentada em dispositivos como o Meta Quest, considerando interação, posicionamento das informações e limitações do dispositivo.
+\end{itemize}
+
+A investigação de vídeo contínuo pode tomar como referência o trabalho de Hung, Moberly e Souliman (2024), que aborda a identificação do estado de uma mesa física a partir de vídeo. A aplicação em realidade aumentada exige estudos adicionais de integração e interação e não foi implementada no protótipo apresentado, que utiliza fotografias e confirmação do usuário.

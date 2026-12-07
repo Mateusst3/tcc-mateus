@@ -1,0 +1,321 @@
+\chapter{Desenvolvimento}\label{sec:5}
+
+\section{Arquitetura geral}\label{sec:5-1}
+
+O protótipo desenvolvido neste trabalho, denominado Poker Assist, foi organizado em três componentes principais: uma aplicação móvel, um serviço de visão computacional e um sistema multiagente acessado por meio de uma API. A divisão permite separar a interação com o usuário, a interpretação da imagem e a análise estratégica do estado da partida. A Figura 10 apresenta o fluxo de informações entre esses componentes.
+
+%%FLOAT Figura 10
+
+A aplicação móvel constitui o ponto de interação com o jogador. Por meio dela, o usuário captura uma fotografia da mesa ou seleciona uma imagem existente e a envia para análise. A aplicação também apresenta as informações identificadas, permite sua revisão e encaminha o estado confirmado da partida para a obtenção de uma recomendação.
+
+O serviço de visão computacional recebe a imagem e procura identificar as cartas visíveis e informações do contexto da mesa. O resultado é devolvido à aplicação para conferência. Como a leitura pode apresentar erros ou informações incompletas, o usuário pode corrigir as cartas e complementar os dados necessários antes de prosseguir. Dessa forma, o resultado do reconhecimento não é utilizado diretamente como entrada definitiva para a decisão.
+
+Após a confirmação, a aplicação envia uma representação estruturada da partida à API estratégica. Essa representação reúne as cartas conhecidas e os dados opcionais informados, como apostas, número de adversários e histórico. A rodada selecionada é usada na validação da interface; no sistema multiagente, ela é identificada pela quantidade de cartas comunitárias. A API encaminha a solicitação ao sistema multiagente, que valida e analisa as informações recebidas para produzir uma recomendação.
+
+No sistema multiagente, a análise é distribuída entre agentes com responsabilidades distintas. Eles cooperam no processamento da solicitação, na interpretação do estado da partida e na definição de uma ação acompanhada de justificativa. A resposta retorna à aplicação por meio da API e é apresentada ao usuário. A organização interna dos agentes e as mensagens trocadas entre eles são detalhadas na seção específica sobre o sistema multiagente.
+
+A arquitetura mantém a leitura da imagem e a recomendação estratégica em etapas distintas. Essa organização permite avaliar o comportamento dos agentes a partir de estados confirmados, sem atribuir automaticamente à lógica de decisão eventuais erros ocorridos no reconhecimento visual. Da mesma forma, a etapa de visão pode ser analisada considerando a identificação das informações e a necessidade de correções pelo usuário.
+
+\section{Entrada e revisão dos dados}\label{sec:5-2}
+
+O aplicativo móvel constitui a interface entre o jogador e os serviços do protótipo. Desenvolvido com Expo e React Native, ele permite iniciar a leitura a partir de uma fotografia obtida pela câmera do sistema ou selecionada na galeria. Antes do envio, a imagem é preparada em JPEG e, se necessário, redimensionada para que seu maior lado tenha no máximo 1.280 pixels. A fotografia é encaminhada ao serviço de visão para identificação das informações visíveis. O aplicativo organiza a interação e o envio dos dados; a leitura da imagem e a produção da recomendação são responsabilidades dos serviços acessados pela rede.
+
+O Código 5.1 apresenta a seleção da origem e a preparação da imagem em \texttt{index.tsx}. Se a escolha for cancelada, a operação termina. Caso contrário, a imagem é redimensionada somente quando ultrapassa o limite e salva em JPEG antes da leitura.
+
+%%FLOAT Código 5.1
+
+O resultado da leitura preenche uma etapa de revisão. As cartas identificadas como pertencentes à mão e à mesa são apresentadas ao usuário, que pode corrigi-las ou informá-las manualmente. Quando a identificação da mão do jogador é ambígua, o aplicativo não atribui automaticamente cartas de papel desconhecido à sua mão. O usuário também pode confirmar a rodada e informar pote, valor a pagar, número de adversários e histórico de ações quando disponíveis. Uma nova fotografia pode complementar uma mão em andamento; a opção de substituir a leitura permite reiniciar essa etapa.
+
+Antes de solicitar uma recomendação, o aplicativo verifica se há duas cartas na mão, se a quantidade de cartas comunitárias corresponde à rodada e se não há cartas repetidas. O pote e o valor a pagar podem ser omitidos, mas devem ser informados em conjunto quando utilizados. A quantidade de adversários e o histórico são opcionais e passam por validações quando preenchidos. A Figura 11 resume o percurso da interação.
+
+%%FLOAT Figura 11
+
+Após a confirmação, o aplicativo envia à API estratégica uma representação estruturada das cartas e dos dados opcionais preenchidos. A resposta é apresentada ao jogador com a ação e uma justificativa textual; quando disponíveis, também são exibidas informações da análise, como a categoria da mão e a equity estimada. O jogador pode registrar a ação realizada e dar continuidade ao acompanhamento da mão. A recomendação é apresentada como sugestão e não é executada automaticamente na mesa.
+
+O Código 5.2 apresenta trechos de \texttt{api.ts}. O primeiro monta o envio da imagem como formulário: na versão web usa \texttt{Blob}, enquanto nas plataformas nativas usa \texttt{File}. Após a revisão, o segundo envio serializa os dados confirmados em JSON para a API estratégica. Os endereços são obtidos de variáveis de configuração; credenciais do provedor de visão não são enviadas pelo aplicativo.
+
+%%FLOAT Código 5.2
+
+A Figura 12 apresenta capturas do protótipo executado em um dispositivo Android com Expo Go, conectado aos serviços pela rede: a tela inicial, a revisão e a resposta. Para ilustrar o fluxo, foi fotografada uma imagem de cartas exibida em outra tela, e a rodada pré-flop foi selecionada na revisão. Nesse exemplo, o aplicativo apresentou a sugestão de pagar para as cartas identificadas; a captura ilustra uma execução da interface e não constitui avaliação de usabilidade, da qualidade estratégica da ação ou da precisão do reconhecimento em mesas físicas e em diferentes dispositivos.
+
+%%FLOAT Figura 12
+
+Falhas de conexão, demora na leitura ou dados rejeitados são comunicados pela interface. Em caso de falha na leitura, a fotografia é mantida para nova tentativa ou correção. Se a permissão da câmera não for concedida, o aplicativo orienta o uso da galeria e, quando aplicável, permite abrir as configurações do dispositivo. Essas funcionalidades descrevem a implementação; a usabilidade e o funcionamento em diferentes dispositivos físicos ainda requerem avaliação.
+
+Na revisão, o usuário pode substituir ou remover cartas identificadas, informar cartas ausentes e ajustar os demais dados antes de confirmar a solicitação. Caso a leitura visual falhe, a interface oferece o reenvio da fotografia ou o preenchimento manual. Essa correção dos dados é distinta da seleção de uma fotografia existente na galeria e permite ao usuário revisar o estado antes de enviá-lo à API estratégica.
+
+\section{Serviço de visão computacional}\label{sec:5-3}
+
+O serviço de visão é uma aplicação Python que usa FastAPI para disponibilizar o endpoint \texttt{POST /v1/card-detections}. O aplicativo envia a fotografia como arquivo em uma requisição HTTP. O serviço aceita JPEG, PNG ou WebP, verifica o tipo e o tamanho do arquivo e tenta decodificá-lo como imagem. Formatos não suportados, arquivos acima do limite configurado ou imagens inválidas produzem respostas de erro. O recebimento de arquivos enviados em formulário é um recurso disponibilizado pelo FastAPI (FASTAPI, [s.d.]).
+
+No Código 5.3, o endpoint recebe o arquivo e utiliza as configurações e o detector fornecidos por dependências. O conteúdo é lido até um byte além do limite para identificar arquivos excessivos. O trecho posterior de decodificação e tratamento de imagem inválida foi omitido; após essa etapa, o detector é executado em uma \textit{thread} e sua análise é utilizada para construir a resposta.
+
+%%FLOAT Código 5.3
+
+Após a validação, o serviço encaminha os pixels ao detector configurado. No backend DeepSeek, a imagem é preparada em JPEG, codificada em Base64 e enviada ao provedor junto de uma instrução textual. A instrução solicita uma resposta JSON com as cartas visíveis, seus papéis, níveis de confiança e possíveis coordenadas, além de rodada, pote e valor a pagar quando identificáveis. O nome do modelo e o endereço do provedor são configuráveis; o nome utilizado na requisição não garante, por si só, que o provedor mantenha permanentemente a mesma versão do modelo.
+
+A estrutura das mensagens enviadas ao provedor aparece no Código 5.4. O conteúdo da mensagem do usuário combina a variável \texttt{prompt} com a imagem em uma URL de dados JPEG/Base64; o formato solicitado para a resposta é JSON. O trecho reproduz parte do objeto da requisição: o endereço, a autenticação e demais campos foram omitidos, e nenhuma credencial é apresentada.
+
+%%FLOAT Código 5.4
+
+O serviço interpreta o JSON recebido e valida os campos antes de responder ao aplicativo. A resposta reúne um identificador de detecção, a identificação do modelo, metadados da imagem, as cartas reconhecidas e o contexto disponível. Uma carta pode ser indicada como pertencente à mão, comunitária ou de papel desconhecido; coordenadas e valores de contexto podem estar ausentes. Os níveis de confiança retornados fazem parte da leitura do modelo e não foram calibrados nesta avaliação. Erros de conexão, autenticação, limite de requisições, tempo de espera ou formato da resposta são tratados pelo serviço e comunicados ao aplicativo.
+
+Os backends \textit{noop} e ONNX também estão disponíveis como alternativas configuráveis; não há pesos próprios de detecção neste repositório. O DeepSeek interpreta a fotografia, enquanto a ação de pôquer é definida pelo sistema multiagente após a revisão do usuário. A execução ilustrada na Figura 12 demonstra o fluxo da interface, mas não mede a precisão do reconhecimento em mesas físicas.
+
+\section{Sistema multiagente}\label{sec:5-4}
+
+\subsection{Visão geral e responsabilidades}\label{sec:5-4-1}
+
+O sistema multiagente tem a finalidade de analisar o estado confirmado de uma partida de Texas Hold'em e produzir uma recomendação acompanhada de justificativa. Para isso, o processamento é distribuído entre sete agentes, cada um responsável por uma etapa da solicitação, conforme o Quadro 2.
+
+%%FLOAT Quadro 2
+
+A API entrega a solicitação ao Proxy, que a encaminha ao Controller. Este aciona, em sequência, os agentes Observer, History e Analyzer, recebendo de cada um as informações necessárias para a etapa seguinte. Após a análise, o Controller solicita uma decisão ao Decision, que envia a recomendação ao Executor. O Executor devolve o resultado ao Controller, que o encaminha ao Proxy para disponibilização à API. Quando recebe um erro de observação, histórico ou análise, o Controller o encaminha ao Proxy.
+
+Na comunicação entre os agentes, o ato \texttt{achieve} é utilizado para solicitar a realização de um objetivo, enquanto \texttt{tell} é empregado para transmitir informações e resultados. O identificador da solicitação acompanha as mensagens, permitindo associar o resultado recebido à requisição correspondente.
+
+\subsection{Representação dos dados e comunicação}\label{sec:5-4-2}
+
+A comunicação utiliza termos de AgentSpeak, formados por um nome e seus argumentos. Antes de acionar os agentes, a integração Java converte os dados da requisição em uma crença \texttt{api\_request} inserida na base de crenças do Proxy. Uma carta é representada por \texttt{card(valor, naipe)}; a mesa, por \texttt{board(quantidade, cartas, contagens} \texttt{de valores, contagens de naipes)}. As contagens agrupam as cartas comunitárias por valor e por naipe e são usadas pelo Decision. Para ilustrar o formato, a representação abaixo corresponde aos dados do cenário das damas, com identificador hipotético 1. O Código 5.5 mostra um exemplo dessa representação.
+
+%%FLOAT Código 5.5
+
+Após as duas cartas e a mesa, os argumentos representam, nessa ordem, o identificador do jogador, a lista de eventos do histórico, o número de adversários, o tamanho do pote e o valor a pagar. Nesse exemplo, a identificação do jogador é uma cadeia vazia porque não foi fornecida e o histórico é uma lista vazia. Quando presentes, eventos são representados por \texttt{action\_event(jogador, rodada, ação, valor)}. Valores opcionais ausentes, como número de adversários ou valores do pote, são convertidos para o átomo \texttt{none}; isso é diferente de informar o valor numérico zero.
+
+O Proxy reage à adição de \texttt{api\_request} enviando ao Controller um objetivo \texttt{coordinate\_play}, com os mesmos dados. O Controller aciona o Observer pela mensagem abaixo, reproduzida com os nomes das variáveis do programa:
+
+A chamada ao Observer aparece no Código 5.6.
+
+%%FLOAT Código 5.6
+
+O primeiro argumento de \texttt{.send} identifica o destinatário, o segundo indica o ato comunicativo e o terceiro contém o objetivo ou a informação. As variáveis iniciadas por letra maiúscula são preenchidas pelos valores da solicitação. Ao concluir a observação, o Observer usa \texttt{tell} para enviar \texttt{observed\_state}, que acrescenta a rodada identificada ao estado. O Controller recebe essa informação como crença anotada com sua origem, \texttt{[source(observerAgent)]}, e envia ao History o objetivo \texttt{analyze\_history}. A anotação de origem permite selecionar o plano correspondente ao remetente esperado.
+
+O History responde com \texttt{history\_result}, que preserva os dados necessários às etapas seguintes e acrescenta três campos: \texttt{Facing}, indicando pressão pendente; \texttt{LastAggressor}, identificando o último agressor adversário; e \texttt{AggressionCount}, com a quantidade de ações agressivas adversárias na rodada. Para o histórico vazio do exemplo, esses campos são, respectivamente, \texttt{false}, \texttt{none} e \texttt{0}. Com esse resultado, o Controller envia ao Analyzer o objetivo \texttt{analyze\_snapshot}.
+
+O relatório produzido pela ação Java é representado pelo termo \texttt{analysis}, com nove argumentos. Sua ordem é: categoria da mão, lista de possibilidades de melhoria, equity, situação da equity, pot odds, situação das pot odds, quantidade de adversários, número de amostras e resumo dos adversários. As situações indicam se as métricas estão disponíveis ou por que não foram calculadas; valores ausentes são representados por \texttt{none}. O resumo dos adversários é outro termo, \texttt{range\_summary}, que reúne classificação, cobertura, quantidade de adversários modelados, ações agressivas e pagamentos identificados no histórico. O relatório acompanha o estado e o contexto na mensagem \texttt{analysis\_result} enviada pelo Analyzer ao Controller.
+
+O Controller encaminha esses dados ao Decision por meio do objetivo \texttt{decide}. Após selecionar a recomendação, o Decision envia ao Executor o objetivo \texttt{execute(Id, Action,} \texttt{Reason, Analysis)}. O Executor responde ao Controller com \texttt{analysis\_result(Id,} \texttt{Action, Reason, Analysis)}. Apesar do mesmo nome usado pelo Analyzer, essa mensagem possui quatro argumentos, enquanto a mensagem do Analyzer possui nove; os planos do Controller também distinguem as respostas pela anotação de origem. Por fim, o Controller envia \texttt{controller\_result} ao Proxy, que registra \texttt{proxy\_result} para leitura pela integração Java. Em caso de erro recebido de uma das etapas previstas, o Controller envia ao Proxy uma resposta com ação \texttt{error}, motivo e análise \texttt{none}.
+
+O identificador \texttt{Id} é gerado pela integração Java e propagado desde a entrada até o resultado. Ele também identifica as crenças temporárias criadas pelo Decision, permitindo associá-las à solicitação antes de sua remoção. A implementação atual ainda serializa o acesso ao processamento por um semáforo; portanto, o uso do identificador não deve ser interpretado como evidência de processamento paralelo de requisições.
+
+A análise inclui estimativa de equity por simulação quando a quantidade de adversários é informada e pot odds quando os valores necessários estão disponíveis. A decisão usa heurísticas e não constitui uma estratégia ótima comprovada.
+
+\subsection{Integração Java–Jason}\label{sec:5-4-3}
+
+O acesso ao sistema multiagente é feito pela API implementada em Spring. O método associado a \texttt{POST /api/play} recebe um objeto \texttt{PlayRequest} e delega o processamento ao método \texttt{advise} de \texttt{MasRequestGateway}. O serviço \texttt{JacamoService} inicia o JaCaMo em uma \textit{thread} separada após a aplicação ficar pronta. Como a inicialização é assíncrona, a API pode receber uma solicitação antes de o ambiente de agentes estar disponível; o gateway verifica essa condição ao procurar o executor do sistema e o Proxy.
+
+A Figura 13 resume a passagem de dados entre as tecnologias no percurso bemsucedido. As interações do Controller com Observer e History e, posteriormente, com Decision e Executor aparecem agrupadas para destacar a fronteira entre Java e Jason; os fluxos individuais desses agentes são apresentados adiante. Um erro de análise segue ao Proxy pelo Controller, sem acionar Decision e Executor.
+
+%%FLOAT Figura 13
+
+\textbf{Entrada no sistema de agentes.} O gateway valida inicialmente a estrutura recebida, incluindo as duas cartas da mão, os campos do histórico e a consistência dos dados opcionais de apostas. Essa validação antecede a verificação de duplicidade de cartas e de tamanho da mesa feita pelo Observer. Depois de obter acesso ao Proxy local, o gateway remove crenças anteriores de entrada e resultado, gera um novo identificador e executa as operações mostradas a seguir. O trecho é de \texttt{MasRequestGateway.java}, com quebras de linha adaptadas. O Código 5.7 apresenta as operações do gateway.
+
+%%FLOAT Código 5.7
+
+O método \texttt{addRequestBelief} constrói o literal \texttt{api\_request} a partir dos dados Java, converte-o com \texttt{Literal.parseLiteral} e o adiciona à base de crenças do Proxy com \texttt{addBel}. A chamada a \texttt{wakeUpDeliberate} desperta o ciclo deliberativo do agente; o plano ativado pela crença encaminha o objetivo ao Controller. O gateway aguarda o resultado consultando a base de crenças do Proxy em intervalos de 20 milissegundos. A busca compara o primeiro argumento de \texttt{proxy\_result} com o identificador da solicitação.
+
+\textbf{Chamada da análise Java.} Dentro do sistema multiagente, o Controller envia \texttt{analyze\_snapshot} ao Analyzer. Como apresentado no plano desse agente, o corpo invoca a ação interna \texttt{com.poker.tcc.mas.analyzer.analyze}. A classe Java correspondente estende \texttt{DefaultInternalAction} e recebe os termos AgentSpeak no método \texttt{execute}. Ela converte cartas, mesa, histórico e valores numéricos para estruturas Java, chama \texttt{PokerAnalyzer.analyze} e constrói o termo \texttt{analysis}. Os trechos a seguir, de \texttt{analyze.java}, mostram a chamada do analisador e a associação do resultado ao argumento de saída. O Código 5.8 apresenta a chamada ao analisador.
+
+%%FLOAT Código 5.8
+
+O Código 5.9 apresenta a unificação do relatório.
+
+%%FLOAT Código 5.9
+
+A variável \texttt{report} contém o literal construído a partir do resultado Java; \texttt{un.unifies} o unifica com o nono argumento da ação, correspondente a \texttt{Report} no plano do Analyzer. Valores de métricas ausentes são representados por \texttt{none}, acompanhados de seus respectivos estados. Se ocorrer uma exceção durante a conversão ou a análise, o bloco de tratamento registra a falha e tenta unificar o argumento de saída com \texttt{analysis\_error}; o plano de encaminhamento do Analyzer reconhece esse termo e informa o Controller. A verificação de quantidade de argumentos ocorre antes desse bloco de tratamento.
+
+\textbf{Retorno e condições de espera.} Após Decision e Executor processarem a recomendação, o Controller envia \texttt{controller\_result} ao Proxy. Este registra \texttt{proxy\_result}, que o gateway procura pelo identificador. Ao encontrá-lo, o Java extrai ação e justificativa e converte o termo de análise em \texttt{AnalysisResultDto}, compondo o objeto \texttt{PlayResponse}. Para o cenário das damas, a execução local apresentada nesta seção percorreu essa interface e retornou \texttt{raise} e \texttt{preflop\_pair}, além das métricas descritas no exemplo.
+
+O gateway usa um semáforo com uma permissão para serializar o acesso ao sistema de agentes. A espera pela permissão é limitada a 500 milissegundos e a espera pelo resultado, a cinco segundos. Se a permissão ou o resultado não forem obtidos no prazo, a resposta contém ação \texttt{NO\_DECISION} e motivo \texttt{timeout}. Uma interrupção durante a espera pela permissão retorna motivo \texttt{interrupted}; durante a espera pelo resultado, o método de espera retorna sem resultado e o gateway utiliza o motivo \texttt{timeout}. Se o executor JaCaMo ou o Proxy local estiver indisponível, o gateway retorna \texttt{ERROR}. Os erros de validação tratados pelo gateway também produzem \texttt{ERROR}, com mensagem descritiva. Quando o Controller recebe uma mensagem de erro prevista, ela segue pelo mesmo caminho até o Proxy e é convertida em \texttt{ERROR} na resposta. Esses valores descrevem o conteúdo da resposta construída pelo gateway: o método da API usa \texttt{ResponseEntity.ok} para os objetos \texttt{PlayResponse} retornados normalmente.
+
+\subsection{Agentes do sistema}\label{sec:5-4-4}
+
+\textbf{Leitura dos planos.} Nos exemplos a seguir, cada plano contém um evento que o torna relevante, um contexto opcional após dois-pontos e um corpo após o símbolo \texttt{<-}. O evento pode representar, por exemplo, a adição de uma crença (\texttt{+}) ou de um objetivo de realização (\texttt{+!}). Quando há contexto, suas condições devem ser satisfeitas pelas crenças para que o plano seja aplicável. No corpo, \texttt{!} aciona um objetivo e as ações são separadas por ponto e vírgula. Um plano aplicável pode ser selecionado para execução como parte de uma intenção; os trechos a seguir apresentam planos existentes, com quebras de linha ajustadas para leitura.
+
+\subsubsection{Agente Proxy}\label{sec:5-4-4-1}
+
+O Proxy constitui o ponto de entrada do sistema de agentes. A integração Java valida dados básicos da solicitação, atribui um identificador e insere uma crença com as cartas, o histórico e os demais dados no Proxy. Ao receber essa crença, o agente envia ao Controller o objetivo de coordenar a jogada. Quando recebe o resultado do Controller, registra uma crença com o mesmo identificador, a ação, a justificativa e a análise. A integração Java procura esse resultado pelo identificador e o transforma na resposta da API. A Figura 14 apresenta esse percurso.
+
+O Código 5.10 apresenta o plano do Proxy.
+
+%%FLOAT Código 5.10
+
+O evento de adição da crença \texttt{api\_request} ativa esse plano, sem contexto explícito. O corpo usa \texttt{.send} para solicitar ao Controller o objetivo \texttt{coordinate\_play}, preservando os argumentos recebidos, inclusive \texttt{RequestId}. A crença de entrada é inserida pela integração Java, não recebida de outro agente por \texttt{tell}.
+
+%%FLOAT Figura 14
+
+\subsubsection{Agente Controller}\label{sec:5-4-4-2}
+
+O Controller coordena a ordem de processamento sem realizar as análises especializadas. Ele recebe do Proxy o objetivo de coordenar a solicitação e encaminha os dados ao Observer. Com o estado observado, aciona o History; com o resumo do histórico, aciona o Analyzer; e, com o relatório de análise, aciona o Decision. O resultado é recebido do Executor e enviado ao Proxy. O Controller também possui planos para encaminhar ao Proxy erros de observação, histórico e análise, sem prosseguir pelas etapas seguintes. O programa do History analisado não contém um plano explícito que emita erro de histórico; a existência do tratamento no Controller não garante que toda falha nessa etapa produza essa mensagem. A Figura 15 resume a coordenação.
+
+O Código 5.11 apresenta o encaminhamento pelo Controller.
+
+%%FLOAT Código 5.11
+
+A adição de \texttt{observed\_state}, anotada com a origem \texttt{observerAgent}, é o evento de ativação; não há contexto explícito. O plano solicita ao History a análise com os dados recebidos e a rodada \texttt{Stage}. Em seguida, \texttt{.abolish} remove a crença de resultado correspondente, evitando conservá-la após o encaminhamento.
+
+%%FLOAT Figura 15
+
+\subsubsection{Agente Observer}\label{sec:5-4-4-3}
+
+O Observer recebe um retrato completo da partida e verifica se há cartas repetidas entre a mão e a mesa. Também confere se a quantidade declarada de cartas comunitárias corresponde à lista e a uma rodada válida: zero cartas para pré-flop, três para flop, quatro para turn e cinco para river. Em caso válido, devolve o estado com a rodada identificada ao Controller; caso contrário, devolve uma mensagem de erro. Não conserva o estado entre solicitações. A Figura 16 apresenta essas verificações.
+
+O Código 5.12 apresenta dois planos do Observer.
+
+%%FLOAT Código 5.12
+
+O objetivo \texttt{route\_snapshot} é acionado depois da verificação de unicidade. O primeiro plano corresponde ao padrão de mesa com quantidade zero, lista vazia e resultado \texttt{true} para unicidade; seu corpo envia o estado com a rodada \texttt{preflop}. O segundo é um plano genérico de erro, aplicado quando não há correspondência válida nos planos anteriores. O símbolo \texttt{\_} representa um argumento cujo valor não precisa ser utilizado naquele plano.
+
+%%FLOAT Figura 16
+
+\subsubsection{Agente History}\label{sec:5-4-4-4}
+
+O History percorre os eventos recebidos na solicitação, considerando a rodada atual e a identificação do jogador. Apostas, aumentos e modalidades correspondentes de \textit{all-in} de adversários indicam pressão, identificam o último agressor adversário e incrementam a contagem de ações agressivas adversárias. Uma resposta do jogador reconhecida pelo programa pode encerrar a pressão pendente; uma agressão adversária posterior pode restabelecê-la. Ações de outras rodadas e ações que não se enquadram nos planos de atualização não alteram esse contexto. Com histórico vazio, o resumo indica ausência de pressão, nenhum agressor e contagem zero. O agente não mantém histórico entre solicitações. A Figura 17 representa a interpretação.
+
+O Código 5.13 apresenta dois planos da varredura.
+
+%%FLOAT Código 5.13
+
+O primeiro plano examina uma aposta \texttt{bet} no início da lista, desde que o jogador do evento seja diferente de \texttt{Hero}. A repetição de \texttt{Stage} no evento e no argumento da rodada restringe a correspondência à rodada atual. O corpo chama novamente \texttt{scan\_current\_street} com o restante da lista, pressão verdadeira, o apostador como último agressor e seu identificador acrescentado à lista de agressões. O segundo plano encerra a recursão quando a lista de eventos está vazia e calcula o tamanho da lista de agressões. Em uma solicitação com histórico vazio, ele é alcançado com pressão falsa, agressor \texttt{none} e lista de agressões vazia.
+
+%%FLOAT Figura 17
+
+\subsubsection{Agente Analyzer}\label{sec:5-4-4-5}
+
+O Analyzer recebe do Controller o estado e o contexto resumido. Para analisar a mão, executa uma ação interna implementada em Java, à qual passa as cartas, o histórico e os dados opcionais de adversários, pote e valor a pagar. O relatório pode incluir categoria da mão, possibilidades de melhoria, equity estimada, pot odds e resumo do histórico dos adversários, com indicação da disponibilidade das métricas. A equity depende da quantidade de adversários; as pot odds podem usar os valores informados ou, quando possível, dados derivados do histórico. Dados insuficientes ou situações não suportadas podem tornar uma métrica indisponível. Se a ação interna retornar erro, o Analyzer comunica a falha ao Controller; caso contrário, devolve o relatório e o contexto necessário à decisão. A Figura 18 resume esse processo.
+
+O Código 5.14 apresenta o plano do Analyzer.
+
+%%FLOAT Código 5.14
+
+O evento é o recebimento do objetivo \texttt{analyze\_snapshot} originado no Controller, sem contexto explícito. A primeira ação chama a ação interna Java, que recebe os dados e unifica \texttt{Report} com o relatório ou com \texttt{analysis\_error}. Em seguida, o objetivo \texttt{route\_result} seleciona o encaminhamento adequado: o erro é comunicado ao Controller; o relatório válido é devolvido com o estado e o contexto relevantes.
+
+%%FLOAT Figura 18
+
+\subsubsection{Agente Decision}\label{sec:5-4-4-6}
+
+O Decision recebe a análise, o estado das cartas, a rodada e o contexto do histórico. Para cada solicitação, cria crenças identificadas pelo respectivo código, representando a mão, a mesa e características derivadas. Seus planos reconhecem padrões como par na mão, combinação com a mesa, possibilidade de \textit{flush} e características da mesa; a seleção inicial da ação segue regras heurísticas dependentes da rodada e das crenças. Por exemplo, no pré-flop, uma mão identificada como par recebe inicialmente a recomendação de aumentar.
+
+Em seguida, o agente pode ajustar a recomendação inicial. Quando o valor a pagar disponível é zero, recomendações iniciais de pagar ou desistir são convertidas em passar. Quando equity e pot odds estão disponíveis, outras regras podem modificar recomendações iniciais de pagar ou desistir, comparando as métricas com uma margem de cinco pontos percentuais. Essas regras não alteram uma recomendação inicial de aumentar. Na ausência das condições de ajuste, a recomendação inicial é mantida. O Decision envia ação, justificativa e análise ao Executor e remove as crenças temporárias da solicitação. O resultado depende dos planos implementados e não representa uma estratégia ótima comprovada. A Figura 19 apresenta o fluxo conceitual.
+
+O Código 5.15 apresenta dois planos do Decision.
+
+%%FLOAT Código 5.15
+
+No primeiro plano, o objetivo \texttt{decide\_action} é aplicável quando as crenças associadas ao mesmo \texttt{Id} indicam pré-flop e par. Seu corpo aciona \texttt{final\_action}, que registra a recomendação inicial de aumento. O segundo plano não possui contexto explícito: seu padrão exige pot odds zero disponíveis e ação inicial \texttt{call}, e vincula a saída a \texttt{check} e à justificativa indicada. Há um plano semelhante para \texttt{fold}; uma ação inicial \texttt{raise} não corresponde a esses padrões. A ausência de alteração posterior nesse caso segue os demais planos de ajuste, inclusive o plano genérico que preserva a recomendação inicial. Após o envio ao Executor, o plano principal aciona \texttt{clear\_request} para remover as crenças dessa solicitação.
+
+%%FLOAT Figura 19
+
+\subsubsection{Agente Executor}\label{sec:5-4-4-7}
+
+O Executor recebe do Decision o identificador, a ação, a justificativa e a análise. Seu plano reúne esses elementos na mensagem esperada pelo Controller e a envia de volta. Apesar do nome, o agente não realiza uma jogada na mesa: sua função é encaminhar a recomendação produzida. A Figura 20 ilustra essa etapa.
+
+O Código 5.16 apresenta o plano do Executor.
+
+%%FLOAT Código 5.16
+
+O plano é acionado pelo objetivo \texttt{execute} enviado pelo Decision; não há contexto explícito. Seu corpo transmite ao Controller, por \texttt{tell}, o identificador e os três componentes do resultado. O plano não contém uma ação de interação com a mesa física.
+
+%%FLOAT Figura 20
+
+\subsection{Regras de decisão}\label{sec:5-4-5}
+
+O Decision forma crenças específicas para cada identificador antes de selecionar uma ação. O trecho a seguir, de \texttt{decisionAgent.asl}, ilustra a identificação de um par na mão e uma das verificações de combinação com a mesa. O Código 5.17 apresenta esses planos de reconhecimento.
+
+%%FLOAT Código 5.17
+
+No primeiro plano, a repetição de \texttt{Rank} exige que as duas cartas tenham o mesmo valor; os naipes não são considerados nesse padrão. No segundo, o contexto exige uma crença de valor presente na mão e outra de valor presente na mesa, ambas com o mesmo identificador e valor. O corpo registra a crença usada por planos posteriores. O agente possui outros planos para classificar ás e rei, trinca, \textit{flush}, possibilidade de \textit{flush} e textura da mesa. Esses reconhecimentos são simplificados e definidos pelos padrões e pela ordem dos planos implementados; não equivalem a uma avaliação geral de todas as combinações possíveis. A categoria calculada em Java pelo Analyzer é uma informação distinta das crenças \texttt{made\_hand} produzidas pelo Decision.
+
+Com as crenças carregadas, o objetivo \texttt{decide\_action} seleciona uma recomendação inicial. Os planos são apresentados no código em ordem, com alternativas mais específicas antes do plano genérico. O Quadro 3 resume os casos previstos; quando mais de um plano puder corresponder, sua ordem na implementação influencia a escolha.
+
+%%FLOAT Quadro 3
+
+Como exemplo de plano posterior ao pré-flop, o código seguinte seleciona \texttt{call} quando o agente reconhece par com a mesa no flop. A regra de par na mão no pré-flop já foi apresentada na descrição do Decision.
+
+O Código 5.18 mostra a seleção e o registro da recomendação.
+
+%%FLOAT Código 5.18
+
+O objetivo \texttt{final\_action} registra uma crença de recomendação, consultada pelo plano principal antes do ajuste. O quadro descreve as crenças verificadas pelos planos, não uma classificação independente da qualidade da mão. Por exemplo, não há regra inicial específica para trinca no turn ou no river; a textura da mesa é registrada, mas não aparece como condição nos planos de seleção apresentados no programa.
+
+\textbf{Ajuste da recomendação.} O objetivo \texttt{adjust\_recommendation} recebe o relatório, a ação e a justificativa iniciais, além de argumentos de saída. Os dois primeiros planos tratam pot odds disponíveis e iguais a zero: se a ação inicial for \texttt{fold} ou \texttt{call}, ela passa a \texttt{check}. O plano de \texttt{call} foi mostrado anteriormente; o de \texttt{fold} tem o mesmo padrão de métrica e a mesma saída. Essas verificações precedem as comparações entre métricas.
+
+Os três primeiros planos seguintes, reproduzidos de \texttt{decisionAgent.asl}, exigem equity e pot odds disponíveis. Os planos são transcritos integralmente, com quebras de linha adaptadas.
+
+O Código 5.19 apresenta as condições de ajuste.
+
+%%FLOAT Código 5.19
+
+Com ambas as métricas disponíveis, \texttt{fold} inicial pode se tornar \texttt{call} quando a equity é superior às pot odds acrescidas de 0,05. Para \texttt{call} inicial, essa mesma condição mantém a ação e a justificativa; no caso complementar, inclusive na igualdade, a ação passa a \texttt{fold}. O último plano preserva a ação e a justificativa quando nenhum dos anteriores é selecionado, inclusive em situações com métricas indisponíveis. Não há nesses planos um ajuste de \texttt{fold} para \texttt{call} quando a comparação não supera a margem, nem ajuste de \texttt{raise}. O valor 0,05 corresponde a cinco pontos percentuais na escala decimal usada pelas métricas.
+
+O Quadro 4 sintetiza essas alternativas na ordem em que aparecem no código. As condições das linhas intermediárias pressupõem que ambas as métricas estejam disponíveis.
+
+%%FLOAT Quadro 4
+
+O plano principal consulta a crença registrada, aplica o ajuste, envia o objetivo ao Executor e aciona a limpeza. O trecho seguinte mostra essas operações; a implementação de \texttt{clear\_request} remove, entre outras crenças, as da mão, da mesa, do contexto e da recomendação identificadas por \texttt{Id}.
+
+O Código 5.20 apresenta a etapa final do plano.
+
+%%FLOAT Código 5.20
+
+Em duas execuções locais pela API, utilizaram-se sete de paus e dois de ouros, mesa vazia, um adversário e histórico vazio. Com pote de 20 e valor a pagar zero, a recomendação inicial de \texttt{call} foi ajustada para \texttt{check}, com justificativa \texttt{check\_no\_bet\_to\_call}. Com pote de 1 e valor a pagar 99, a resposta foi \texttt{fold}, com justificativa \texttt{fold\_equity\_below\_pot\_odds}: o relatório indicou equity 0,3442 e pot odds 0,99. Esses casos verificam o comportamento para as entradas descritas, sem demonstrar a qualidade estratégica geral das regras.
+
+\subsection{Tratamento de erros e limitações}\label{sec:5-4-6}
+
+A disponibilidade das métricas influencia os ajustes que o Decision pode aplicar; a Seção 5.5 detalha o cálculo e as situações em que equity ou pot odds ficam indisponíveis. Na ausência de uma métrica, ainda pode haver recomendação pela heurística inicial.
+
+Antes de chegar aos agentes, o gateway valida, entre outros itens, a quantidade de cartas na mão, o intervalo de adversários e o fornecimento conjunto de pote e valor a pagar. O exemplo abaixo, de \texttt{MasRequestGateway.java}, rejeita o envio de apenas um dos dois valores. O Código 5.21 mostra a validação.
+
+%%FLOAT Código 5.21
+
+A validação é capturada pelo método \texttt{advise}, que retorna \texttt{ERROR} e a mensagem da exceção. Depois dessa etapa, o Observer verifica duplicidade e quantidade de cartas comunitárias. No teste local com duas cópias do sete de paus, a resposta foi \texttt{ERROR}, com motivo \texttt{invalid\_board\_or\_duplicate\_card}. O código de tratamento no Controller encaminha esse motivo ao Proxy. O Código 5.22 mostra o encaminhamento da falha.
+
+%%FLOAT Código 5.22
+
+Para falhas tratadas na ação interna Java, o Analyzer encaminha \texttt{analysis\_error}, que o Controller converte no motivo \texttt{analysis\_failed}. O Controller também prevê \texttt{history\_error}, mas o programa atual do History não possui um plano explícito que o emita; portanto, não se pode concluir que qualquer falha do History produza essa resposta. Falhas que não resultem nas mensagens previstas podem levar à ausência de resultado até o tempo limite do gateway, descrito na integração Java–Jason. Da mesma forma, o mecanismo de remoção das crenças no Decision ocorre após o envio normal ao Executor e não deve ser confundido com uma garantia de recuperação para toda falha possível.
+
+\subsection{Exemplo de processamento}\label{sec:5-4-7}
+
+Para acompanhar uma solicitação completa, retoma-se o cenário da seção de avaliação: dama de espadas e dama de ouros na mão, nenhuma carta comunitária, um adversário, pote de 20 fichas e valor a pagar igual a zero. Conforme definido naquele cenário, a solicitação é enviada sem histórico; portanto, a informação contextual de que o adversário completou a aposta não é transmitida como evento. Em uma execução local pela API, esses dados produziram a ação \texttt{raise}, com justificativa \texttt{preflop\_pair}. O relatório retornado indicou categoria \texttt{one\_pair}, pot odds iguais a zero e equity estimada de 0,7968 em 5.000 amostras. Essa estimativa é específica dos dados e da implementação utilizados na execução.
+
+O percurso previsto pelos planos permite relacionar o resultado às responsabilidades dos agentes. O Proxy encaminha ao Controller o objetivo de processar a solicitação. O Observer identifica o pré-flop pela ausência de cartas comunitárias; o History recebe a lista vazia e devolve ausência de pressão, nenhum último agressor e contagem zero. O Analyzer solicita a análise Java e o Controller encaminha o relatório ao Decision. Nesse agente, as cartas geram crenças temporárias que permitem reconhecer um par na mão. O plano correspondente ao par no pré-flop seleciona inicialmente \texttt{raise}, com justificativa \texttt{preflop\_pair}. Embora o valor a pagar seja zero, a regra de conversão para \texttt{check} se aplica às ações iniciais de pagar ou desistir, não à de aumentar; por isso, esse ajuste não altera a recomendação. O Executor encaminha a resposta ao Controller e o Proxy a disponibiliza à API.
+
+O exemplo evidencia elementos da arquitetura BDI e da programação em AgentSpeak: as crenças temporárias representam informações da solicitação; objetivos acionam os planos de processamento; e mensagens \texttt{achieve} e \texttt{tell} coordenam pedidos e respostas entre agentes. A resposta observada é apresentada na Seção 6.2; o percurso descrito decorre da leitura dos planos e não constitui, por si só, uma avaliação da qualidade estratégica da recomendação.
+
+\section{Análise probabilística e cálculo das métricas}\label{sec:5-5}
+
+O Analyzer solicita à implementação Java a estimativa de equity e o cálculo das pot odds. Essas métricas compõem o relatório encaminhado ao Decision. A estimativa representa a parcela média do pote em confrontos simulados, incluindo empates, condicionada aos dados e às hipóteses adotadas; ela não garante vitória ou ganho.
+
+\subsection{Estimativa por Monte Carlo}\label{sec:5-5-1}
+
+Quando a quantidade de adversários é informada, o programa realiza 5.000 simulações. Em cada amostra, seleciona duas cartas para cada adversário, completa as cartas comunitárias desconhecidas e compara as melhores mãos. As cartas conhecidas são excluídas do baralho disponível, e uma carta não é atribuída duas vezes no mesmo cenário. Em uma derrota, a parcela do jogador é zero; quando ele está entre k vencedores, sua parcela é 1/k. A equity estimada é a média das parcelas obtidas: NbE = 1X si,N = 5000,(5.1) N em que si é a parcela atribuída ao jogador na simulação i. A Figura 21 apresenta o processo. Os Códigos 5.23 e 5.24 mostram, em sequência, trechos do método \texttt{estimateEquity}, implementado em \texttt{PokerAnalyzer.java}.
+
+%%FLOAT Figura 21
+
+O Código 5.23 inicia cada amostra com as cartas disponíveis, sorteia mãos para adversários com faixas modeladas e completa as demais mãos com cartas disponíveis. Em seguida, completa a mesa. A função \texttt{sampleCombo} utiliza os pesos da faixa e rejeita combinações com cartas já usadas; \texttt{drawCard} escolhe entre as cartas disponíveis.
+
+%%FLOAT Código 5.23
+
+O Código 5.24 continua o mesmo laço. O avaliador compara cada mão adversária com a melhor encontrada; \texttt{tied} conta quantos jogadores compartilham essa melhor mão. Se o jogador estiver entre eles, sua parcela é somada a \texttt{share}. Ao final das amostras, a soma é dividida por \texttt{SAMPLE\_COUNT}.
+
+%%FLOAT Código 5.24
+
+A estimativa só é executada quando o número de adversários está disponível. Caso contrário, a equity permanece ausente, com o estado \texttt{OPPONENT\_COUNT\_MISSING}, como mostra o Código 5.25.
+
+%%FLOAT Código 5.25
+
+\subsection{Hipóteses sobre adversários}\label{sec:5-5-2}
+
+Quando há histórico e identificação do jogador, o modelo atribui pesos às combinações adversárias conforme ações, força estimada, possibilidades de melhoria e tamanho relativo das apostas. O cálculo considera as cartas comunitárias visíveis na rodada de cada ação. Adversários sem faixa modelada recebem cartas disponíveis por sorteio. O relatório informa a cobertura das faixas; se o número de adversários ativos modelados exceder o número informado, a cobertura é considerada inconsistente e as faixas são descartadas para a simulação. Sem histórico, o resumo é desconhecido e não há faixas modeladas.
+
+A semente pseudoaleatória deriva das cartas conhecidas e do número de adversários; o histórico também influencia os pesos das faixas. A repetibilidade pressupõe a mesma entrada e implementação, e não apenas a mesma semente. O número finito de amostras introduz variação na estimativa e não elimina sua dependência das hipóteses do modelo.
+
+\subsection{Pot odds e uso na decisão}\label{sec:5-5-3}
+
+Com pote P e valor adicional a pagar C fornecidos, as pot odds são C/(P + C); quando ambos são zero, o código retorna zero. Sem esses valores, o analisador tenta derivá-los do histórico. Histórico ou identificação insuficiente gera \texttt{HISTORY\_MISSING}; a derivação com evento de \textit{all-in} gera \texttt{SIDE\_POT\_UNSUPPORTED}. Valores explícitos permitem o cálculo mesmo com esse histórico. Sem número de adversários, a equity fica indisponível. O Decision utiliza as métricas nas condições e na ordem apresentadas no Quadro 4, com margem de 0,05; a implementação não calcula o valor esperado completo das ações.
+
+Nos exemplos da seção anterior, a equity de 0,7968 para o par de damas representa a parcela média simulada do pote. Já no caso de sete de paus e dois de ouros, a equity de 0,3442 foi comparada às pot odds de 0,99 acrescidas da margem. Esses resultados ilustram o cálculo e seu uso na decisão, sem constituir uma avaliação estratégica abrangente.
+
+\section{Interface e limitações}\label{sec:5-6}
+
+A interface apresenta a leitura, as opções de correção, a recomendação e sua justificativa. Erros de leitura e rede são informados ao usuário. Não há captura contínua, rastreamento espacial ou sobreposição de cartas na imagem.

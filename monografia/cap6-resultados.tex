@@ -1,0 +1,63 @@
+\chapter{Resultados e discussão}\label{sec:6}
+
+\section{Validação da estimativa de equity}\label{sec:6-1}
+
+A Tabela 5 apresenta os sete cenários de river e a Tabela 6 os dois de turn. Em todos, considera-se um adversário, histórico vazio e 5.000 amostras. Os símbolos $\spadesuit$, $\heartsuit$, $\diamondsuit$e $\clubsuit$indicam espadas, copas, ouros e paus; T representa dez. As contagens são apresentadas na ordem vitórias, empates e derrotas do jogador, e as diferenças são calculadas antes do arredondamento.
+
+%%FLOAT Tabela 5
+
+%%FLOAT Tabela 6
+
+No primeiro caso, o \textit{royal flush} na mesa pertence a ambos os jogadores; a parcela é metade do pote em todas as combinações. No segundo, o jogador possui o \textit{royal flush} e vence todos os confrontos enumerados. No terceiro, a enumeração encontrou 887 vitórias, um empate e 102 derrotas; a equity de referência é (887 + 0, 5)/990, aproximadamente 89,65\%. A estimativa foi 90,29\%, com diferença absoluta aproximada de 0,64 ponto percentual.
+
+A maior diferença absoluta entre os nove casos das tabelas foi de aproximadamente 0,87 ponto percentual, e a média das diferenças não arredondadas foi de aproximadamente 0,32 ponto percentual. Três situações em que todos os confrontos têm o mesmo resultado contribuem com erro zero; considerando apenas os seis demais casos, a média foi de aproximadamente 0,48 ponto percentual.
+
+Além desses casos, foram executados 55 estados gerados por sorteio. A Tabela 7 resume as diferenças absolutas dos 64 estados, incluindo os nove anteriores. A média e a mediana foram calculadas antes do arredondamento.
+
+%%FLOAT Tabela 7
+
+Em seis dos 64 estados, a diferença superou um ponto percentual. A maior ocorreu no river com dama e quatro de paus e mesa quatro de copas, rei de ouros, valete de copas, dois de paus e três de copas: a referência foi aproximadamente 59,70\%, e a estimativa, 60,95\%. Os resultados completos identificam as cartas e contagens de cada confronto.
+
+Para essa bateria, a diferença média de 0,39 ponto percentual e a mediana de 0,28 ponto percentual indicam proximidade entre as estimativas e a referência nos estados examinados. Ao mesmo tempo, os seis casos acima de um ponto percentual e o máximo de 1,25 ponto percentual mostram que a média não descreve igualmente todos os resultados. Trata-se de um resultado favorável nas condições testadas, não de uma garantia de precisão para qualquer situação de jogo.
+
+Esses números descrevem apenas as entradas e sementes utilizadas. Os estados sorteados não caracterizam necessariamente partidas reais e a composição dos grupos inclui casos selecionados; a bateria não mede a variação entre sementes para uma mesma entrada, nem permite generalizar a precisão para outras rodadas, múltiplos adversários ou faixas ponderadas. O avaliador independente foi desenvolvido para esta verificação, e os resultados não comprovam que a recomendação estratégica seja ótima.
+
+\section{Estudo de caso: par de damas no pré-flop}\label{sec:6-2}
+
+A solicitação apresentada na metodologia foi executada pela API com dama de espadas e dama de ouros, mesa vazia, um adversário, pote de 20 fichas e valor a pagar igual a zero. O histórico não foi enviado. A Tabela 8 apresenta a resposta observada; a solicitação e a resposta completas são reproduzidas pelo programa \texttt{poker-ai/scripts/} \texttt{verify-queens-case.py}.
+
+%%FLOAT Tabela 8
+
+A resposta recomendou aumentar. Pela leitura dos planos, a mesa vazia é identificada como pré-flop e o par na mão ativa a regra que seleciona \texttt{raise}. Embora as pot odds disponíveis sejam zero, os planos que convertem uma ação para \texttt{check} correspondem às ações iniciais \texttt{call} ou \texttt{fold}; a recomendação de aumentar é preservada. Essa explicação é uma inferência a partir da implementação, não uma observação direta da troca de mensagens.
+
+A distribuição das responsabilidades entre os agentes para esse cenário é apresentada no exemplo de processamento da Seção 5.4.7. A tabela registra os valores observados na resposta; a relação com as etapas internas é inferida a partir dos planos, sem uma trilha direta das mensagens.
+
+A equity de 0,7968 representa a parcela média do pote estimada nas simulações, sob as hipóteses do modelo. Como não há histórico informado, o resumo adversário retornou classificação e cobertura desconhecidas. O resultado confirma a resposta para esta entrada, mas não demonstra que aumentar seja estrategicamente ótimo. A comparação com uma referência estratégica equivalente permanece pendente.
+
+\section{Estudo de caso: mão final de 2003}\label{sec:6-3}
+
+Para o ponto de decisão no flop descrito na metodologia, o protótipo recebeu cinco de ouros e quatro de espadas na mão; valete de espadas, cinco de espadas e quatro de paus na mesa; um adversário; e valor a pagar de 175.000 fichas. O histórico informado registra somente o \textit{check} de Moneymaker e a aposta de Farha no flop. A resposta para o pote estimado de 385.000 fichas é apresentada na Tabela 9.
+
+%%FLOAT Tabela 9
+
+OrelatórioJavaclassificouamãocomodoispares.Ajustificativa \texttt{flop\_pair\_with\_board}, por sua vez, corresponde à regra simplificada usada pelo Decision para reconhecer um valor da mão também presente na mesa; ela não é uma classificação completa dos dois pares. Pela leitura dos planos, essa regra seleciona inicialmente \texttt{call}. Como a equity retornada é superior às pot odds acrescidas de 0,05, o plano de ajuste preserva a ação e a justificativa. Essa explicação do percurso decorre da análise do código; a resposta da API, por si só, não registra uma trilha de execução dos agentes.
+
+Essa diferença evidencia que a regra utilizada para selecionar a ação não expressa toda a informação presente na classificação da mão. Uma evolução possível é incorporar mais características do relatório às regras de decisão e às justificativas, tornando explícito como elas influenciam a sugestão. O resultado observado, por si só, não estabelece que pagar seja uma decisão incorreta.
+
+Na distribuição de responsabilidades prevista para esse caso, o Proxy encaminha a solicitação ao Controller, que aciona os demais agentes. O Observer identifica o flop pelas três cartas comunitárias e verifica o estado recebido. O History percorre os eventos informados e identifica a aposta de Farha como ação agressiva na rodada. O Analyzer solicita a análise Java, cujo relatório inclui a classificação de dois pares, a equity, as pot odds e o resumo adversário. O Decision utiliza o estado e o relatório nas regras descritas acima e envia a decisão ao Executor; este a encaminha ao Controller, que a retorna ao Proxy e à integração com a API. Os campos da tabela foram observados na resposta, enquanto a sequência de responsabilidades é interpretada a partir da implementação, sem registro direto das mensagens internas.
+
+Na variante com pote de 375.000 fichas, mantendo as demais entradas, a API retornou a mesma ação, justificativa e equity, enquanto as pot odds passaram a aproximadamente 0,3182. Assim, as duas hipóteses de pote consideradas não alteraram a recomendação nessa execução. Os valores de pote são estimativas, e o histórico informado é parcial; a equity de 0,7502 é condicionada às hipóteses de amostragem e aos pesos produzidos pelo modelo, não à mão real de Farha. A classificação \texttt{STRONG} e a cobertura \texttt{COMPLETE} são rótulos do resumo implementado, e não uma medida validada de certeza sobre as cartas do adversário.
+
+O protótipo recomendou pagar, enquanto os relatos adotados registram que Moneymaker aumentou após a aposta de Farha (CARD PLAYER, 2006; LUCCHESI, 2008). A divergência descreve ações diferentes no ponto reconstruído, mas não determina qual delas seria estrategicamente superior. Além das incertezas sobre o pote e as divergências entre relatos, o protótipo não recebe posição, tamanho das pilhas ou características pessoais do adversário. O desfecho histórico não é consequência da ação simulada pelo sistema e, portanto, não valida nem invalida a recomendação.
+
+\section{Demonstração do fluxo no Android}\label{sec:6-4}
+
+Foi realizada uma demonstração funcional em um dispositivo Android, com o aplicativo executado pelo Expo Go e conectado aos serviços pela rede. Nessa execução, foi fotografada uma imagem de duas cartas exibidas em outra tela. Na revisão, o aplicativo apresentou valete e dois de paus, com a rodada pré-flop selecionada e sem cartas comunitárias; o pote e o valor a pagar apareciam como não visíveis. Após a confirmação, a interface exibiu a sugestão de pagar e a classificação de carta alta. As telas são apresentadas na Figura 12; elas registram a revisão e a resposta, mas não permitem, por si só, verificar se as cartas apresentadas correspondem à imagem fotografada.
+
+Essa observação registra uma execução pontual do percurso entre captura, leitura, revisão e resposta. Ela não constitui uma avaliação abrangente de integração, usabilidade ou precisão visual em diferentes dispositivos e condições de captura. A qualidade estratégica da recomendação apresentada também não foi avaliada nessa demonstração.
+
+\section{Discussão geral}\label{sec:6-5}
+
+As avaliações apresentadas examinam aspectos complementares do protótipo. A comparação com a enumeração independente indica proximidade da estimativa de equity nos 64 estados de turn e river considerados, com um adversário e sem histórico. Os casos de decisão mostram que a API retornou ações e justificativas para as entradas selecionadas; a leitura dos planos permite relacionar essas respostas às regras implementadas. A demonstração no Android, por sua vez, registra uma execução do percurso da fotografia à apresentação da sugestão após a revisão pelo usuário.
+
+Em conjunto, as evidências mostram que o protótipo produz sugestões justificadas nas condições examinadas, mas não demonstram sua utilidade ou superioridade. A avaliação da equity não abrange todas as configurações, e o caso histórico não determina a qualidade estratégica da ação. A avaliação das recomendações exige referências estratégicas e participação de jogadores ou especialistas.

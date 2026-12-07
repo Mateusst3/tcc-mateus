@@ -1,0 +1,91 @@
+\chapter{Metodologia}\label{sec:2}
+
+Este capítulo descreve os procedimentos metodológicos adotados para a concepção, o desenvolvimento e a avaliação do protótipo. A abordagem detalha a classificação da pesquisa, as ferramentas de hardware e software utilizadas e as etapas do desenvolvimento do aplicativo móvel integrado ao sistema multiagente.
+
+\section{Classificação da pesquisa}\label{sec:2-1}
+
+Quanto à sua natureza, esta pesquisa classifica-se como aplicada. Segundo Gil (2019), a pesquisa aplicada busca gerar conhecimentos voltados a problemas práticos. Neste trabalho, o problema é o apoio à decisão em partidas presenciais de pôquer.
+
+Quanto aos objetivos, a pesquisa é caracterizada como exploratória. O caráter exploratório justifica-se pela necessidade de investigar a integração entre desenvolvimento móvel multiplataforma, visão computacional e Inteligência Artificial Distribuída, especialmente quanto à comunicação entre uma interface React Native, um serviço Python de identificação visual e agentes implementados em Jason. O trabalho envolve a avaliação de técnicas de interação, representação do estado da partida e processamento distribuído dos dados.
+
+Do ponto de vista da abordagem, o trabalho combina análise qualitativa e quantitativa. A modelagem e a análise dos planos e responsabilidades dos agentes são examinadas qualitativamente. A avaliação quantitativa compara estimativas de equity com resultados de enumeração independente em cenários selecionados. A precisão da identificação das cartas, a latência dos serviços e a experiência de uso em dispositivo físico não foram medidas nesta avaliação.
+
+\section{Materiais e ferramentas}\label{sec:2-2}
+
+Para a execução do projeto, foi selecionado um conjunto de tecnologias compatíveis com os requisitos de portabilidade, manutenção e comunicação em rede de uma aplicação móvel multiplataforma.
+
+\subsection{Hardware}\label{sec:2-2-1}
+
+O aplicativo é destinado a smartphones Android ou iOS com câmera e acesso à rede. O aparelho captura ou seleciona uma fotografia, permite revisar o estado identificado e consulta as APIs. Foi realizada uma demonstração pontual em Android; o funcionamento em diferentes dispositivos e condições ainda requer avaliação.
+
+\subsection{Software e frameworks}\label{sec:2-2-2}
+
+Expo e React Native: conjunto adotado para implementar a interface móvel com uma base de código em TypeScript para Android e iOS. O Expo fornece ferramentas de desenvolvimento, módulos nativos e serviços de compilação, enquanto o React Native renderiza componentes por meio das interfaces nativas das plataformas.
+
+Expo Image Picker: módulo usado para abrir a câmera do sistema ou selecionar uma imagem da galeria. O aplicativo utiliza \textit{expo-image-manipulator} para preparar a fotografia antes do envio.
+
+Python e FastAPI: tecnologias adotadas no serviço independente de visão computacional. O Python permite integrar bibliotecas e modelos voltados ao processamento de imagens, enquanto o FastAPI disponibiliza endpoints HTTP tipados para receber as capturas e devolver as cartas detectadas, suas confianças e caixas delimitadoras normalizadas (FASTAPI, [s.d.]).
+
+Plataforma Jason: interpretador para a linguagem AgentSpeak, utilizado para a implementação do sistema multiagente. O Jason, rodando sobre a máquina virtual Java, foi responsável por processar a lógica BDI (Belief-Desire-Intention), gerenciando as crenças e objetivos dos agentes estratégicos.
+
+Spring Boot e Java Development Kit (JDK 17): tecnologias utilizadas na API HTTP que recebe o estado estruturado e confirmado da partida, integra-se ao Jason e devolve a recomendação ao aplicativo. A API Java não processa imagens.
+
+Visual Studio Code e IntelliJ IDEA: ambientes de desenvolvimento utilizados para a codificação em TypeScript/React Native, Python e Java/AgentSpeak.
+
+Codex, da OpenAI: ferramenta de inteligência artificial utilizada como apoio à revisão, à geração de diagramas, à realização de testes e a pesquisas relacionadas ao trabalho (OPENAI, [s.d.]).
+
+\section{Modelagem do sistema multiagente}\label{sec:2-3}
+
+O estado da partida é representado por cartas, valores e histórico opcional recebidos pela API. Os agentes identificam a rodada pelas cartas comunitárias e se comunicam para validar e analisar o estado e produzir a recomendação.
+
+\section{Implementação e integração}\label{sec:2-4}
+
+A etapa de codificação foi subdividida em três frentes paralelas:
+
+\begin{itemize}
+  \item Aplicativo móvel (Expo/React Native): captura ou seleção de fotografia, revisão das cartas, comunicação HTTP e apresentação da recomendação.
+  \item Serviço de visão computacional (Python/FastAPI): recebimento e validação das imagens, execução do detector de cartas e devolução das classes, níveis de confiança e coordenadas normalizadas.
+  \item Backend estratégico (Spring Boot e Jason): programação das regras lógicas dos agentes e disponibilização de uma API REST. Após a confirmação do usuário, o aplicativo envia o estado da mesa em JSON, e o backend devolve a ação recomendada e sua justificativa.
+\end{itemize}
+
+\section{Testes e refinamento}\label{sec:2-5}
+
+A avaliação apresentada neste trabalho compreende a comparação da equity estimada com uma enumeração independente e a execução, pela API estratégica, de dois cenários de decisão. As respostas são discutidas à luz dos dados fornecidos e dos planos implementados. A interpretação das etapas internas baseia-se na leitura do código, pois as respostas não registram uma trilha completa das mensagens. Testes de reconhecimento com imagens revisadas, avaliação de usabilidade e medição de latência em dispositivo físico permanecem para trabalhos futuros.
+
+\section{Validação da estimativa de equity}\label{sec:2-6}
+
+Para verificar a estimativa de equity, foram utilizados 64 estados de Texas Hold'em, todos com um adversário e sem histórico: nove casos selecionados e 55 gerados por sorteio pseudoaleatório, com semente 20261109. Os casos selecionados compreendem sete estados no river e dois no turn, incluindo empate obrigatório, vitórias garantidas e casos mistos. Os adicionais compreendem 50 estados no river e cinco no turn, com cartas distintas selecionadas de um baralho completo.
+
+Como referência, um programa independente em Python enumera as combinações de cartas adversárias e da mesa e avalia as melhores mãos de cinco cartas. Em cada confronto, atribui ao jogador 1 pela vitória, 0,5 pelo empate e 0 pela derrota. A média é comparada à equity de 5.000 amostras retornada pela API. No river, há 45 cartas desconhecidas e 990 mãos adversárias. No turn, são 46 escolhas para a carta final e, para cada uma, 990 mãos adversárias, totalizando 45.540 confrontos equiprováveis. Sem histórico, o protótipo não utiliza faixa ponderada, tornando compatível a comparação com a distribuição uniforme da enumeração.
+
+Para cada caso são registrados cartas, contagens de resultados, equity de referência, equity estimada e diferença absoluta em pontos percentuais. O programa de referência está em \texttt{poker-ai/scripts/validate-equity.py}; a opção \texttt{–expanded} reproduz a bateria, e os resultados observados estão em \texttt{poker-ai/scripts/equity-results.jsonl}. A semente de geração dos estados é distinta da semente usada pelo protótipo nas simulações. O teste não mede a variação entre sementes para uma mesma entrada e não avalia a qualidade estratégica da ação recomendada.
+
+\section{Cenário inicial de avaliação}\label{sec:2-7}
+
+Para iniciar a avaliação do sistema multiagente, foi utilizado um cenário de Texas Hold'em na rodada pré-flop. O jogador possui a dama de espadas e a dama de ouros, não há cartas comunitárias e permanece um adversário ativo. O adversário completou a aposta e, no momento da decisão, o jogador não precisa acrescentar fichas para continuar. Para o teste, considera-se um pote atual de 20 fichas e um valor adicional para pagar igual a zero.
+
+A Figura 1 apresenta as informações conhecidas no início desse cenário. As cartas do adversário são desconhecidas e não são fornecidas ao sistema.
+
+%%FLOAT Figura 1
+
+O estado confirmado foi enviado aos agentes sem histórico de ações. A informação de que o adversário completou a aposta contextualiza o cenário, mas não foi representada como evento na solicitação, evitando uma sequência incompleta. A execução pela API permite verificar a ação, a justificativa e as métricas retornadas; a interpretação das etapas internas é fundamentada na leitura dos planos, pois a resposta não fornece uma trilha das mensagens entre agentes.
+
+O resultado é examinado considerando o valor a pagar igual a zero e as regras implementadas. Uma comparação com referência estratégica em condições equivalentes permanece pendente; o cenário isolado não constitui uma avaliação completa da qualidade das recomendações.
+
+\section{Estudo de caso com mão histórica}\label{sec:2-8}
+
+Como complemento aos cenários controlados, foi analisado um ponto de decisão de uma mão histórica documentada. A solicitação contém apenas informações disponíveis ao jogador naquele momento e representáveis pelo protótipo. A recomendação, sua justificativa e as métricas retornadas são comparadas à ação histórica, considerando as informações ausentes e as limitações da implementação.
+
+O caso selecionado é a mão final entre Chris Moneymaker e Sam Farha no evento principal da World Series of Poker de 2003. A análise adotou a perspectiva de Moneymaker, que possuía cinco de ouros e quatro de espadas. A WSOP registra as cartas dos dois jogadores; contudo, para reproduzir a informação disponível durante a partida, as cartas de Farha não foram fornecidas ao sistema (WORLD SERIES OF POKER, 2012).
+
+No flop, foram abertas as cartas valete de espadas, cinco de espadas e quatro de paus, formando dois pares para Moneymaker, conforme o relato de Lucchesi (2008). O ponto de decisão proposto ocorre depois de uma aposta de Farha e antes da resposta de Moneymaker. Os relatos informam que Moneymaker passou, Farha apostou 175.000 fichas e, em seguida, Moneymaker aumentou (CARD PLAYER, 2006; LUCCHESI, 2008). A ação histórica foi usada como referência de comparação, sem presumir que seja a única decisão possível ou uma estratégia ótima.
+
+A Figura 2 apresenta a reconstrução adotada para esse ponto da mão. Os naipes do flop são baseados em Lucchesi (2008), embora outros relatos consultados apresentem divergências. A aposta de Farha é de 175.000 fichas, valor adicional necessário para Moneymaker pagar.
+
+O pote adotado é uma estimativa, não um valor confirmado diretamente nas fontes. Lucchesi (2008) relata um aumento para 100.000 fichas no pré-flop e o pagamento pelo adversário. May (2003) registra um ante de 5.000 fichas por jogador no início do confronto final, mas não confirma sua permanência na mão decisiva. Assumindo essas contribuições e o mesmo ante na mão, o pote antes da resposta de Moneymaker seria de 385.000 fichas: 200.000 do pré-flop, 10.000 em antes e 175.000 da aposta no flop. Sem os antes, sob as mesmas hipóteses, seria de 375.000 fichas. A interpretação do teste considera essa estimativa e as divergências entre as fontes.
+
+%%FLOAT Figura 2
+
+A comparação com a ação histórica não constitui, isoladamente, uma medida de qualidade estratégica: o jogador pode ter considerado posição, tamanho das pilhas ou características do adversário que não estão disponíveis ao sistema. Como a recomendação do protótipo diferiu da ação histórica, o restante da partida não é tratado como consequência dessa recomendação. O estudo examina o ponto de decisão selecionado a partir do histórico que efetivamente ocorreu.
+
+Na solicitação executada, o histórico contém apenas dois eventos do flop: o \textit{check} de Moneymaker e a aposta de 175.000 fichas de Farha. As ações pré-flop não foram incluídas como eventos, pois os relatos consultados não estabelecem uma sequência suficientemente detalhada de contribuições para reproduzi-las sem suposições adicionais. O pote e o valor a pagar são informados explicitamente. Além do pote estimado de 385.000 fichas, foi executada uma variante de 375.000, sem os antes presumidos. As entradas e respostas são registradas pelo programa \texttt{poker-ai/scripts/verify-historical-case.py}. O relato de May (2003) diverge dos demais ao descrever as ações da mão final; para o ponto de decisão e a sequência de apostas, adota-se a reconstrução de Lucchesi (2008) e Card Player (2006).

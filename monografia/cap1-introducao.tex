@@ -1,0 +1,38 @@
+\chapter{Introdução}\label{sec:1}
+
+No Texas Hold'em, os jogadores tomam decisões a partir de informações incompletas: embora conheçam suas próprias cartas, as cartas comunitárias e as ações observadas, não conhecem as cartas dos adversários. A escolha de uma ação envolve, portanto, a interpretação do estado da partida, das apostas e das possibilidades de resultado. Em uma mesa física, obter e organizar essas informações também exige registrar os dados disponíveis durante o jogo.
+
+Este trabalho investiga como um sistema multiagente pode analisar o estado de uma partida e gerar uma sugestão de ação acompanhada de justificativa. A lógica de decisão utiliza agentes programados em AgentSpeak e executados em Jason, com base na arquitetura BDI (\textit{Belief-Desire-Intention}) (RAO, 1996; BORDINI; HÜBNER; WOOLDRIDGE, 2007). Os agentes distribuem responsabilidades de validação, interpretação do histórico, análise e decisão, aplicando regras heurísticas às informações disponíveis. O sistema utiliza a plataforma JaCaMo, que integra tecnologias para programação de agentes, ambientes e organizações (BOISSIER et al., 2013).
+
+Para permitir a interação com o sistema, foi desenvolvido um protótipo móvel que captura ou seleciona uma fotografia e solicita a identificação visual das informações. O usuário pode revisar e corrigir a leitura antes de enviar o estado confirmado para análise; a sugestão retornada é apresentada no aplicativo. A separação entre interface, serviço de visão e sistema multiagente permite examinar o processamento e as respostas dos agentes sem presumir a qualidade estratégica das recomendações.
+
+A avaliação apresentada concentra-se nas respostas do sistema em cenários selecionados, na comparação da estimativa de equity com uma referência independente e em uma demonstração pontual do fluxo no Android. A precisão do reconhecimento visual em condições variadas, a usabilidade e a utilidade estratégica das sugestões permanecem como questões para avaliação futura.
+
+\section{Problema de pesquisa}\label{sec:1-1}
+
+Em partidas de Texas Hold'em, a escolha de uma ação depende da interpretação de informações disponíveis em diferentes momentos da mão, como as cartas do jogador, as cartas comunitárias, o pote e as apostas realizadas. Como as cartas dos adversários permanecem ocultas, essas decisões são tomadas sob informação imperfeita. Nesse contexto, surge o problema de como organizar e analisar os dados disponíveis para fornecer ao jogador uma recomendação de ação acompanhada de justificativa.
+
+Este trabalho investiga o uso de um sistema multiagente para apoiar esse processo. A pesquisa é orientada pela seguinte questão: como um sistema multiagente implementado em Jason, no contexto da plataforma JaCaMo, pode analisar informações disponíveis de uma partida de Texas Hold'em e gerar sugestões de ação acompanhadas de justificativa?
+
+\section{Objetivo geral}\label{sec:1-2}
+
+Desenvolver um sistema multiagente implementado em Jason, no contexto da plataforma JaCaMo, que analise informações confirmadas de uma partida de Texas Hold'em e apresente sugestões de ação acompanhadas de justificativa, avaliando seu processamento e suas respostas em cenários selecionados.
+
+\section{Objetivos específicos}\label{sec:1-3}
+
+Para alcançar o objetivo geral, são definidos os seguintes objetivos específicos:
+
+\begin{itemize}
+  \item Identificar e representar as informações relevantes de uma partida de Texas Hold'em para o apoio à decisão, incluindo cartas conhecidas, rodada, contexto de apostas e histórico disponível.
+  \item Modelar um sistema multiagente baseado na arquitetura BDI, definindo as responsabilidades dos agentes, os objetivos que perseguem e as informações trocadas entre eles.
+  \item Implementar o sistema multiagente em AgentSpeak, com execução em Jason e integração pela plataforma JaCaMo, para analisar o estado confirmado da partida e produzir uma recomendação acompanhada de justificativa.
+  \item Integrar o sistema multiagente aos demais componentes do protótipo, permitindo a captura ou seleção de uma fotografia, a revisão das informações pelo usuário e a apresentação da recomendação no aplicativo móvel.
+  \item Examinar o processamento e as recomendações em cenários selecionados de Texas Hold'em, considerando as responsabilidades dos agentes e os limites das evidências obtidas.
+  \item Comparar as estimativas de equity produzidas pelo sistema com uma referência obtida por enumeração independente em cenários selecionados.
+\end{itemize}
+
+\section{Delimitação do escopo}\label{sec:1-4}
+
+O trabalho concentra-se na análise do estado da partida e nas recomendações dos agentes. O aplicativo e o serviço de visão utilizam fotografias para apoiar a entrada de dados; o usuário revisa e confirma a leitura antes do envio.
+
+O protótipo não apresenta sobreposições em tempo real. Suas recomendações são heurísticas, sem garantia de estratégia ótima ou lucro. A avaliação dos agentes com estados confirmados é distinta da avaliação do reconhecimento visual.
