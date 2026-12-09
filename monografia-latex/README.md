@@ -27,4 +27,6 @@ Se estiver usando Overleaf, envie toda esta pasta e selecione `main.tex` como do
 
 O arquivo `conteudo.tex` é a fonte principal do texto. A versão atual do protótipo usa fotografias e confirmação manual; não implementa sobreposições em tempo real. O título escolhido e o texto acadêmico ainda devem ser revisados com o orientador. As equações são compostas em LaTeX; o brasão e as imagens de terceiros têm suas fontes indicadas no documento.
 
-O `main.pdf` incluído no repositório é anterior às alterações nos arquivos `.tex` e deve ser recompilado antes de ser utilizado.
+As listagens de código do capítulo 5 e do Apêndice A são lidas diretamente dos arquivos do repositório (`\codepath` aponta para a raiz), com a numeração original das linhas. Por isso, compile a monografia dentro do repositório completo; se um arquivo citado mudar, confira as linhas indicadas no texto.
+
+O arquivo `poker-hand-rankings.pdf` é a figura da hierarquia das mãos e precisa estar nesta pasta para a compilação.
