@@ -1,28 +1,59 @@
+% !TeX root = main.tex
 \chapter{Introdução}
 
-Interfaces móveis permitem acessar sistemas de apoio à decisão em dispositivos de uso cotidiano. Este trabalho investiga o uso de um aplicativo desenvolvido com Expo e React Native para registrar o estado de uma partida de \textit{poker} e apresentar uma recomendação ao jogador.
+No Texas Hold'em, os jogadores tomam decisões a partir de informações incompletas: embora conheçam suas próprias cartas, as cartas comunitárias e as ações observadas, não conhecem as cartas dos adversários. A escolha de uma ação envolve, portanto, a interpretação do estado da partida, das apostas e das possibilidades de resultado. Em uma mesa física, obter e organizar essas informações também exige registrar os dados disponíveis durante o jogo.
 
-O \textit{poker} é um jogo de informação incompleta: os participantes não conhecem, por exemplo, as cartas dos adversários. Suas decisões envolvem probabilidade, gestão de risco e interpretação das ações dos demais jogadores. O registro da partida em uma mesa física apresenta desafios diferentes daqueles encontrados no ambiente \textit{online}.
+Este trabalho investiga como um sistema multiagente pode analisar o estado de uma partida e gerar uma sugestão de ação acompanhada de justificativa. A lógica de decisão utiliza agentes programados em AgentSpeak e executados em Jason, com base na arquitetura BDI (\textit{Belief-Desire-Intention}) (RAO, 1996; BORDINI; HÜBNER; WOOLDRIDGE, 2007). Os agentes distribuem responsabilidades de validação, interpretação do histórico, análise e decisão, aplicando regras heurísticas às informações disponíveis. O sistema utiliza a plataforma JaCaMo, que integra tecnologias para programação de agentes, ambientes e organizações (BOISSIER et al., 2013).
 
-O objetivo é desenvolver um protótipo que utilize fotografias para apoiar o registro da partida e apresente recomendações produzidas por um sistema multiagente. A contribuição da ferramenta para a qualidade das decisões e para a carga cognitiva do jogador ainda precisa ser avaliada com usuários.
+Para permitir a interação com o sistema, foi desenvolvido um protótipo móvel que captura ou seleciona uma fotografia e solicita a identificação visual das informações. O usuário pode revisar e corrigir a leitura antes de enviar o estado confirmado para análise; a sugestão retornada é apresentada no aplicativo. A separação entre interface, serviço de visão e sistema multiagente permite examinar o processamento e as respostas dos agentes sem presumir a qualidade estratégica das recomendações.
 
-A lógica de decisão utiliza agentes Jason, interpretados em AgentSpeak e organizados segundo o modelo BDI (\textit{Belief-Desire-Intention}). Os agentes validam o estado recebido, analisam o histórico e as métricas disponíveis e produzem uma recomendação baseada em heurísticas.
+A avaliação apresentada concentra-se nas respostas do sistema em cenários selecionados, na comparação da estimativa de equity, isto é, da parcela esperada do pote, com uma referência independente e em uma demonstração pontual do fluxo no Android. A Seção~\ref{sec:equity} apresenta esse conceito. A precisão do reconhecimento visual em condições variadas, a usabilidade e a utilidade estratégica das sugestões permanecem como questões para avaliação futura.
 
-O projeto reúne desenvolvimento móvel, visão computacional e sistemas multiagentes. A separação entre esses componentes permite estudar a integração dos serviços e revisar as sugestões antes de atribuir qualidade estratégica a elas.
+\section{Problema de pesquisa}
 
-O protótipo captura a imagem da mesa, solicita a identificação das cartas, submete o estado confirmado ao sistema multiagente e apresenta uma sugestão. Ele serve como base para investigar reconhecimento de cartas, usabilidade móvel e tomada de decisão em ambientes de incerteza.
+Em partidas de Texas Hold'em, a escolha de uma ação depende da interpretação de informações disponíveis em diferentes momentos da mão, como as cartas do jogador, as cartas comunitárias, o pote e as apostas realizadas. Como as cartas dos adversários permanecem ocultas, essas decisões são tomadas sob informação imperfeita. Nesse contexto, surge o problema de como organizar e analisar os dados disponíveis para fornecer ao jogador uma recomendação de ação acompanhada de justificativa.
+
+Este trabalho investiga o uso de um sistema multiagente para apoiar esse processo. A pesquisa é orientada pela seguinte questão: como um sistema multiagente implementado em Jason, no contexto da plataforma JaCaMo, pode analisar informações disponíveis de uma partida de Texas Hold'em e gerar sugestões de ação acompanhadas de justificativa?
+
+\section{Objetivo geral}
+
+Desenvolver um sistema multiagente implementado em Jason, no contexto da plataforma JaCaMo, que analise informações confirmadas de uma partida de Texas Hold'em e apresente sugestões de ação acompanhadas de justificativa, avaliando seu processamento e suas respostas em cenários selecionados.
+
+\section{Objetivos específicos}
+
+Para alcançar o objetivo geral, são definidos os seguintes objetivos específicos:
+
+\begin{itemize}
+\item Identificar e representar as informações relevantes de uma partida de Texas Hold'em para o apoio à decisão, incluindo cartas conhecidas, rodada, contexto de apostas e histórico disponível.
+
+\item Modelar um sistema multiagente baseado na arquitetura BDI, definindo as responsabilidades dos agentes, os objetivos que perseguem e as informações trocadas entre eles.
+
+\item Implementar o sistema multiagente em AgentSpeak, com execução em Jason e integração pela plataforma JaCaMo, para analisar o estado confirmado da partida e produzir uma recomendação acompanhada de justificativa.
+
+\item Integrar o sistema multiagente aos demais componentes do protótipo, permitindo a captura ou seleção de uma fotografia, a revisão das informações pelo usuário e a apresentação da recomendação no aplicativo móvel.
+
+\item Examinar o processamento e as recomendações em cenários selecionados de Texas Hold'em, considerando as responsabilidades dos agentes e os limites das evidências obtidas.
+
+\item Comparar as estimativas de equity produzidas pelo sistema com uma referência obtida por enumeração independente em cenários selecionados.
+\end{itemize}
+
+\section{Delimitação do escopo}
+
+O protótipo desenvolvido neste trabalho é denominado Poker Assist. Ele reúne uma aplicação móvel, um serviço de visão computacional e um sistema multiagente acessado por uma API. O trabalho concentra-se na análise do estado da partida e nas recomendações dos agentes. O aplicativo e o serviço de visão utilizam fotografias para apoiar a entrada de dados; o usuário revisa e confirma a leitura antes do envio.
+
+O protótipo não apresenta sobreposições em tempo real. Suas recomendações são heurísticas, sem garantia de estratégia ótima ou lucro. A avaliação dos agentes com estados confirmados é distinta da avaliação do reconhecimento visual.
 
 \chapter{Metodologia}
 
-Este capítulo descreve os procedimentos metodológicos adotados para a concepção, o desenvolvimento e a validação do sistema proposto. A abordagem detalha a classificação da pesquisa, as ferramentas de hardware e software utilizadas e as etapas do desenvolvimento do aplicativo móvel integrado ao sistema multiagente.
+Este capítulo descreve os procedimentos metodológicos adotados para a concepção, o desenvolvimento e a avaliação do protótipo. A abordagem detalha a classificação da pesquisa, as ferramentas de hardware e software utilizadas e as etapas do desenvolvimento do aplicativo móvel integrado ao sistema multiagente.
 
 \section{Classificação da pesquisa}
 
-Quanto à sua natureza, esta pesquisa classifica-se como aplicada. Segundo Gil (2019), a pesquisa aplicada busca gerar conhecimentos voltados a problemas práticos. Neste trabalho, o problema é o apoio à decisão em partidas presenciais de poker.
+Quanto à sua natureza, esta pesquisa classifica-se como aplicada. Segundo Gil (2019), a pesquisa aplicada busca gerar conhecimentos voltados a problemas práticos. Neste trabalho, o problema é o apoio à decisão em partidas presenciais de pôquer.
 
 Quanto aos objetivos, a pesquisa é caracterizada como exploratória. O caráter exploratório justifica-se pela necessidade de investigar a integração entre desenvolvimento móvel multiplataforma, visão computacional e Inteligência Artificial Distribuída, especialmente quanto à comunicação entre uma interface React Native, um serviço Python de identificação visual e agentes implementados em Jason. O trabalho envolve a avaliação de técnicas de interação, representação do estado da partida e processamento distribuído dos dados.
 
-Do ponto de vista da abordagem, o trabalho utiliza um método misto (qualitativo e quantitativo). A etapa de desenvolvimento e modelagem dos agentes segue uma abordagem qualitativa ao definir comportamentos e regras de inferência. A validação envolve aspectos quantitativos, como a precisão da identificação das cartas, a aferição das probabilidades calculadas, a latência dos serviços HTTP e o tempo decorrido entre a captura da imagem e a apresentação da recomendação no aplicativo.
+Do ponto de vista da abordagem, o trabalho combina análise qualitativa e quantitativa. A modelagem e a análise dos planos e responsabilidades dos agentes são examinadas qualitativamente. A avaliação quantitativa compara estimativas de equity com resultados de enumeração independente em cenários selecionados. A precisão da identificação das cartas, a latência dos serviços e a experiência de uso em dispositivo físico não foram medidas nesta avaliação.
 
 \section{Materiais e ferramentas}
 
@@ -30,7 +61,7 @@ Para a execução do projeto, foi selecionado um conjunto de tecnologias compat�
 
 \subsection{Hardware}
 
-O aplicativo é destinado a smartphones Android ou iOS com câmera e acesso à rede. O aparelho captura ou seleciona uma fotografia, permite revisar o estado identificado e consulta as APIs. O uso em dispositivo físico ainda precisa ser validado.
+O aplicativo é destinado a smartphones Android ou iOS com câmera e acesso à rede. O aparelho captura ou seleciona uma fotografia, permite revisar o estado identificado e consulta as APIs. Foi realizada uma demonstração pontual em Android; o funcionamento em diferentes dispositivos e condições ainda requer avaliação.
 
 \subsection{Software e frameworks}
 
@@ -38,17 +69,19 @@ Expo e React Native: conjunto adotado para implementar a interface móvel com um
 
 Expo Image Picker: módulo usado para abrir a câmera do sistema ou selecionar uma imagem da galeria. O aplicativo utiliza \textit{expo-image-manipulator} para preparar a fotografia antes do envio.
 
-Python e FastAPI: tecnologias adotadas no serviço independente de visão computacional. O Python permite integrar bibliotecas e modelos voltados ao processamento de imagens, enquanto o FastAPI disponibiliza endpoints HTTP tipados para receber as capturas e devolver as cartas detectadas, suas confianças e caixas delimitadoras normalizadas (FastAPI, 2026).
+Python e FastAPI: tecnologias adotadas no serviço independente de visão computacional. O Python permite integrar bibliotecas e modelos voltados ao processamento de imagens, enquanto o FastAPI disponibiliza endpoints HTTP tipados para receber as capturas e devolver as cartas detectadas, suas confianças e caixas delimitadoras normalizadas (FASTAPI, [s.d.]).
 
-Plataforma Jason: Interpretador para a linguagem AgentSpeak, utilizado para a implementação do Sistema Multiagente. O Jason, rodando sobre a máquina virtual Java, foi responsável por processar a lógica BDI (Belief-Desire-Intention), gerenciando as crenças e objetivos dos agentes estratégicos.
+Plataforma Jason: interpretador para a linguagem AgentSpeak, utilizado para a implementação do sistema multiagente. O Jason, rodando sobre a máquina virtual Java, foi responsável por processar a lógica BDI (Belief-Desire-Intention), gerenciando as crenças e objetivos dos agentes estratégicos.
 
 Spring Boot e Java Development Kit (JDK 17): tecnologias utilizadas na API HTTP que recebe o estado estruturado e confirmado da partida, integra-se ao Jason e devolve a recomendação ao aplicativo. A API Java não processa imagens.
 
 Visual Studio Code e IntelliJ IDEA: ambientes de desenvolvimento utilizados para a codificação em TypeScript/React Native, Python e Java/AgentSpeak.
 
+Codex, da OpenAI: ferramenta de inteligência artificial utilizada como apoio à revisão, à geração de diagramas, à realização de testes e a pesquisas relacionadas ao trabalho (OPENAI, [s.d.]).
+
 \section{Modelagem do sistema multiagente}
 
-O estado da partida é representado por cartas, rodada, valores e histórico opcional. Os agentes recebem essas informações por meio da API e se comunicam para validar, analisar e produzir a recomendação.
+O estado da partida é representado por cartas, valores e histórico opcional recebidos pela API. Os agentes identificam a rodada pelas cartas comunitárias e se comunicam para validar e analisar o estado e produzir a recomendação.
 
 \section{Implementação e integração}
 
@@ -66,15 +99,120 @@ A etapa de codificação foi subdividida em três frentes paralelas:
 
 \section{Testes e refinamento}
 
-A fase final consiste na execução de testes unitários para validar os cálculos probabilísticos e o contrato do serviço de visão, testes de integração entre os três componentes e testes de usabilidade no dispositivo móvel. Partidas simuladas permitirão avaliar a precisão da identificação das cartas, a clareza da correção manual, a legibilidade das recomendações, a latência percebida e a calibração da ``agressividade'' das sugestões dadas pelos agentes.
+A avaliação apresentada neste trabalho compreende a comparação da equity estimada com uma enumeração independente e a execução, pela API estratégica, de dois cenários de decisão. As respostas são discutidas à luz dos dados fornecidos e dos planos implementados. A interpretação das etapas internas baseia-se na leitura do código, pois as respostas não registram uma trilha completa das mensagens. Testes de reconhecimento com imagens revisadas, avaliação de usabilidade e medição de latência em dispositivo físico permanecem para trabalhos futuros.
+
+\section{Validação da estimativa de equity}
+
+Para verificar a estimativa de equity, foram utilizados 64 estados de Texas Hold'em, todos com um adversário e sem histórico: nove casos selecionados e 55 gerados por sorteio pseudoaleatório, com semente 20261109. Os casos selecionados compreendem sete estados no river, com cinco cartas comunitárias, e dois no turn, com quatro, incluindo empate obrigatório, vitórias garantidas e casos mistos. Os adicionais compreendem 50 estados no river e cinco no turn, com cartas distintas selecionadas de um baralho completo. As rodadas são apresentadas na Seção~\ref{sec:texas-holdem}, e a equity, na Seção~\ref{sec:equity}.
+
+Como referência, um programa independente em Python enumera as combinações de cartas adversárias e da mesa e avalia as melhores mãos de cinco cartas. Em cada confronto, atribui ao jogador 1 pela vitória, 0,5 pelo empate e 0 pela derrota. A média é comparada à equity de 5.000 amostras retornada pela API. No river, as duas cartas do jogador e as cinco da mesa são conhecidas, restando 45 cartas desconhecidas e 990 combinações de duas cartas para o adversário. No turn, são conhecidas seis cartas, restando 46 escolhas para a carta final da mesa e, para cada uma, 990 mãos adversárias, totalizando 45.540 confrontos equiprováveis. Sem histórico, o protótipo não utiliza faixa ponderada, tornando compatível a comparação com a distribuição uniforme da enumeração.
+
+Para cada caso são registrados cartas, contagens de resultados, equity de referência, equity estimada e diferença absoluta em pontos percentuais. O programa de referência está em \texttt{poker-ai/scripts/validate-equity.py}; a opção \texttt{--expanded} reproduz a bateria, e os resultados observados estão em \texttt{poker-ai/scripts/equity-results.jsonl}. A semente de geração dos estados é distinta da semente usada pelo protótipo nas simulações. O teste não mede a variação entre sementes para uma mesma entrada e não avalia a qualidade estratégica da ação recomendada.
+
+\section{Cenário inicial de avaliação}
+
+Para iniciar a avaliação do sistema multiagente, foi utilizado um cenário de Texas Hold'em na rodada pré-flop. O jogador possui a dama de espadas e a dama de ouros, não há cartas comunitárias e permanece um adversário ativo. O adversário completou a aposta e, no momento da decisão, o jogador não precisa acrescentar fichas para continuar. Para o teste, considera-se um pote atual de 20 fichas e um valor adicional para pagar igual a zero.
+
+A Figura~\ref{fig:cenario-preflop} apresenta as informações conhecidas no início desse cenário. As cartas do adversário são desconhecidas e não são fornecidas ao sistema.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Cenário inicial de avaliação no pré-flop}
+\label{fig:cenario-preflop}
+\begin{tikzpicture}[
+  carta/.style={draw, rounded corners=3pt, minimum width=16mm, minimum height=23mm, fill=white},
+  legenda/.style={font=\small, align=center},
+  dado/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=9mm, inner sep=4pt}
+]
+  \node[legenda] at (-3.75,1.65) {Jogador};
+  \node[carta] (damaespadas) at (-4.7,0.25) {};
+  \node[carta] (damouros) at (-2.8,0.25) {};
+  \node[font=\large] at (-4.7,0.43) {Q};
+  \node[font=\large] at (-4.7,-0.12) {$\spadesuit$};
+  \node[font=\large, text=red!65!black] at (-2.8,0.43) {Q};
+  \node[font=\large, text=red!65!black] at (-2.8,-0.12) {$\diamondsuit$};
+  \node[legenda] at (0,1.65) {Mesa};
+  \node[draw, dashed, rounded corners=3pt, align=center, minimum width=32mm,
+        minimum height=23mm, font=\small] at (0,0.25) {Sem cartas\\comunitárias};
+  \node[legenda] at (3.75,1.65) {Adversário};
+  \node[carta, fill=black!8] at (2.8,0.25) {?};
+  \node[carta, fill=black!8] at (4.7,0.25) {?};
+  \node[legenda] at (3.75,-1.25) {Cartas desconhecidas};
+  \node[dado] at (-3.5,-2.05) {Rodada: pré-flop};
+  \node[dado] at (0,-2.05) {Pote: 20 fichas};
+  \node[dado] at (3.5,-2.05) {A pagar: 0 fichas};
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+O estado confirmado foi enviado aos agentes sem histórico de ações. A informação de que o adversário completou a aposta contextualiza o cenário, mas não foi representada como evento na solicitação, evitando uma sequência incompleta. A execução pela API permite verificar a ação, a justificativa e as métricas retornadas; a interpretação das etapas internas é fundamentada na leitura dos planos, pois a resposta não fornece uma trilha das mensagens entre agentes.
+
+O resultado é examinado considerando o valor a pagar igual a zero e as regras implementadas. Uma comparação com referência estratégica em condições equivalentes permanece pendente; o cenário isolado não constitui uma avaliação completa da qualidade das recomendações.
+
+\section{Estudo de caso com mão histórica}
+
+Como complemento aos cenários controlados, foi analisado um ponto de decisão de uma mão histórica documentada. A solicitação contém apenas informações disponíveis ao jogador naquele momento e representáveis pelo protótipo. A recomendação, sua justificativa e as métricas retornadas são comparadas à ação histórica, considerando as informações ausentes e as limitações da implementação.
+
+O caso selecionado é a mão final entre Chris Moneymaker e Sam Farha no evento principal da World Series of Poker de 2003. A análise adotou a perspectiva de Moneymaker, que possuía cinco de ouros e quatro de espadas. A WSOP registra as cartas dos dois jogadores; contudo, para reproduzir a informação disponível durante a partida, as cartas de Farha não foram fornecidas ao sistema (WORLD SERIES OF POKER, 2012).
+
+No flop, foram abertas as cartas valete de espadas, cinco de espadas e quatro de paus, formando dois pares para Moneymaker, conforme o relato de Lucchesi (2008). O ponto de decisão proposto ocorre depois de uma aposta de Farha e antes da resposta de Moneymaker. Os relatos informam que Moneymaker passou, Farha apostou 175.000 fichas e, em seguida, Moneymaker aumentou (CARD PLAYER, 2006; LUCCHESI, 2008). A ação histórica foi usada como referência de comparação, sem presumir que seja a única decisão possível ou uma estratégia ótima.
+
+A Figura~\ref{fig:caso-historico} apresenta a reconstrução adotada para esse ponto da mão. Os naipes do flop são baseados em Lucchesi (2008), embora outros relatos consultados apresentem divergências. A aposta de Farha é de 175.000 fichas, valor adicional necessário para Moneymaker pagar.
+
+O pote adotado é uma estimativa, não um valor confirmado diretamente nas fontes. Lucchesi (2008) relata um aumento para 100.000 fichas no pré-flop e o pagamento pelo adversário. May (2003) registra um ante de 5.000 fichas por jogador no início do confronto final, mas não confirma sua permanência na mão decisiva. Assumindo essas contribuições e o mesmo ante na mão, o pote antes da resposta de Moneymaker seria de 385.000 fichas: 200.000 do pré-flop, 10.000 em antes e 175.000 da aposta no flop. Sem os antes, sob as mesmas hipóteses, seria de 375.000 fichas. A interpretação do teste considera essa estimativa e as divergências entre as fontes.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Estudo de caso: mão de Moneymaker no flop}
+\label{fig:caso-historico}
+\begin{tikzpicture}[
+  carta/.style={draw, rounded corners=3pt, minimum width=14mm, minimum height=21mm, fill=white},
+  legenda/.style={font=\small, align=center}
+]
+  \node[legenda] at (-4.5,1.55) {Moneymaker};
+  \node[carta] at (-5.3,0.2) {};
+  \node[carta] at (-3.7,0.2) {};
+  \node[font=\large, text=red!65!black] at (-5.3,0.37) {5};
+  \node[font=\large, text=red!65!black] at (-5.3,-0.15) {$\diamondsuit$};
+  \node[font=\large] at (-3.7,0.37) {4};
+  \node[font=\large] at (-3.7,-0.15) {$\spadesuit$};
+  \node[legenda] at (0,1.55) {Flop};
+  \node[carta] at (-1.5,0.2) {};
+  \node[carta] at (0,0.2) {};
+  \node[carta] at (1.5,0.2) {};
+  \node[font=\large] at (-1.5,0.35) {J};
+  \node[font=\large] at (0,0.35) {5};
+  \node[font=\large] at (1.5,0.35) {4};
+  \node[font=\large] at (-1.5,-0.2) {$\spadesuit$};
+  \node[font=\large] at (0,-0.2) {$\spadesuit$};
+  \node[font=\large] at (1.5,-0.2) {$\clubsuit$};
+  \node[legenda] at (0,-1.2) {Reconstrução adotada};
+  \node[legenda] at (4.5,1.55) {Farha};
+  \node[carta, fill=black!8] at (3.7,0.2) {?};
+  \node[carta, fill=black!8] at (5.3,0.2) {?};
+  \node[legenda] at (4.5,-1.2) {Cartas desconhecidas};
+  \node[draw, rounded corners=2pt, align=center, font=\small, inner sep=4pt]
+       at (0,-2.15) {Pote estimado: 385.000 \quad | \quad A pagar: 175.000};
+\end{tikzpicture}
+\fonte{Elaboração própria, com base em World Series of Poker (2012), Lucchesi (2008) e May (2003).}
+\end{minipage}
+\end{center}
+
+A comparação com a ação histórica não constitui, isoladamente, uma medida de qualidade estratégica: o jogador pode ter considerado posição, tamanho das pilhas ou características do adversário que não estão disponíveis ao sistema. Como a recomendação do protótipo diferiu da ação histórica, o restante da partida não é tratado como consequência dessa recomendação. O estudo examina o ponto de decisão selecionado a partir do histórico que efetivamente ocorreu.
+
+Na solicitação executada, o histórico contém apenas dois eventos do flop: o \textit{check} de Moneymaker e a aposta de 175.000 fichas de Farha. As ações pré-flop não foram incluídas como eventos, pois os relatos consultados não estabelecem uma sequência suficientemente detalhada de contribuições para reproduzi-las sem suposições adicionais. O pote e o valor a pagar são informados explicitamente. Além do pote estimado de 385.000 fichas, foi executada uma variante de 375.000, sem os antes presumidos. As entradas e respostas são registradas pelo programa \texttt{poker-ai/scripts/verify-historical-case.py}. O relato de May (2003) diverge dos demais ao descrever as ações da mão final; para o ponto de decisão e a sequência de apostas, adota-se a reconstrução de Lucchesi (2008) e Card Player (2006).
 
 \chapter{Fundamentação teórica}
 
-Para o desenvolvimento de um sistema de suporte à decisão eficaz, é imprescindível compreender os fundamentos teóricos que regem o ambiente do problema. Este capítulo aborda os conceitos essenciais do poker, especificamente a modalidade Texas Hold'em, e sua relação com a Teoria dos Jogos e a análise probabilística.
+Para compreender o funcionamento do sistema multiagente proposto, é necessário apresentar os fundamentos teóricos que caracterizam o problema e as técnicas utilizadas. O capítulo aborda o Texas Hold'em, a teoria dos jogos e a análise probabilística, além de sistemas multiagentes, AgentSpeak, Jason e tecnologias utilizadas na interação móvel e na leitura visual.
 
-\section{O poker e a modalidade Texas Hold'em}
+\section{O pôquer e a modalidade Texas Hold'em}
+\label{sec:texas-holdem}
 
-O poker é uma família de jogos de cartas que combina elementos de aposta, estratégia e psicologia. Embora historicamente associado a jogos de azar, o poker é modernamente reconhecido como um ``jogo de habilidade'' (game of skill), onde a competência matemática e a leitura comportamental prevalecem sobre a sorte no longo prazo (Sklansky, 1999).
+O pôquer é uma família de jogos de cartas que combina elementos de aposta, estratégia e psicologia. Embora historicamente associado a jogos de azar, o pôquer é modernamente reconhecido como um ``jogo de habilidade'' (game of skill), onde a competência matemática e a leitura comportamental prevalecem sobre a sorte no longo prazo (SKLANSKY, 1999).
 
 Dentre as diversas variações, o Texas Hold'em consolidou-se como a modalidade mais popular e competitiva mundialmente. A dinâmica do jogo consiste na distribuição de duas cartas fechadas (hole cards) para cada jogador, seguidas pela abertura progressiva de cinco cartas comunitárias (community cards) no centro da mesa. O objetivo é formar a melhor mão de cinco cartas possível, combinando as cartas individuais com as comunitárias.
 
@@ -82,85 +220,114 @@ A estrutura de uma mão de Texas Hold'em divide-se em quatro rodadas de apostas,
 
 \begin{itemize}
 
-\item Pré-Flop: Ocorre após a distribuição das cartas individuais, antes da abertura das cartas comunitárias. É o momento de avaliar a força inicial da mão.
+\item Pré-flop: ocorre após a distribuição das cartas individuais, antes da abertura das cartas comunitárias. É o momento de avaliar a força inicial da mão.
 
 \item Flop: abertura das três primeiras cartas comunitárias, seguida de uma rodada de apostas.
 
-\item Turn: Abertura da quarta carta comunitária.
+\item Turn: abertura da quarta carta comunitária.
 
-\item River: Abertura da quinta e última carta comunitária, seguida pelo showdown (revelação das cartas), caso haja mais de um jogador ativo.
+\item River: abertura da quinta e última carta comunitária, seguida pelo showdown (revelação das cartas), caso haja mais de um jogador ativo.
 
 \end{itemize}
 
-\section{O poker sob a ótica da teoria dos jogos}
+\subsection{Apostas, ações e posição}
 
-Do ponto de vista da Ciência da Computação e da Matemática, o poker difere fundamentalmente de jogos como Xadrez ou Go. Enquanto estes são classificados como jogos de informação perfeita (onde todo o estado do jogo é visível para ambos os jogadores), o poker é um jogo de informação incompleta.
+Antes da distribuição das cartas, dois jogadores normalmente realizam apostas obrigatórias chamadas \textit{small blind} e \textit{big blind}. Elas contribuem para o pote e iniciam as apostas da mão; em geral, o \textit{big blind} é o dobro do \textit{small blind}. O pote reúne as fichas disputadas pelos jogadores. A ordem de ação depende da posição em relação ao botão do distribuidor e da rodada de apostas (SKLANSKY, 1999).
 
-Segundo von Neumann e Morgenstern (1944), em sua obra seminal sobre Teoria dos Jogos, a informação incompleta introduz a incerteza não apenas sobre o resultado futuro (estocástica), mas sobre o estado atual do sistema. O jogador deve tomar decisões ótimas sem saber as cartas do oponente, baseando-se em distribuições de probabilidade e inferência bayesiana.
+Durante uma rodada, as ações disponíveis dependem das apostas anteriores e das regras da partida. O Quadro~\ref{qua:acoes-poker} apresenta as ações relevantes para a leitura deste trabalho.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\renewcommand{\tablename}{Quadro}
+\fixedcaptiontype{table}\caption{Ações em uma rodada de apostas}\label{qua:acoes-poker}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Ação} & \textbf{Descrição} \\
+\hline
+\textit{Fold} & Desistir da mão e abandonar a disputa pelo pote. \\
+\hline
+\textit{Check} & Passar a vez sem apostar, quando não há aposta a igualar. \\
+\hline
+\textit{Bet} & Fazer uma aposta quando ainda não há aposta a igualar na rodada. \\
+\hline
+\textit{Call} & Igualar o valor necessário para continuar na mão. \\
+\hline
+\textit{Raise} & Aumentar a aposta existente, sujeito às regras e aos limites da partida. \\
+\hline
+\textit{All-in} & Colocar todas as fichas disponíveis em jogo; pode ocorrer como pagamento, aposta ou aumento, conforme o contexto. \\
+\hline
+\end{tabularx}
+\fonte{Elaboração própria, com base em Sklansky (1999).}
+\end{minipage}\end{center}
+
+A posição indica a ordem em que os jogadores agem em relação aos demais. Agir depois de um adversário permite observar sua ação antes de decidir, embora não revele suas cartas. No protótipo, a posição não é fornecida como entrada para as regras de decisão; portanto, essa informação não é incorporada à recomendação.
+
+Neste trabalho, o termo \textit{hero} identifica o jogador cuja situação está sendo analisada, enquanto os demais são tratados como adversários. O sistema recomenda ações como \texttt{fold}, \texttt{check}, \texttt{call} e \texttt{raise}; a descrição geral das regras acima não significa que o protótipo represente todas as condições e restrições possíveis de uma partida.
+
+\subsection{Hierarquia das mãos}
+
+No Texas Hold'em, a mão final é a melhor combinação de cinco cartas formada entre as duas cartas individuais e as cinco comunitárias. O jogador pode utilizar as duas cartas individuais, apenas uma ou nenhuma delas. A Figura~\ref{fig:hierarquia-maos} apresenta as categorias em ordem decrescente de força, com um exemplo para cada uma (SKLANSKY, 1999).
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Hierarquia das mãos no Texas Hold'em}
+\label{fig:hierarquia-maos}
+\includegraphics[height=0.70\textheight,keepaspectratio]{poker-hand-rankings.pdf}
+\fonte{PokerStars ([s.d.]).}
+\end{minipage}
+\end{center}
+
+O \textit{royal flush} é a sequência de dez a ás do mesmo naipe, caso particular mais alto do \textit{straight flush}, que reúne cinco cartas consecutivas do mesmo naipe. A quadra contém quatro cartas de mesmo valor; o \textit{full house}, uma trinca e um par. O \textit{flush} reúne cinco cartas do mesmo naipe, e a sequência, cinco valores consecutivos de naipes que não formem um \textit{flush}. O ás pode iniciar uma sequência baixa (ás, dois, três, quatro e cinco) ou encerrar a mais alta.
+
+A trinca possui três cartas de mesmo valor; dois pares e um par contêm, respectivamente, dois e um conjunto de duas cartas de mesmo valor. Quando não há nenhuma dessas combinações, considera-se a carta alta. Nas categorias inferiores, as demais cartas completam a mão de cinco cartas. Na figura, os nomes das categorias são apresentados em inglês; suas definições em português são descritas neste texto.
+
+Entre mãos da mesma categoria, os valores das cartas relevantes e, quando necessário, das cartas restantes (\textit{kickers}) determinam o desempate. Se as melhores mãos de cinco cartas forem equivalentes, ocorre empate e o pote é dividido. Esse caso é considerado no cálculo de equity apresentado neste trabalho.
+
+\section{O pôquer sob a ótica da teoria dos jogos}
+
+Do ponto de vista da Ciência da Computação e da Matemática, o pôquer difere fundamentalmente de jogos como Xadrez ou Go. Enquanto no xadrez e no Go os jogadores observam as jogadas anteriores e o estado do tabuleiro, no pôquer cada jogador desconhece as cartas privadas dos adversários. Essa informação imperfeita diz respeito ao que os jogadores observam durante a partida; é distinta da incerteza sobre regras ou características dos participantes (KOLLER; PFEFFER, 1995).
+
+Em uma partida de pôquer, as cartas ocultas dos adversários introduzem incerteza sobre informações relevantes para a decisão. O jogador pode considerar diferentes combinações de cartas adversárias e atribuir probabilidades a elas a partir das informações disponíveis, sem que isso garanta uma decisão ótima.
 
 Em um equilíbrio de Nash, nenhum jogador aumenta seu ganho esperado ao mudar unilateralmente de estratégia, mantendo fixas as estratégias dos demais. Esse conceito fundamenta pesquisas sobre estratégias próximas do equilíbrio; as heurísticas deste protótipo não calculam tal equilíbrio nem comprovam resistência à exploração.
 
 \section{Conceitos matemáticos fundamentais}
 
-Para que o Sistema Multiagente (SMA) proposto neste trabalho possa oferecer sugestões válidas, ele deve codificar conceitos matemáticos intrínsecos ao jogo profissional. Destacam-se três métricas principais:
+A análise de uma situação de pôquer pode utilizar conceitos matemáticos para relacionar os valores em disputa e os possíveis resultados. A seguir são apresentados pot odds, equity e valor esperado; o protótipo usa os dois primeiros quando disponíveis, mas não calcula o valor esperado completo das ações.
 
 \subsection{Pot odds (chances do pote)}
 
-As Pot Odds representam a relação entre o tamanho atual do pote (valor total apostado) e o custo de uma chamada (call) para continuar na mão. Matematicamente, pode ser expresso pela equação:
+As pot odds relacionam o valor necessário para pagar ao pote total após esse pagamento. Para o pote atual $P$ e o valor adicional a pagar $C$, calculam-se por:
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=.48\textwidth]{figuras/imagem-2.png}
-\caption{Equação das pot odds}
-\fonte{Elaboração própria.}
-\end{figure}
+\begin{equation}
+\text{pot odds} = \frac{C}{P+C}.
+\end{equation}
 
-\textbf{Onde:}
-
-\begin{itemize}
-
-\item Podds: Pot Odds (em decimal ou porcentagem).
-
-\item Vcall: Valor que você precisa pagar (o \textit{Call}).
-
-\item Vpote: Valor que já está no pote antes do seu pagamento.
-
-\end{itemize}
+O pote $P$ inclui as apostas já realizadas, inclusive a aposta adversária, e $C$ representa o valor adicional a pagar.
 
 \subsection{Equity (equidade)}
+\label{sec:equity}
 
-A equity representa a parcela esperada do pote no confronto, considerando vitórias e empates. Ela pode ser estimada por simulações de cartas ainda desconhecidas, de acordo com as hipóteses adotadas para as mãos adversárias.
+A equity representa a parcela esperada do pote no confronto, considerando vitórias e empates. Ela pode ser estimada por simulações de cartas ainda desconhecidas, de acordo com as hipóteses adotadas para as mãos adversárias. A simulação Monte Carlo utiliza amostras aleatórias de cenários possíveis para aproximar uma grandeza de interesse (METROPOLIS; ULAM, 1949).
 
-No protótipo, a estimativa é calculada quando o usuário confirma e envia o estado da partida. Ela depende da quantidade informada de adversários e não representa uma garantia de vitória.
+No protótipo, a estimativa é calculada após o envio do estado confirmado quando a quantidade de adversários é informada e as condições para a simulação são atendidas. Ela não representa uma garantia de vitória.
+
+Uma faixa de mãos, ou \textit{range}, representa um conjunto de combinações que um adversário pode possuir. As combinações podem receber pesos distintos conforme as hipóteses sobre suas ações. No protótipo, esses pesos são heurísticos e podem depender do histórico informado; eles não comprovam quais cartas o adversário possui. Quando não há histórico, a comparação de equity apresentada na avaliação utiliza distribuição uniforme das combinações disponíveis.
+
+Por exemplo, com 100 fichas no pote, incluindo a aposta adversária e antes do pagamento do jogador, e 20 fichas a pagar, as pot odds são $20/(100+20)$, aproximadamente 16,67\%. Se a equity estimada for 30\%, ela supera esse limiar. Essa comparação é uma referência simplificada para pagar: seu significado depende das hipóteses sobre as mãos adversárias e os resultados futuros, e não determina por si só a melhor ação em todas as situações. No protótipo, os planos aplicam ainda uma margem de cinco pontos percentuais quando suas condições de ajuste são atendidas.
 
 \subsection{Valor esperado (EV)}
 
-O Valor Esperado (Expected Value - EV) é o somatório de todos os resultados possíveis de uma jogada, ponderados pela sua probabilidade. A fórmula geral para uma decisão de aposta é:
+O Valor Esperado (Expected Value - EV) é o somatório de todos os resultados possíveis de uma jogada, ponderados pela sua probabilidade. Para uma situação simplificada com apenas vitória e derrota, a expressão pode ser escrita como:
 
-\begin{figure}[htb]
-\centering
-\includegraphics[width=.58\textwidth]{figuras/imagem-3.png}
-\caption{Equação do valor esperado}
-\fonte{Elaboração própria.}
-\end{figure}
+\begin{equation}
+EV = p_{\mathrm{v}}G_{\mathrm{v}} - p_{\mathrm{d}}L_{\mathrm{d}},
+\end{equation}
 
-\textbf{Onde:}
+em que $p_{\mathrm{v}}$ e $p_{\mathrm{d}}$ são as probabilidades de vitória e derrota, respectivamente; $G_{\mathrm{v}}$ é o ganho líquido em caso de vitória e $L_{\mathrm{d}}$ é a perda líquida em caso de derrota, ambos medidos a partir do estado anterior à decisão.
 
-\begin{itemize}
-
-\item EV: Valor Esperado.
-
-\item \%W: Probabilidade de vencer a mão (\textit{Equity}).
-
-\item \$W: Valor total que você ganhará se vencer.
-
-\item \%L: Probabilidade de perder a mão.
-
-\item \$L: Valor que você está investindo/arriscando na aposta.
-
-\end{itemize}
-
-O valor esperado é uma referência para analisar decisões. A política implementada usa heurísticas e métricas disponíveis, mas não calcula o EV completo de cada ação nem garante lucro a longo prazo.
+Essa expressão simplificada pressupõe apenas vitória e derrota; se houver empate com resultado líquido diferente de zero, é necessário incluir sua probabilidade e seu resultado. Em situações com apostas futuras ou outros desfechos, esses resultados também precisam ser considerados. O valor esperado é uma referência para analisar decisões. A política implementada usa heurísticas e métricas disponíveis, mas não calcula o EV completo de cada ação nem garante lucro a longo prazo.
 
 \section{Estado da arte: a evolução da IA em jogos}
 
@@ -170,53 +337,1488 @@ A utilização de jogos como ambiente de teste para Inteligência Artificial é 
 
 Os primeiros grandes marcos da IA ocorreram em jogos de informação perfeita, onde todo o estado do tabuleiro é visível para ambos os jogadores.
 
-O exemplo mais emblemático ocorreu em 1997, quando o supercomputador Deep Blue, desenvolvido pela IBM, derrotou o então campeão mundial de xadrez, Garry Kasparov. Embora Kasparov tenha vencido o primeiro confronto em 1996, a versão aprimorada de 1997 marcou a primeira vez que uma máquina venceu um campeão mundial em uma série de partidas sob regras de torneio oficiais (Campbell et al., 2002).
+O exemplo mais emblemático ocorreu em 1997, quando o supercomputador Deep Blue, desenvolvido pela IBM, derrotou o então campeão mundial de xadrez, Garry Kasparov. Embora Kasparov tenha vencido o primeiro confronto em 1996, a versão aprimorada de 1997 marcou a primeira vez que uma máquina venceu um campeão mundial em uma série de partidas sob regras de torneio oficiais (CAMPBELL et al., 2002).
 
 A arquitetura do Deep Blue baseava-se fundamentalmente em \textit{força bruta} computacional e heurísticas manuais. O sistema utilizava algoritmos de busca Minimax com poda Alpha-Beta para analisar aproximadamente 200 milhões de posições por segundo, calculando desdobramentos futuros da árvore de jogo (game tree) com uma profundidade que superava a capacidade humana de previsão.
 
-Quase duas décadas depois, em 2016, a IA enfrentou um desafio de complexidade exponencialmente maior: o jogo Go. Devido ao número astronômico de possibilidades de movimentos no tabuleiro ($10^{170}$, superior ao número de átomos no universo observável), a força bruta do Deep Blue seria ineficaz. A solução veio com o AlphaGo, da DeepMind, que derrotou o campeão Lee Sedol por 4 a 1. Diferente de seu antecessor, o AlphaGo utilizou Aprendizado por Reforço Profundo (Deep Reinforcement Learning) e Árvores de Busca Monte Carlo (MCTS), permitindo que o sistema desenvolvesse ``intuição'' estratégica ao invés de apenas calcular todas as variantes (Silver et al., 2016).
+O jogo Go apresenta um espaço de busca muito amplo, tornando inviável a busca exaustiva das sequências de jogadas. Para enfrentar esse desafio, o AlphaGo combinou redes neurais profundas com busca em árvore e simulações Monte Carlo. As redes foram treinadas por meio de aprendizado supervisionado a partir de partidas humanas e de aprendizado por reforço em partidas contra versões do próprio sistema (SILVER et al., 2016). Em março de 2016, o AlphaGo derrotou o jogador profissional Lee Sedol por 4 a 1 (SILVER, 2016).
 
-\subsection{A fronteira da informação incompleta: o desafio do poker}
+\subsection{A fronteira da informação imperfeita: o desafio do pôquer}
 
-Os avanços no xadrez e no Go não significam que esses jogos tenham sido resolvidos. No poker, a busca por uma decisão também precisa considerar informações ocultas, como as cartas dos oponentes.
+Os avanços no xadrez e no Go não significam que esses jogos tenham sido resolvidos. No pôquer, a busca por uma decisão também precisa considerar informações ocultas, como as cartas dos oponentes.
 
-Além disso, o poker envolve conceitos de blefe e engano, exigindo que o agente atue de forma estocástica (aleatória balanceada) para não se tornar previsível. O marco nesta área ocorreu com o desenvolvimento do Libratus (2017) e posteriormente do Pluribus (2019), desenvolvidos pela Carnegie Mellon University.
+Além disso, estratégias de pôquer podem combinar ações de forma probabilística para reduzir a previsibilidade diante de adversários. Entre os avanços na área estão o Libratus e, posteriormente, o Pluribus (BROWN; SANDHOLM, 2018; BROWN; SANDHOLM, 2019).
 
-O Libratus foi capaz de derrotar quatro dos melhores jogadores profissionais de Heads-Up No-Limit Texas Hold'em ao longo de 20 dias de competição. Sua arquitetura utilizou uma técnica inovadora chamada Counterfactual Regret Minimization (CFR - Minimização de Arrependimento Contrafactual). Em termos simplificados, o algoritmo aprende jogando trilhões de mãos contra si mesmo e, a cada erro, calcula ``o quanto se arrepende'' de não ter tomado outra ação, ajustando sua estratégia futura para minimizar esse arrependimento (Brown; Sandholm, 2018).
+O Libratus superou quatro jogadores profissionais em uma competição de Heads-Up No-Limit Texas Hold'em. Sua estratégia combinou uma estratégia inicial calculada com uma variante de minimização de arrependimento contrafactual (CFR) e o refinamento de estratégias para situações alcançadas durante a partida. O CFR ajusta iterativamente a estratégia com base nos ganhos contrafactuais das ações disponíveis, sem exigir que cada ajuste corresponda a um erro observado em uma mão real (BROWN; SANDHOLM, 2018).
 
 O presente trabalho se inspira nessa evolução, mas adota uma abordagem distinta: em vez de buscar a criação de um ``oráculo'' invencível que exige supercomputadores, propõe-se a utilização de agentes BDI leves (Belief-Desire-Intention) para oferecer suporte tático acessível ao jogador por meio de um aplicativo móvel.
 
+\section{Sistemas multiagentes}
+
+Uma heurística é uma regra prática que orienta uma escolha a partir das informações disponíveis, sem garantir a solução ótima. No protótipo, os planos dos agentes aplicam regras programadas a características da mão e a métricas; essas regras não são aprendidas automaticamente ao longo das partidas.
+
+\subsection{Arquitetura BDI}
+
+Um sistema multiagente é composto por entidades computacionais que interagem em um ambiente. Cada agente possui responsabilidades e pode executar ações de acordo com as informações disponíveis e com os objetivos definidos para sua atuação. Dependendo da aplicação, os agentes podem colaborar para resolver uma tarefa, trocar informações ou coordenar suas atividades.
+
+A distribuição de responsabilidades entre agentes permite tratar diferentes aspectos de um problema por componentes especializados. Essa divisão, por si só, não garante que o sistema seja mais eficiente ou produza melhores resultados: é necessário definir como os agentes se comunicam, quais informações são compartilhadas e como suas atividades contribuem para o objetivo do sistema.
+
+No contexto deste trabalho, o apoio à decisão em uma partida de Texas Hold'em envolve tarefas diferentes, como verificar a consistência do estado da mesa, interpretar o histórico e analisar as informações disponíveis. Uma organização multiagente permite atribuir essas responsabilidades a agentes distintos, que colaboram para produzir uma recomendação. A forma específica dessa divisão é apresentada posteriormente, no capítulo de desenvolvimento.
+
+Uma abordagem para modelar o comportamento de agentes é a arquitetura BDI, sigla para \textit{Belief, Desire, Intention}, traduzida como crença, desejo e intenção. Nesse modelo, o comportamento do agente é descrito considerando as informações de que dispõe, os estados que pode buscar alcançar e os cursos de ação com os quais se compromete.
+
+Rao e Georgeff (1995) relacionam esses três elementos, respectivamente, aos estados informacional, motivacional e deliberativo do agente. A terminologia é inspirada na descrição do comportamento humano, mas é empregada para modelar processos computacionais. Assim, dizer que um agente ``acredita'' em uma informação ou ``deseja'' alcançar um objetivo não pressupõe consciência ou vontade humana.
+
+As \textbf{crenças} representam as informações que o agente mantém sobre o ambiente, sobre si mesmo ou sobre outros agentes. Elas constituem a base utilizada para interpretar eventos e determinar quais planos podem ser aplicados em uma situação.
+
+Essas informações podem ser obtidas de diferentes maneiras, como percepção do ambiente, dados fornecidos por um usuário ou mensagens recebidas de outros agentes. Ao receber novas informações, o agente pode atualizar sua base de crenças. Uma crença representa aquilo que está disponível ao agente para raciocinar; ela não garante que a informação esteja completa ou corresponda perfeitamente ao estado real do ambiente.
+
+No problema tratado por este trabalho, uma crença pode representar a rodada atual, o valor de uma carta conhecida ou um resultado enviado por outro agente. Como as cartas dos adversários permanecem ocultas e algumas informações podem não ser fornecidas pelo usuário, a representação da partida é parcial. Essa característica é relevante porque as decisões do sistema dependem do estado disponível no momento da solicitação.
+
+Os \textbf{desejos} representam estados ou situações que o agente pode buscar alcançar. Eles estão relacionados à dimensão motivacional do modelo: descrevem o que pode ser buscado, sem necessariamente determinar como isso será feito.
+
+Ao programar agentes, utilizam-se \textbf{objetivos} para expressar tarefas a serem perseguidas. Um agente pode, por exemplo, receber o objetivo de validar o estado da mesa, analisar um histórico ou produzir uma recomendação. A existência de um objetivo não determina, por si só, uma única sequência de ações: os planos disponíveis e as crenças do agente influenciam a forma como ele será tratado.
+
+Para o trabalho, essa distinção ajuda a separar a finalidade de cada agente dos procedimentos empregados em sua execução. ``Analisar o estado da mesa'', por exemplo, descreve uma tarefa; as verificações e os cálculos utilizados para cumpri-la fazem parte dos planos e das ações associados a esse objetivo.
+
+As \textbf{intenções} correspondem aos cursos de ação com os quais o agente se compromete ao tratar uma demanda. Uma intenção está relacionada à execução de um plano selecionado: ela expressa que o agente não apenas possui um objetivo possível, mas está seguindo um caminho para lidar com ele.
+
+Os \textbf{planos} descrevem maneiras de responder a eventos ou perseguir objetivos. Um agente pode possuir planos diferentes para uma mesma tarefa, com condições que determinam quando cada um é aplicável. Ao tratar um evento, o agente considera os planos disponíveis e o contexto definido em cada um deles, consultando suas crenças para determinar quais podem ser utilizados.
+
+No contexto do protótipo, um agente pode receber a tarefa de decidir uma ação e utilizar informações sobre a rodada e a mão para selecionar um plano aplicável. O plano executado pode registrar uma recomendação ou acionar outras etapas de processamento. Essa escolha decorre das regras programadas e das informações disponíveis; não implica, por si só, que a ação sugerida seja estrategicamente ótima.
+
+Os elementos do modelo BDI não atuam de forma isolada. As crenças fornecem o contexto para que o agente interprete uma situação; os objetivos expressam o que se busca alcançar; e as intenções estão relacionadas aos planos selecionados para lidar com esses objetivos.
+
+A Figura~\ref{fig:ciclo-bdi} apresenta uma representação conceitual dessa relação. As setas indicam como as informações recebidas, os objetivos e os planos disponíveis participam da atuação do agente. O esquema simplifica o ciclo para destacar seus elementos principais.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Representação conceitual de um agente BDI}
+\label{fig:ciclo-bdi}
+\begin{tikzpicture}[
+  caixa/.style={draw, rounded corners=2pt, align=center, minimum height=13mm,
+                text width=27mm, font=\small, inner sep=3pt},
+  seta/.style={-{Stealth[length=2mm]}, thick},
+  ligacao/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick}
+]
+  \draw[rounded corners=3pt] (-4.8,-2.1) rectangle (4.8,2.1);
+  \node[font=\small] at (0,1.75) {AGENTE};
+  \node[caixa] (objetivos) at (-3,0.9) {Desejos e\\objetivos};
+  \node[caixa] (planos) at (3,0.9) {Biblioteca\\de planos};
+  \node[caixa] (crencas) at (-3,-1.05) {Crenças};
+  \node[caixa] (intencoes) at (3,-1.05) {Intenções};
+  \node[caixa, text width=23mm] (raciocinio) at (0,-0.05) {Raciocínio};
+  \draw[ligacao] (objetivos) -- (raciocinio);
+  \draw[ligacao] (planos) -- (raciocinio);
+  \draw[ligacao] (crencas) -- (raciocinio);
+  \draw[ligacao] (intencoes) -- (raciocinio);
+  \node[caixa, text width=50mm, minimum height=10mm] (ambiente) at (0,-3.6)
+       {Ambiente e outros agentes};
+  \draw[seta] (ambiente.west) -- (-5.5,-3.6) |- (-4.8,-0.1);
+  \draw[seta] (4.8,-0.1) -- (5.5,-0.1) |- (ambiente.east);
+  \node[font=\footnotesize, align=center, fill=white, inner sep=2pt] at (-5.5,-1.75) {Informações};
+  \node[font=\footnotesize, align=center, fill=white, inner sep=2pt] at (5.5,-1.75) {Ações e\\mensagens};
+\end{tikzpicture}
+\fonte{Adaptado de Zagre Junior (2022, p. 25), que reproduz Norling (2001).}
+\end{minipage}
+\end{center}
+
+Em um exemplo simplificado, um agente recebe informações sobre a rodada e as cartas de uma partida. Essas informações passam a compor o contexto disponível para sua análise. Ao receber o objetivo de produzir uma recomendação, o agente verifica quais planos podem tratar essa tarefa nas condições conhecidas e executa um deles. Durante a execução, pode registrar novas informações, acionar subobjetivos ou comunicar um resultado a outro agente.
+
+Esse exemplo descreve uma relação entre os conceitos, mas não esgota o funcionamento de um interpretador BDI. A implementação concreta depende da linguagem e da plataforma utilizadas. Neste trabalho, os agentes são programados em AgentSpeak e executados com o Jason, apresentados posteriormente.
+
+\subsection{AgentSpeak}
+
+AgentSpeak é uma linguagem de programação orientada a agentes, proposta por Rao (1996) para expressar programas baseados na arquitetura BDI. A linguagem utiliza uma representação lógica para descrever informações disponíveis ao agente, objetivos a serem perseguidos e planos que definem como ele pode agir em determinadas situações.
+
+Nessa abordagem, o comportamento do agente não é apresentado apenas como uma sequência única de instruções. O programa reúne crenças e planos que podem ser utilizados conforme os eventos recebidos e as condições existentes durante a execução. Dessa maneira, um mesmo agente pode possuir diferentes formas de responder a uma situação, de acordo com as informações disponíveis em sua base de crenças.
+
+As crenças são representadas por fatos ou regras. Uma crença como \texttt{rodada(preflop)}, por exemplo, pode indicar que o agente considera a partida na rodada pré-flop. Os objetivos, por sua vez, expressam tarefas que o agente deve tentar realizar. Na notação utilizada pelo Jason, o símbolo \texttt{!} é empregado para indicar um objetivo de realização, como \texttt{!analisar\_mao}.
+
+Os planos relacionam eventos a ações ou subobjetivos. Um plano possui três partes principais: o evento que pode ativá-lo, o contexto que determina se ele é aplicável e o corpo que descreve o que deve ser executado (BORDINI; HÜBNER; WOOLDRIDGE, 2007). Essa estrutura pode ser representada de forma simplificada como:
+
+\begin{center}
+\texttt{evento : contexto <- corpo.}
+\end{center}
+
+O evento indica a situação que torna o plano relevante, como a adição de uma crença ou a necessidade de alcançar um objetivo. O contexto estabelece condições que devem ser satisfeitas para que o plano possa ser utilizado. O corpo contém as ações, atualizações de crenças ou subobjetivos a serem executados caso o plano seja selecionado.
+
+O Código~\ref{cod:plano-ilustrativo} apresenta um plano simplificado para um agente que analisa uma mão.
+
+\begin{lstlisting}[caption={Plano AgentSpeak ilustrativo},label={cod:plano-ilustrativo}]
++!analisar_mao : rodada(preflop)
+    <- !avaliar_cartas.
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria; exemplo conceitual.\par}
+
+Nesse exemplo, \texttt{+!analisar\_mao} representa o evento relacionado ao objetivo de analisar a mão. O contexto \texttt{rodada(preflop)} indica que o plano é aplicável quando essa crença está presente. Se selecionado, o plano executa o subobjetivo \texttt{!avaliar\_cartas}.
+
+Outros planos poderiam tratar o mesmo objetivo em contextos diferentes, como após a abertura das cartas comunitárias. A escolha do plano depende dos planos disponíveis e das crenças do agente no momento em que o evento é processado. O exemplo é apenas ilustrativo; as regras estratégicas e os agentes efetivamente implementados neste trabalho são apresentados no capítulo de desenvolvimento.
+
+Para executar programas escritos nessa abordagem, é necessário um interpretador que processe as crenças, os eventos e os planos definidos. Neste trabalho, essa função é exercida pelo Jason, que interpreta uma versão estendida de AgentSpeak e oferece recursos para a execução e a comunicação dos agentes.
+
+\subsection{JaCaMo}
+\label{sec:jacamo}
+
+O JaCaMo é uma plataforma para desenvolvimento de sistemas multiagentes que reúne três dimensões de programação: os agentes, o ambiente em que atuam e a organização de suas atividades. Essa integração permite descrever tanto o comportamento individual quanto os recursos compartilhados e a coordenação coletiva de um sistema (BOISSIER et al., 2013).
+
+A plataforma integra três tecnologias complementares. O Jason permite programar e executar agentes autônomos com crenças, objetivos e planos. O CArtAgO oferece recursos para modelar ambientes compartilhados por meio de artefatos, que disponibilizam funcionalidades e informações aos agentes. O Moise permite especificar organizações de agentes, incluindo grupos, papéis e missões relacionados aos objetivos coletivos (BOISSIER et al., 2013).
+
+No Poker Assist, o JaCaMo é utilizado para iniciar o sistema multiagente a partir de um arquivo de configuração que declara os agentes. Seus comportamentos e sua comunicação são definidos em programas AgentSpeak executados pelo Jason. O protótipo não define artefatos próprios em CArtAgO nem um modelo organizacional em Moise; as responsabilidades e a coordenação descritas no trabalho são implementadas nos programas dos agentes e na integração com a API Java.
+
+\subsection{Jason}
+
+O Jason, integrado ao JaCaMo apresentado na Seção~\ref{sec:jacamo}, é uma plataforma para o desenvolvimento de sistemas multiagentes que interpreta uma versão estendida da linguagem AgentSpeak. Por meio dela, é possível programar agentes utilizando crenças, objetivos e planos, além de executar esses agentes e permitir sua comunicação (BORDINI; HÜBNER; WOOLDRIDGE, 2007).
+
+Enquanto AgentSpeak oferece os elementos utilizados para descrever o comportamento de um agente, o Jason fornece o interpretador responsável por executar esse comportamento. Um programa de agente, geralmente armazenado em um arquivo com extensão \texttt{.asl}, contém as crenças, os objetivos iniciais e os planos definidos para sua atuação. A configuração do sistema identifica os agentes que devem participar da aplicação.
+
+Durante a execução, o agente pode receber informações do ambiente ou mensagens de outros agentes. Essas informações podem provocar eventos, como a adição de uma crença ou a necessidade de tratar um objetivo. Para responder a um evento, o interpretador procura planos relevantes e verifica seus contextos em relação às crenças disponíveis. Um plano aplicável pode então ser selecionado e executado, dando continuidade à intenção associada àquela tarefa.
+
+A execução de um plano pode envolver diferentes operações, como consultar ou atualizar crenças, iniciar subobjetivos, realizar ações internas e enviar mensagens. Esse processo permite que o agente trate tarefas em etapas: um plano pode, por exemplo, estabelecer um subobjetivo cujo tratamento será realizado por outro plano do mesmo agente.
+
+Além da execução individual, o Jason oferece mecanismos de comunicação entre agentes. A ação interna \texttt{.send} permite indicar um destinatário, o tipo da mensagem e seu conteúdo. Por exemplo, uma mensagem do tipo \texttt{tell} pode ser utilizada para informar uma crença a outro agente, enquanto \texttt{achieve} pode solicitar ao destinatário que busque um objetivo. A forma como cada agente reage depende dos planos definidos em seu programa.
+
+Considere, de maneira ilustrativa, dois agentes: um responsável por observar uma situação e outro responsável por coordenar a análise. Após concluir uma verificação, o primeiro pode enviar uma mensagem informando o resultado ao segundo. Ao receber essa informação, o agente coordenador pode iniciar outra etapa ou encaminhar uma nova solicitação. Assim, a comunicação permite que uma tarefa seja distribuída entre agentes com responsabilidades distintas.
+
+No sistema desenvolvido neste trabalho, o Jason é utilizado para executar os agentes responsáveis pelo processamento de uma solicitação de análise de pôquer. A API encaminha o estado confirmado da partida ao sistema multiagente; os agentes, por sua vez, trocam mensagens para validar as informações, analisar o contexto e produzir uma recomendação. A organização desses agentes e os detalhes da integração são apresentados no capítulo de desenvolvimento.
+
+A Figura~\ref{fig:jacamo-relacao} resume a relação entre as tecnologias e o modelo conceitual adotados. O diagrama destaca o papel do Jason na execução dos agentes e da linguagem usada para expressar seus comportamentos.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Relação entre JaCaMo, Jason, AgentSpeak e BDI}
+\label{fig:jacamo-relacao}
+\begin{tikzpicture}[
+  bloco/.style={draw, rounded corners=2pt, align=center, text width=75mm,
+                minimum height=11mm, font=\small, inner sep=3pt},
+  seta/.style={-{Stealth[length=2mm]}, thick}
+]
+  \node[bloco] (jacamo) {JaCaMo\\\footnotesize Plataforma para sistemas multiagentes};
+  \node[bloco, below=9mm of jacamo] (jason) {Jason\\\footnotesize Execução dos agentes};
+  \node[bloco, below=9mm of jason] (linguagem) {AgentSpeak\\\footnotesize Crenças, objetivos e planos};
+  \node[bloco, below=9mm of linguagem] (bdi) {Modelo BDI\\\footnotesize Crenças, desejos e intenções};
+  \draw[seta] (jacamo) -- (jason) node[midway, right, font=\footnotesize] {integra};
+  \draw[seta] (jason) -- (linguagem) node[midway, right, font=\footnotesize] {interpreta};
+  \draw[seta] (linguagem) -- (bdi) node[midway, right, font=\footnotesize] {inspirada em};
+\end{tikzpicture}
+\fonte{Elaboração própria, com base em Rao (1996), Bordini, Hübner e Wooldridge (2007) e Boissier et al. (2013).}
+\end{minipage}
+\end{center}
+
 \section{Aplicativo móvel com Expo e React Native}
 
-O React Native permite desenvolver interfaces para Android e iOS com componentes React. O Expo reúne ferramentas e módulos usados para acessar recursos do aparelho, incluindo a seleção e captura de imagens (Meta Platforms, 2026; Expo, 2026).
+O React Native permite desenvolver interfaces para Android e iOS com componentes React. O Expo reúne ferramentas e módulos usados para acessar recursos do aparelho, incluindo a seleção e captura de imagens (META PLATFORMS, [s.d.]; EXPO, [s.d.]).
 
 O protótipo utiliza fotografias, sem visualização contínua ou sobreposição de elementos à mesa. A imagem é enviada ao serviço de visão; após a revisão pelo usuário, o estado estruturado é enviado à API estratégica. A separação permite evoluir o reconhecimento e as regras de decisão de forma independente.
 
-\chapter{Desenvolvimento do protótipo}
+\section{Modelos de linguagem e multimodalidade}
+
+Modelos de linguagem são sistemas treinados para processar e produzir sequências de texto. A arquitetura Transformer, baseada em mecanismos de atenção, é uma das bases utilizadas no desenvolvimento desses modelos (VASWANI et al., 2017). Em modelos multimodais, a entrada pode combinar diferentes modalidades de informação, como texto e imagem, permitindo que uma instrução textual oriente a interpretação do conteúdo visual.
+
+Neste trabalho, o serviço de visão utiliza um modelo DeepSeek com suporte a imagem para procurar cartas e informações visíveis em uma fotografia. A documentação do provedor descreve a possibilidade de combinar texto e imagem na mesma solicitação (DEEPSEEK, [s.d.]). A saída é uma interpretação do modelo e pode conter omissões ou erros; por isso, as informações retornadas são apresentadas ao usuário para conferência antes de serem usadas na análise estratégica.
+
+\chapter{Trabalhos relacionados}
+
+Este capítulo apresenta trabalhos relacionados ao desenvolvimento de agentes para jogos, à representação de informações em ambientes parcialmente observáveis e à identificação visual de elementos de uma partida de pôquer. A seleção reúne pesquisas que abordam diferentes partes do problema tratado neste trabalho: o uso de agentes BDI, a análise de jogos de cartas com informação imperfeita e a obtenção do estado de uma mesa física.
+
+Os trabalhos são apresentados individualmente em relação à proposta do Poker Assist, destacando aproximações e diferenças entre os objetivos, os ambientes e as técnicas utilizadas.
+
+\section{Kitsune AI}
+
+Zagre Junior (2022) apresenta o Kitsune AI, uma arquitetura voltada ao desenvolvimento de um agente capaz de interagir com jogos eletrônicos do Nintendo Entertainment System. Como estudo de caso, o autor utiliza o jogo \textit{Super Mario Bros.}, no qual o agente deve interpretar elementos do ambiente e executar ações para avançar no jogo.
+
+A arquitetura combina um agente baseado no modelo BDI com técnicas de aprendizado por reforço. O trabalho organiza a solução em módulos responsáveis pelo ambiente, pela obtenção de informações visuais e pelo agente. Com isso, as informações extraídas do jogo podem ser utilizadas no processo de decisão, enquanto diferentes algoritmos de aprendizado são experimentados na arquitetura. A Figura~\ref{fig:rel-kitsune} sintetiza esse fluxo.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Fluxo conceitual do Kitsune AI}
+\label{fig:rel-kitsune}
+\begin{tikzpicture}[bloco/.style={draw, rounded corners=3pt, align=center, text width=29mm, minimum height=14mm, font=\small, inner sep=3pt}, seta/.style={-{Stealth[length=2mm]}, thick}, node distance=6mm]
+\node[bloco] (jogo) {Jogo\\\footnotesize Ambiente virtual};
+\node[bloco, right=of jogo] (visao) {Visão\\\footnotesize Elementos da tela};
+\node[bloco, right=of visao] (agente) {Agente BDI\\\footnotesize Jason e aprendizado};
+\node[bloco, right=of agente] (acao) {Ação\\\footnotesize Comando no jogo};
+\draw[seta] (jogo) -- (visao); \draw[seta] (visao) -- (agente); \draw[seta] (agente) -- (acao);
+\end{tikzpicture}
+\fonte{Elaboração própria, com base em Zagre Junior (2022).}
+\end{minipage}
+\end{center}
+
+O Kitsune se aproxima da proposta deste trabalho por integrar percepção, representação do estado e raciocínio de um agente BDI. Em ambos os casos, as informações obtidas do ambiente são utilizadas para orientar ações relacionadas a um jogo. Entretanto, as finalidades são diferentes: no Kitsune, o agente atua diretamente em um jogo eletrônico e utiliza aprendizado para aperfeiçoar seu comportamento; no Poker Assist, os agentes produzem uma recomendação para o jogador, a partir de informações confirmadas por ele.
+
+Outra diferença está nas características dos jogos. No pôquer, o sistema precisa lidar com informações que não estão disponíveis, como as cartas dos adversários. Além disso, a implementação atual do Poker Assist utiliza planos e heurísticas programadas, sem aprendizado por reforço entre as partidas. O trabalho de Zagre Junior também contribui como referência para a apresentação da arquitetura e da avaliação, pois descreve seus módulos, experimentos e dificuldades encontradas durante o desenvolvimento.
+
+\section{Agentes Jason no jogo Hanabi}
+
+Montes et al. (2023) apresentam um modelo de agentes que combina teoria da mente e raciocínio abdutivo. O modelo permite que um agente considere a perspectiva de outro e formule explicações para ações observadas. Sua implementação utiliza a plataforma Jason, e sua avaliação é realizada no jogo de cartas Hanabi.
+
+Hanabi é um jogo cooperativo com informação imperfeita. Os participantes precisam tomar decisões sem conhecer integralmente as informações relevantes e podem utilizar as ações e comunicações dos demais para reduzir incertezas. No estudo, os autores avaliam o comportamento dos agentes por meio de métricas associadas à pontuação, à comunicação e à informação disponível durante o jogo. A Figura~\ref{fig:rel-hanabi} representa, de forma simplificada, a ideia investigada.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Raciocínio sobre ações de outros agentes em Hanabi}
+\label{fig:rel-hanabi}
+\begin{tikzpicture}[bloco/.style={draw, rounded corners=3pt, align=center, text width=29mm, minimum height=14mm, font=\small, inner sep=3pt}, seta/.style={-{Stealth[length=2mm]}, thick}, node distance=6mm]
+\node[bloco] (acao) {Ação observada\\\footnotesize Outro agente};
+\node[bloco, right=of acao] (perspectiva) {Perspectiva\\\footnotesize Informação parcial};
+\node[bloco, right=of perspectiva] (inferencia) {Inferência\\\footnotesize Possíveis crenças};
+\node[bloco, right=of inferencia] (decisao) {Decisão\\\footnotesize Jogo cooperativo};
+\draw[seta] (acao) -- (perspectiva); \draw[seta] (perspectiva) -- (inferencia); \draw[seta] (inferencia) -- (decisao);
+\end{tikzpicture}
+\fonte{Elaboração própria, com base em Montes et al. (2023).}
+\end{minipage}
+\end{center}
+
+A relação com o Poker Assist está no uso de agentes programados com Jason em um jogo de cartas com informação imperfeita. Os dois trabalhos também envolvem agentes que precisam operar a partir de uma representação parcial do estado do jogo.
+
+As propostas, porém, tratam de problemas diferentes. Em Hanabi, os participantes colaboram para alcançar um resultado comum, e o estudo de Montes et al. procura inferir aspectos das crenças de outros agentes. No Texas Hold'em, os jogadores competem entre si. No nosso sistema, a colaboração ocorre entre os agentes responsáveis por analisar a partida e apoiar um mesmo jogador. A implementação atual não reproduz o modelo de teoria da mente proposto pelos autores.
+
+Esse trabalho é relevante para a pesquisa por demonstrar uma forma de aplicar e avaliar agentes Jason em um domínio de cartas com informação parcial, além de evidenciar a necessidade de definir métricas adequadas às responsabilidades dos agentes.
+
+\section{Poker Game State Detection}
+
+Hung, Moberly e Souliman (2024) apresentam um projeto que busca identificar o estado de uma partida presencial de pôquer a partir de vídeo. A solução reúne reconhecimento de cartas, identificação de ações, contagem de fichas, acompanhamento do estado do jogo e sugestão de jogadas por um componente estratégico.
+
+Para obter informações da mesa, os autores utilizam técnicas de visão computacional e definem regiões associadas às cartas comunitárias e às ações dos jogadores. As informações extraídas são encaminhadas a um componente que acompanha o estado da partida e produz sugestões com base em uma abordagem de resolução estratégica. A Figura~\ref{fig:rel-stanford} resume os componentes desse processo.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Fluxo conceitual do Poker Game State Detection}
+\label{fig:rel-stanford}
+\begin{tikzpicture}[bloco/.style={draw, rounded corners=3pt, align=center, text width=29mm, minimum height=14mm, font=\small, inner sep=3pt}, seta/.style={-{Stealth[length=2mm]}, thick}, node distance=6mm]
+\node[bloco] (video) {Vídeo\\\footnotesize Mesa presencial};
+\node[bloco, right=of video] (leitura) {Visão\\\footnotesize Cartas e ações};
+\node[bloco, right=of leitura] (estado) {Estado do jogo\\\footnotesize Acompanhamento};
+\node[bloco, right=of estado] (sugestao) {Sugestão\\\footnotesize Solução estratégica};
+\draw[seta] (video) -- (leitura); \draw[seta] (leitura) -- (estado); \draw[seta] (estado) -- (sugestao);
+\end{tikzpicture}
+\fonte{Elaboração própria, com base em Hung, Moberly e Souliman (2024).}
+\end{minipage}
+\end{center}
+
+O trabalho possui uma finalidade próxima à do Poker Assist: obter informações de uma mesa física e utilizá-las para apoiar uma decisão de pôquer. As soluções diferem na forma de interação e no tratamento da decisão. O projeto de Hung, Moberly e Souliman utiliza vídeo contínuo e uma abordagem baseada em simulações e em um \textit{solver}. Já o protótipo deste trabalho utiliza fotografias, solicita a confirmação das informações pelo usuário e emprega um sistema multiagente com regras e métricas para produzir a recomendação.
+
+Os autores relatam que o modelo YOLOv8 ajustado apresentou alta precisão no conjunto de teste, mas cometeu erros na aplicação prática. Essa diferença entre teste e uso reforça a importância de avaliar a aquisição das informações em condições representativas e de considerar os efeitos de uma leitura incorreta sobre as etapas seguintes. No Poker Assist, a revisão manual atua como uma etapa de correção antes do envio do estado aos agentes.
+
+\section{Poker Vision}
+
+Martins, Reis e Teófilo (2011) apresentam uma abordagem de visão computacional para identificar cartas e contar fichas em um ambiente de pôquer. O trabalho utiliza imagens obtidas por uma webcam e emprega técnicas de processamento de imagem para localizar e identificar os elementos presentes na mesa.
+
+Para o reconhecimento das cartas, a solução utiliza comparação com modelos previamente definidos. Para as fichas, os autores combinam segmentação por cor e detecção de formas circulares. A avaliação descreve condições como o posicionamento da câmera, a distância das cartas e a resolução utilizada, permitindo compreender em que contexto os resultados foram obtidos. A Figura~\ref{fig:rel-vision} apresenta as duas frentes da leitura visual.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Leitura de cartas e fichas no Poker Vision}
+\label{fig:rel-vision}
+\begin{tikzpicture}[bloco/.style={draw, rounded corners=3pt, align=center, text width=34mm, minimum height=14mm, font=\small, inner sep=3pt}, seta/.style={-{Stealth[length=2mm]}, thick}, node distance=7mm]
+\node[bloco] (imagem) {Webcam\\\footnotesize Imagem da mesa};
+\node[bloco, right=of imagem, yshift=10mm] (cartas) {Cartas\\\footnotesize Comparação com modelos};
+\node[bloco, right=of imagem, yshift=-10mm] (fichas) {Fichas\\\footnotesize Cor e formas circulares};
+\node[bloco, right=of cartas, yshift=-10mm] (dados) {Dados da mesa\\\footnotesize Cartas e contagem};
+\draw[seta] (imagem) -- (cartas); \draw[seta] (imagem) -- (fichas);
+\draw[seta] (cartas) -- (dados); \draw[seta] (fichas) -- (dados);
+\end{tikzpicture}
+\fonte{Elaboração própria, com base em Martins, Reis e Teófilo (2011).}
+\end{minipage}
+\end{center}
+
+O Poker Vision se relaciona à etapa de entrada de dados do Poker Assist, pois ambos precisam transformar informações visuais de uma mesa em dados que possam ser processados. A diferença é que o estudo de Martins, Reis e Teófilo se concentra na identificação visual, enquanto este trabalho utiliza um serviço de visão como parte de uma solução cujo foco é a análise realizada pelos agentes.
+
+A descrição das condições experimentais no Poker Vision também é relevante para a avaliação do protótipo. Aspectos como iluminação, distância e posicionamento da câmera podem afetar a leitura e devem ser considerados ao analisar os resultados obtidos.
+
+Os trabalhos apresentados abordam partes complementares do problema investigado. Kitsune AI e o estudo de agentes em Hanabi exemplificam o uso de agentes BDI em jogos, com ênfase, respectivamente, na integração com aprendizado e no raciocínio sobre outros agentes. Poker Game State Detection e Poker Vision concentram-se na obtenção de informações visuais de uma mesa física, ainda que o primeiro também inclua um componente de sugestão de jogadas. A proposta deste trabalho reúne a leitura de fotografias e a revisão dos dados pelo usuário com um sistema multiagente que analisa o estado confirmado e retorna uma sugestão acompanhada de justificativa.
+
+\chapter{Desenvolvimento}
 
 \section{Arquitetura geral}
 
-O aplicativo captura ou seleciona uma fotografia e a envia ao serviço Python/FastAPI. O serviço devolve cartas e contexto identificados; o usuário pode corrigir a leitura antes de enviar o estado da partida à API Spring Boot. Esta encaminha a solicitação ao sistema multiagente e devolve a recomendação com sua justificativa.
+O protótipo desenvolvido neste trabalho, denominado Poker Assist, foi organizado em três componentes principais: uma aplicação móvel, um serviço de visão computacional e um sistema multiagente acessado por meio de uma API. A divisão permite separar a interação com o usuário, a interpretação da imagem e a análise estratégica do estado da partida. A Figura~\ref{fig:arquitetura-geral} apresenta o fluxo de informações entre esses componentes.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Arquitetura geral do Poker Assist}
+\label{fig:arquitetura-geral}
+\begin{tikzpicture}[
+  caixa/.style={draw, rounded corners=2pt, align=center, minimum height=12mm,
+                text width=35mm, font=\small, inner sep=3pt},
+  ligacao/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick}
+]
+  \node[caixa] (usuario) at (0,0) {Jogador};
+  \node[caixa] (app) at (5,0) {Aplicação móvel};
+  \node[caixa] (visao) at (10,0) {Serviço de visão\\computacional};
+  \node[caixa] (api) at (5,-3.2) {API estratégica};
+  \node[caixa] (agentes) at (10,-3.2) {Sistema\\multiagente};
+  \draw[ligacao] (usuario.east) -- (app.west);
+  \draw[ligacao] (app.east) -- (visao.west);
+  \draw[ligacao] (app.south) -- (api.north);
+  \draw[ligacao] (api.east) -- (agentes.west);
+  \node[font=\footnotesize, align=center] at (2.5,1.25) {fotografia, revisão\\e recomendação};
+  \node[font=\footnotesize, align=center] at (7.5,1.25) {imagem e dados\\identificados};
+  \node[font=\footnotesize, align=center] at (2.9,-1.6) {estado confirmado,\\ação e justificativa};
+  \node[font=\footnotesize, align=center] at (7.5,-2.05) {solicitação\\e resultado};
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+A aplicação móvel constitui o ponto de interação com o jogador. Por meio dela, o usuário captura ou seleciona uma fotografia que mostre suas cartas individuais e as cartas comunitárias já abertas na mesa e a envia para análise. A aplicação também apresenta as informações identificadas, permite sua revisão e encaminha o estado confirmado da partida para a obtenção de uma recomendação.
+
+O serviço de visão computacional recebe a imagem e procura identificar as cartas visíveis e informações do contexto da mesa. O resultado é devolvido à aplicação para conferência. Como a leitura pode apresentar erros ou informações incompletas, o usuário pode corrigir as cartas e complementar os dados necessários antes de prosseguir. Dessa forma, o resultado do reconhecimento não é utilizado diretamente como entrada definitiva para a decisão.
+
+Após a confirmação, a aplicação envia uma representação estruturada da partida à API estratégica. Essa representação reúne as cartas conhecidas e os dados opcionais informados, como apostas, número de adversários e histórico. A rodada selecionada é usada na validação da interface; no sistema multiagente, ela é identificada pela quantidade de cartas comunitárias. A API encaminha a solicitação ao sistema multiagente, que valida e analisa as informações recebidas para produzir uma recomendação.
+
+No sistema multiagente, a análise é distribuída entre agentes com responsabilidades distintas. Eles cooperam no processamento da solicitação, na interpretação do estado da partida e na definição de uma ação acompanhada de justificativa. A resposta retorna à aplicação por meio da API e é apresentada ao usuário. A organização interna dos agentes e as mensagens trocadas entre eles são detalhadas na seção específica sobre o sistema multiagente.
+
+A arquitetura mantém a leitura da imagem e a recomendação estratégica em etapas distintas. Essa organização permite avaliar o comportamento dos agentes a partir de estados confirmados, sem atribuir automaticamente à lógica de decisão eventuais erros ocorridos no reconhecimento visual. Da mesma forma, a etapa de visão pode ser analisada considerando a identificação das informações e a necessidade de correções pelo usuário.
 
 \section{Entrada e revisão dos dados}
 
-O aplicativo usa a câmera do sistema ou a galeria e converte a imagem para JPEG. A revisão permite corrigir cartas e informar rodada, pote, valor para pagar, adversários e histórico opcional. Cartas ausentes, duplicadas ou incompatíveis com a rodada impedem a confirmação.
+O aplicativo móvel constitui a interface entre o jogador e os serviços do protótipo. Desenvolvido com Expo e React Native, ele permite iniciar a leitura a partir de uma fotografia obtida pela câmera do sistema ou selecionada na galeria. Antes do envio, a imagem é preparada em JPEG e, se necessário, redimensionada para que seu maior lado tenha no máximo 1.280 pixels. A fotografia é encaminhada ao serviço de visão para identificação das informações visíveis. O aplicativo organiza a interação e o envio dos dados; a leitura da imagem e a produção da recomendação são responsabilidades dos serviços acessados pela rede.
+
+\begingroup\emergencystretch=2em
+O Código~\ref{cod:app-foto} apresenta a seleção da origem e a preparação da imagem em \texttt{index.tsx}. Se a escolha for cancelada, a operação termina. Caso contrário, a imagem é redimensionada somente quando ultrapassa o limite e salva em JPEG antes da leitura.\par
+\endgroup
+
+\begin{center}\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Seleção e preparação da fotografia},label={cod:app-foto}]
+const picked = source === 'camera'
+  ? await ImagePicker.launchCameraAsync(options)
+  : await ImagePicker.launchImageLibraryAsync(options);
+if (!active.current || picked.canceled || !picked.assets?.[0]) return;
+const asset = picked.assets[0];
+const context = ImageManipulator.manipulate(asset.uri);
+if (Math.max(asset.width, asset.height) > 1280) {
+  context.resize(asset.width >= asset.height
+    ? { width: 1280 } : { height: 1280 });
+}
+const rendered = await context.renderAsync();
+const next = await rendered.saveAsync({ format: SaveFormat.JPEG, compress: 0.88 });
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{src/app/index.tsx}; comentários omitidos e quebras de linha adaptadas.\par}
+\end{minipage}\end{center}
+
+O resultado da leitura preenche uma etapa de revisão. As cartas identificadas como pertencentes à mão e à mesa são apresentadas ao usuário, que pode corrigi-las ou informá-las manualmente. Quando a identificação da mão do jogador é ambígua, o aplicativo não atribui automaticamente cartas de papel desconhecido à sua mão. O usuário também pode confirmar a rodada e informar pote, valor a pagar, número de adversários e histórico de ações quando disponíveis. Uma nova fotografia pode complementar uma mão em andamento; a opção de substituir a leitura permite reiniciar essa etapa.
+
+Antes de solicitar uma recomendação, o aplicativo verifica se há duas cartas na mão, se a quantidade de cartas comunitárias corresponde à rodada e se não há cartas repetidas. O pote e o valor a pagar podem ser omitidos, mas devem ser informados em conjunto quando utilizados. A quantidade de adversários e o histórico são opcionais e passam por validações quando preenchidos. A Figura~\ref{fig:fluxo-aplicativo} resume o percurso da interação.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\fixedcaptiontype{figure}\caption{Fluxo de interação no aplicativo móvel}\label{fig:fluxo-aplicativo}
+\begin{tikzpicture}[
+  etapa/.style={draw,rounded corners=2pt,align=center,text width=77mm,minimum height=8mm,inner sep=3pt,font=\small},
+  seta/.style={-{Stealth[length=2mm]},thick},node distance=4mm]
+\node[etapa] (a) {Capturar ou selecionar fotografia};
+\node[etapa,below=of a] (b) {Preparar imagem e solicitar leitura};
+\node[etapa,below=of b] (c) {Revisar cartas e dados da partida};
+\node[etapa,below=of c] (d) {Validar e confirmar informações};
+\node[etapa,below=of d] (e) {Solicitar recomendação à API estratégica};
+\node[etapa,below=of e] (f) {Apresentar ação, justificativa e métricas disponíveis};
+\draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d); \draw[seta] (d)--(e); \draw[seta] (e)--(f);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}\end{center}
+
+Após a confirmação, o aplicativo envia à API estratégica uma representação estruturada das cartas e dos dados opcionais preenchidos. A resposta é apresentada ao jogador com a ação e uma justificativa textual; quando disponíveis, também são exibidas informações da análise, como a categoria da mão e a equity estimada. O jogador pode registrar a ação realizada e dar continuidade ao acompanhamento da mão. A recomendação é apresentada como sugestão e não é executada automaticamente na mesa.
+
+O Código~\ref{cod:app-requisicoes} apresenta trechos de \texttt{api.ts}. O primeiro monta o envio da imagem como formulário: na versão web usa \texttt{Blob}, enquanto nas plataformas nativas usa \texttt{File}. Após a revisão, o segundo envio serializa os dados confirmados em JSON para a API estratégica. Os endereços são obtidos de variáveis de configuração; credenciais do provedor de visão não são enviadas pelo aplicativo.
+
+\begin{center}\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Envio da imagem e dos dados confirmados},label={cod:app-requisicoes}]
+const formData = new FormData();
+if (Platform.OS === 'web') {
+  const imageResponse = await fetch(imageUri, { signal });
+  formData.append('image', await imageResponse.blob(), 'mesa.jpg');
+} else {
+  formData.append('image', new File(imageUri));
+}
+const response = await fetch(url, {
+  method: 'POST', body: formData,
+  headers: { Accept: 'application/json' }, signal,
+});
+
+// Trecho de requestRecommendation
+const response = await fetch(url, {
+  method: 'POST',
+  headers: { Accept: 'application/json',
+             'Content-Type': 'application/json' },
+  body: JSON.stringify(request), signal,
+});
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{src/features/poker/api.ts}; trechos de funções distintas, com comentários e quebras de linha adaptados.\par}
+\end{minipage}\end{center}
+
+A Figura~\ref{fig:aplicativo-android} apresenta capturas do protótipo executado em um dispositivo Android com Expo Go, conectado aos serviços pela rede: a tela inicial, a revisão e a resposta. Para ilustrar o fluxo, foi fotografada uma imagem de cartas exibida em outra tela, e a rodada pré-flop foi selecionada na revisão. Nesse exemplo, o aplicativo apresentou a sugestão de pagar para as cartas identificadas; a captura ilustra uma execução da interface e não constitui avaliação de usabilidade, da qualidade estratégica da ação ou da precisão do reconhecimento em mesas físicas e em diferentes dispositivos.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\fixedcaptiontype{figure}\caption{Telas do aplicativo executado em Android}\label{fig:aplicativo-android}
+\begin{tabular}{ccc}
+\includegraphics[height=9.8cm,trim=0 80 0 80,clip]{figuras/app-android-inicio.png} &
+\includegraphics[height=9.8cm,trim=0 80 0 80,clip]{figuras/app-android-revisao.png} &
+\includegraphics[height=9.8cm,trim=0 80 0 80,clip]{figuras/app-android-resultado.png} \\
+\small (a) Início & \small (b) Revisão & \small (c) Recomendação
+\end{tabular}
+\fonte{Elaboração própria, a partir de capturas do protótipo.}
+\end{minipage}\end{center}
+
+Falhas de conexão, demora na leitura ou dados rejeitados são comunicados pela interface. Em caso de falha na leitura, a fotografia é mantida para nova tentativa ou correção. Se a permissão da câmera não for concedida, o aplicativo orienta o uso da galeria e, quando aplicável, permite abrir as configurações do dispositivo. Essas funcionalidades descrevem a implementação; a usabilidade e o funcionamento em diferentes dispositivos físicos ainda requerem avaliação.
+
+Na revisão, o usuário pode substituir ou remover cartas identificadas, informar cartas ausentes e ajustar os demais dados antes de confirmar a solicitação. Caso a leitura visual falhe, a interface oferece o reenvio da fotografia ou o preenchimento manual. Essa correção dos dados é distinta da seleção de uma fotografia existente na galeria e permite ao usuário revisar o estado antes de enviá-lo à API estratégica.
 
 \section{Serviço de visão computacional}
 
-O endpoint de detecção recebe imagens JPEG, PNG ou WebP. O backend DeepSeek interpreta a imagem e retorna cartas, confiança, papel e, quando disponível, contexto e coordenadas normalizadas. Os backends \textit{noop} e ONNX também estão disponíveis; não há pesos próprios de detecção neste repositório. A confirmação manual é necessária porque o reconhecimento pode falhar.
+O serviço de visão é uma aplicação Python que usa FastAPI para disponibilizar o endpoint \texttt{POST /v1/card-detections}. O aplicativo envia a fotografia como arquivo em uma requisição HTTP. O serviço aceita JPEG, PNG ou WebP, verifica o tipo e o tamanho do arquivo e tenta decodificá-lo como imagem. Formatos não suportados, arquivos acima do limite configurado ou imagens inválidas produzem respostas de erro. O recebimento de arquivos enviados em formulário é um recurso disponibilizado pelo FastAPI (FASTAPI, [s.d.]).
+
+No Código~\ref{cod:fastapi-validacao}, o endpoint recebe o arquivo e utiliza as configurações e o detector fornecidos por dependências. O conteúdo é lido até um byte além do limite para identificar arquivos excessivos. O trecho posterior de decodificação e tratamento de imagem inválida foi omitido; após essa etapa, o detector é executado em uma \textit{thread} e sua análise é utilizada para construir a resposta.
+
+\begin{center}\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Recebimento e validação da imagem no FastAPI},label={cod:fastapi-validacao}]
+@router.post("/card-detections", response_model=DetectionResponse)
+async def create_card_detection(
+    image: Annotated[UploadFile, File(description="Imagem JPEG, PNG ou WebP da mesa")],
+    settings: Annotated[Settings, Depends(get_settings)],
+    detector: Annotated[CardDetector, Depends(get_detector)],
+) -> DetectionResponse:
+    if image.content_type not in ALLOWED_CONTENT_TYPES:
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail="Formato não suportado. Envie JPEG, PNG ou WebP.",
+        )
+    content = await image.read(settings.max_image_bytes + 1)
+    if len(content) > settings.max_image_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail=f"A imagem excede o limite de {settings.max_image_bytes} bytes.",
+        )
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{app/api/detections.py}; continuação do endpoint omitida.\par}
+\end{minipage}\end{center}
+
+Após a validação, o serviço encaminha os pixels ao detector configurado. No backend DeepSeek, a imagem é preparada em JPEG, codificada em Base64 e enviada ao provedor junto de uma instrução textual. A instrução solicita uma resposta JSON com as cartas visíveis, seus papéis, níveis de confiança e possíveis coordenadas, além de rodada, pote e valor a pagar quando identificáveis. O nome do modelo e o endereço do provedor são configuráveis; o nome utilizado na requisição não garante, por si só, que o provedor mantenha permanentemente a mesma versão do modelo.
+
+A estrutura das mensagens enviadas ao provedor aparece no Código~\ref{cod:deepseek-mensagem}. O conteúdo da mensagem do usuário combina a variável \texttt{prompt} com a imagem em uma URL de dados JPEG/Base64; o formato solicitado para a resposta é JSON. O trecho reproduz parte do objeto da requisição: o endereço, a autenticação e demais campos foram omitidos, e nenhuma credencial é apresentada.
+
+\begin{center}\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Texto e imagem na solicitação ao DeepSeek},label={cod:deepseek-mensagem}]
+"messages": [
+    {"role": "system", "content": "Responda somente com JSON válido."},
+    {
+        "role": "user",
+        "content": [
+            {"type": "text", "text": prompt},
+            {
+                "type": "image_url",
+                "image_url": {
+                    "url": f"data:image/jpeg;base64,{image_data}"
+                },
+            },
+        ],
+    },
+],
+"response_format": {"type": "json_object"},
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{app/detectors/deepseek.py}; trecho da requisição.\par}
+\end{minipage}\end{center}
+
+O serviço interpreta o JSON recebido e valida os campos antes de responder ao aplicativo. A resposta reúne um identificador de detecção, a identificação do modelo, metadados da imagem, as cartas reconhecidas e o contexto disponível. Uma carta pode ser indicada como pertencente à mão, comunitária ou de papel desconhecido; coordenadas e valores de contexto podem estar ausentes. Os níveis de confiança retornados fazem parte da leitura do modelo e não foram calibrados nesta avaliação. Erros de conexão, autenticação, limite de requisições, tempo de espera ou formato da resposta são tratados pelo serviço e comunicados ao aplicativo.
+
+Os backends \textit{noop} e ONNX também estão disponíveis como alternativas configuráveis; não há pesos próprios de detecção neste repositório. O DeepSeek interpreta a fotografia, enquanto a ação de pôquer é definida pelo sistema multiagente após a revisão do usuário. A execução ilustrada na Figura~\ref{fig:aplicativo-android} demonstra o fluxo da interface, mas não mede a precisão do reconhecimento em mesas físicas.
 
 \section{Sistema multiagente}
 
-O sistema possui sete agentes: Proxy, Controller, Observer, History, Analyzer, Decision e Executor. Eles encaminham e validam a solicitação, resumem o histórico, analisam a mão e produzem a resposta. A análise inclui estimativa de equity por simulação quando a quantidade de adversários é informada e pot odds quando os valores necessários estão disponíveis. A decisão usa heurísticas e não constitui uma estratégia ótima comprovada.
+\subsection{Visão geral e responsabilidades}
+
+O sistema multiagente tem a finalidade de analisar o estado confirmado de uma partida de Texas Hold'em e produzir uma recomendação acompanhada de justificativa. Para isso, o processamento é distribuído entre sete agentes, cada um responsável por uma etapa da solicitação, conforme o Quadro~\ref{qua:agentes}.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\renewcommand{\tablename}{Quadro}
+\centering
+\fixedcaptiontype{table}\caption{Responsabilidades e informações dos agentes}
+\label{qua:agentes}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.9cm}|*{3}{>{\raggedright\arraybackslash}X|}}
+\hline
+\textbf{Agente} & \textbf{Responsabilidade} & \textbf{Principais entradas} & \textbf{Principais saídas} \\
+\hline
+Proxy & Fazer a ponte entre a API e os agentes. & Solicitação identificada, com estado da partida e dados disponíveis. & Objetivo para o Controller; resultado associado ao identificador da solicitação. \\
+\hline
+Controller & Coordenar o processamento e encaminhar resultados ou erros. & Solicitação do Proxy e respostas dos demais agentes. & Objetivos para os agentes envolvidos; resultado ou erro para o Proxy. \\
+\hline
+Observer & Verificar a consistência das cartas e identificar a rodada. & Cartas da mão e da mesa, além dos demais dados da solicitação. & Estado com a rodada identificada ou erro de observação. \\
+\hline
+History & Resumir o contexto de apostas da rodada atual. & Histórico de ações, rodada e identificação do jogador. & Indicação de pressão, último agressor e quantidade de ações agressivas. \\
+\hline
+Analyzer & Solicitar a análise da mão e encaminhar seu resultado. & Estado da partida, histórico e dados opcionais de adversários e apostas. & Relatório de análise ou erro. \\
+\hline
+Decision & Aplicar regras heurísticas e ajustar a recomendação conforme as métricas disponíveis. & Estado, contexto de apostas e relatório de análise. & Ação e justificativa, acompanhadas da análise, para o Executor. \\
+\hline
+Executor & Encaminhar o resultado da decisão ao Controller. & Identificador, ação, justificativa e análise. & Resultado reunido no formato esperado pelo Controller. \\
+\hline
+\end{tabularx}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+A API entrega a solicitação ao Proxy, que a encaminha ao Controller. Este aciona, em sequência, os agentes Observer, History e Analyzer, recebendo de cada um as informações necessárias para a etapa seguinte. Após a análise, o Controller solicita uma decisão ao Decision, que envia a recomendação ao Executor. O Executor devolve o resultado ao Controller, que o encaminha ao Proxy para disponibilização à API. Quando recebe um erro de observação, histórico ou análise, o Controller o encaminha ao Proxy.
+
+Na comunicação entre os agentes, o ato \texttt{achieve} é utilizado para solicitar a realização de um objetivo, enquanto \texttt{tell} é empregado para transmitir informações e resultados. O identificador da solicitação acompanha as mensagens, permitindo associar o resultado recebido à requisição correspondente.
+
+\subsection{Representação dos dados e comunicação}
+
+\begingroup\emergencystretch=3em
+A comunicação utiliza termos de AgentSpeak, formados por um nome e seus argumentos. Antes de acionar os agentes, a integração Java converte os dados da requisição em uma crença \texttt{api\_request} inserida na base de crenças do Proxy. Uma carta é representada por \texttt{card(valor, naipe)}; a mesa, por \texttt{board(quantidade, cartas, contagens de valores, contagens de naipes)}. As contagens agrupam as cartas comunitárias por valor e por naipe e são usadas pelo Decision. Para ilustrar o formato, a representação abaixo corresponde aos dados do cenário das damas, com identificador hipotético 1. O Código~\ref{cod:requisicao} mostra um exemplo dessa representação.
+
+\begin{quote}\small
+\begin{lstlisting}[caption={Representação de uma solicitação de análise},label={cod:requisicao}]
+api_request(1, card(queen,spades), card(queen,diamonds),
+            board(0,[],[],[]), "", [], 1, 20, 0)
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria; exemplo ilustrativo a partir de \texttt{MasRequestGateway.java}.\par}
+\end{quote}
+
+Após as duas cartas e a mesa, os argumentos representam, nessa ordem, o identificador do jogador, a lista de eventos do histórico, o número de adversários, o tamanho do pote e o valor a pagar. Nesse exemplo, a identificação do jogador é uma cadeia vazia porque não foi fornecida e o histórico é uma lista vazia. Quando presentes, eventos são representados por \texttt{action\_event(jogador, rodada, ação, valor)}. Valores opcionais ausentes, como número de adversários ou valores do pote, são convertidos para o átomo \texttt{none}; isso é diferente de informar o valor numérico zero.
+
+O Proxy reage à adição de \texttt{api\_request} enviando ao Controller um objetivo \texttt{coordinate\_play}, com os mesmos dados. O Controller aciona o Observer pela mensagem abaixo, reproduzida com os nomes das variáveis do programa:
+
+A chamada ao Observer aparece no Código~\ref{cod:envio-observer}.
+
+\begin{quote}\small
+\begin{lstlisting}[caption={Envio do objetivo de observação},label={cod:envio-observer}]
+.send(observerAgent, achieve,
+      observe_state(Id, Card1, Card2, Board, Hero, History,
+                    Opponents, PotSize, AmountToCall))
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{controllerAgent.asl}.\par}
+\end{quote}
+
+O primeiro argumento de \texttt{.send} identifica o destinatário, o segundo indica o ato comunicativo e o terceiro contém o objetivo ou a informação. As variáveis iniciadas por letra maiúscula são preenchidas pelos valores da solicitação. Ao concluir a observação, o Observer usa \texttt{tell} para enviar \texttt{observed\_state}, que acrescenta a rodada identificada ao estado. O Controller recebe essa informação como crença anotada com sua origem, \texttt{[source(observerAgent)]}, e envia ao History o objetivo \texttt{analyze\_history}. A anotação de origem permite selecionar o plano correspondente ao remetente esperado.
+
+O History responde com \texttt{history\_result}, que preserva os dados necessários às etapas seguintes e acrescenta três campos: \texttt{Facing}, indicando pressão pendente; \texttt{LastAggressor}, identificando o último agressor adversário; e \texttt{AggressionCount}, com a quantidade de ações agressivas adversárias na rodada. Para o histórico vazio do exemplo, esses campos são, respectivamente, \texttt{false}, \texttt{none} e \texttt{0}. Com esse resultado, o Controller envia ao Analyzer o objetivo \texttt{analyze\_snapshot}.
+
+O relatório produzido pela ação Java é representado pelo termo \texttt{analysis}, com nove argumentos. Sua ordem é: categoria da mão, lista de possibilidades de melhoria, equity, situação da equity, pot odds, situação das pot odds, quantidade de adversários, número de amostras e resumo dos adversários. As situações indicam se as métricas estão disponíveis ou por que não foram calculadas; valores ausentes são representados por \texttt{none}. O resumo dos adversários é outro termo, \texttt{range\_summary}, que reúne classificação, cobertura, quantidade de adversários modelados, ações agressivas e pagamentos identificados no histórico. O relatório acompanha o estado e o contexto na mensagem \texttt{analysis\_result} enviada pelo Analyzer ao Controller.
+
+O Controller encaminha esses dados ao Decision por meio do objetivo \texttt{decide}. Após selecionar a recomendação, o Decision envia ao Executor o objetivo \texttt{execute(Id, Action, Reason, Analysis)}. O Executor responde ao Controller com \texttt{analysis\_result(Id, Action, Reason, Analysis)}. Apesar do mesmo nome usado pelo Analyzer, essa mensagem possui quatro argumentos, enquanto a mensagem do Analyzer possui nove; os planos do Controller também distinguem as respostas pela anotação de origem. Por fim, o Controller envia \texttt{controller\_result} ao Proxy, que registra \texttt{proxy\_result} para leitura pela integração Java. Em caso de erro recebido de uma das etapas previstas, o Controller envia ao Proxy uma resposta com ação \texttt{error}, motivo e análise \texttt{none}.
+
+O identificador \texttt{Id} é gerado pela integração Java e propagado desde a entrada até o resultado. Ele também identifica as crenças temporárias criadas pelo Decision, permitindo associá-las à solicitação antes de sua remoção. A implementação atual ainda serializa o acesso ao processamento por um semáforo; portanto, o uso do identificador não deve ser interpretado como evidência de processamento paralelo de requisições.\par
+\endgroup
+
+A análise inclui estimativa de equity por simulação quando a quantidade de adversários é informada e pot odds quando os valores necessários estão disponíveis. A decisão usa heurísticas e não constitui uma estratégia ótima comprovada.
+
+\subsection{Integração Java--Jason}
+
+\begingroup\emergencystretch=3em
+O acesso ao sistema multiagente é feito pela API implementada em Spring. O método associado a \texttt{POST /api/play} recebe um objeto \texttt{PlayRequest} e delega o processamento ao método \texttt{advise} de \texttt{MasRequestGateway}. O serviço \texttt{JacamoService} inicia o JaCaMo em uma \textit{thread} separada após a aplicação ficar pronta. Como a inicialização é assíncrona, a API pode receber uma solicitação antes de o ambiente de agentes estar disponível; o gateway verifica essa condição ao procurar o executor do sistema e o Proxy.
+
+A Figura~\ref{fig:sequencia-integracao} resume a passagem de dados entre as tecnologias no percurso bem-sucedido. As interações do Controller com Observer e History e, posteriormente, com Decision e Executor aparecem agrupadas para destacar a fronteira entre Java e Jason; os fluxos individuais desses agentes são apresentados adiante. Um erro de análise segue ao Proxy pelo Controller, sem acionar Decision e Executor.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Sequência da integração entre a API e os agentes}
+\label{fig:sequencia-integracao}
+\begin{tikzpicture}[font=\scriptsize, every node/.style={align=center}, linha/.style={densely dashed,gray}, msg/.style={-{Stealth[length=1.6mm]},thick}]
+\foreach \x/\id/\name in {0/a/API,2.4/g/Gateway\\Java,4.8/p/Proxy,7.2/c/Controller,9.6/n/Analyzer,12/j/Ação\\Java} {
+  \node[draw, rounded corners=2pt, minimum width=18mm, minimum height=8mm] (\id) at (\x,0) {\name};
+  \draw[linha] (\x,-0.4) -- (\x,-10.1);
+}
+\draw[msg] (0,-1.0) -- node[above]{requisição} (2.4,-1.0);
+\draw[msg] (2.4,-1.55) -- node[above]{inserir crença} (4.8,-1.55);
+\draw[msg] (4.8,-2.25) -- node[above]{\texttt{coordinate\_play}} (7.2,-2.25);
+\node[draw,rounded corners=2pt,text width=31mm,fill=white] at (7.2,-3.15) {Observer e History:\\estado e contexto};
+\draw[msg] (7.2,-4.1) -- node[below]{\texttt{analyze\_snapshot}} (9.6,-4.1);
+\draw[msg] (9.6,-4.9) -- node[above]{ação interna} (12,-4.9);
+\draw[msg] (12,-5.7) -- node[above]{relatório} (9.6,-5.7);
+\draw[msg] (9.6,-6.5) -- node[above]{resultado} (7.2,-6.5);
+\node[draw,rounded corners=2pt,text width=31mm,fill=white] at (7.2,-7.35) {Decision e Executor:\\decisão e resultado};
+\draw[msg] (7.2,-8.2) -- node[below]{\texttt{controller\_result}} (4.8,-8.2);
+\draw[msg] (4.8,-8.9) -- node[above]{crença de resultado} (2.4,-8.9);
+\draw[msg] (2.4,-9.6) -- node[above]{resposta} (0,-9.6);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+\textbf{Entrada no sistema de agentes.} O gateway valida inicialmente a estrutura recebida, incluindo as duas cartas da mão, os campos do histórico e a consistência dos dados opcionais de apostas. Essa validação antecede a verificação de duplicidade de cartas e de tamanho da mesa feita pelo Observer. Depois de obter acesso ao Proxy local, o gateway remove crenças anteriores de entrada e resultado, gera um novo identificador e executa as operações mostradas a seguir. O trecho é de \texttt{MasRequestGateway.java}, com quebras de linha adaptadas. O Código~\ref{cod:gateway-envio} apresenta as operações do gateway.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Envio da solicitação ao Proxy e espera pelo resultado},label={cod:gateway-envio}]
+var requestId = requestSequence.incrementAndGet();
+addRequestBelief(proxy, requestId, request);
+localAg.wakeUpDeliberate();
+
+var result = waitForResult(proxy, requestId,
+                           RESPONSE_TIMEOUT_MS);
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{MasRequestGateway.java}.\par}
+\end{minipage}
+\end{center}
+
+O método \texttt{addRequestBelief} constrói o literal \texttt{api\_request} a partir dos dados Java, converte-o com \texttt{Literal.parseLiteral} e o adiciona à base de crenças do Proxy com \texttt{addBel}. A chamada a \texttt{wakeUpDeliberate} desperta o ciclo deliberativo do agente; o plano ativado pela crença encaminha o objetivo ao Controller. O gateway aguarda o resultado consultando a base de crenças do Proxy em intervalos de 20 milissegundos. A busca compara o primeiro argumento de \texttt{proxy\_result} com o identificador da solicitação.
+
+\textbf{Chamada da análise Java.} Dentro do sistema multiagente, o Controller envia \texttt{analyze\_snapshot} ao Analyzer. Como apresentado no plano desse agente, o corpo invoca a ação interna \texttt{com.poker.tcc.mas.analyzer.analyze}. A classe Java correspondente estende \texttt{DefaultInternalAction} e recebe os termos AgentSpeak no método \texttt{execute}. Ela converte cartas, mesa, histórico e valores numéricos para estruturas Java, chama \texttt{PokerAnalyzer.analyze} e constrói o termo \texttt{analysis}. Os trechos a seguir, de \texttt{analyze.java}, mostram a chamada do analisador e a associação do resultado ao argumento de saída. O Código~\ref{cod:analisador-chamada} apresenta a chamada ao analisador.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Chamada ao analisador de pôquer},label={cod:analisador-chamada}]
+var result = PokerAnalyzer.analyze(hole, board, hero, events,
+    opponents, seed, potSize, amountToCall);
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{analyze.java}.\par}
+\end{minipage}
+\end{center}
+
+O Código~\ref{cod:analise-unificacao} apresenta a unificação do relatório.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Unificação do resultado da análise},label={cod:analise-unificacao}]
+return un.unifies(args[8], report);
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{analyze.java}.\par}
+\end{minipage}
+\end{center}
+
+A variável \texttt{report} contém o literal construído a partir do resultado Java; \texttt{un.unifies} o unifica com o nono argumento da ação, correspondente a \texttt{Report} no plano do Analyzer. Valores de métricas ausentes são representados por \texttt{none}, acompanhados de seus respectivos estados. Se ocorrer uma exceção durante a conversão ou a análise, o bloco de tratamento registra a falha e tenta unificar o argumento de saída com \texttt{analysis\_error}; o plano de encaminhamento do Analyzer reconhece esse termo e informa o Controller. A verificação de quantidade de argumentos ocorre antes desse bloco de tratamento.
+
+\textbf{Retorno e condições de espera.} Após Decision e Executor processarem a recomendação, o Controller envia \texttt{controller\_result} ao Proxy. Este registra \texttt{proxy\_result}, que o gateway procura pelo identificador. Ao encontrá-lo, o Java extrai ação e justificativa e converte o termo de análise em \texttt{AnalysisResultDto}, compondo o objeto \texttt{PlayResponse}. Para o cenário das damas, a execução local apresentada nesta seção percorreu essa interface e retornou \texttt{raise} e \texttt{preflop\_pair}, além das métricas descritas no exemplo.
+
+O gateway usa um semáforo com uma permissão para serializar o acesso ao sistema de agentes. A espera pela permissão é limitada a 500 milissegundos e a espera pelo resultado, a cinco segundos. Se a permissão ou o resultado não forem obtidos no prazo, a resposta contém ação \texttt{NO\_DECISION} e motivo \texttt{timeout}. Uma interrupção durante a espera pela permissão retorna motivo \texttt{interrupted}; durante a espera pelo resultado, o método de espera retorna sem resultado e o gateway utiliza o motivo \texttt{timeout}. Se o executor JaCaMo ou o Proxy local estiver indisponível, o gateway retorna \texttt{ERROR}. Os erros de validação tratados pelo gateway também produzem \texttt{ERROR}, com mensagem descritiva. Quando o Controller recebe uma mensagem de erro prevista, ela segue pelo mesmo caminho até o Proxy e é convertida em \texttt{ERROR} na resposta. Esses valores descrevem o conteúdo da resposta construída pelo gateway: o método da API usa \texttt{ResponseEntity.ok} para os objetos \texttt{PlayResponse} retornados normalmente.\par
+\endgroup
+
+\subsection{Agentes do sistema}
+
+\textbf{Leitura dos planos.} Nos exemplos a seguir, cada plano contém um evento que o torna relevante, um contexto opcional após dois-pontos e um corpo após o símbolo \texttt{<-}. O evento pode representar, por exemplo, a adição de uma crença (\texttt{+}) ou de um objetivo de realização (\texttt{+!}). Quando há contexto, suas condições devem ser satisfeitas pelas crenças para que o plano seja aplicável. No corpo, \texttt{!} aciona um objetivo e as ações são separadas por ponto e vírgula. Um plano aplicável pode ser selecionado para execução como parte de uma intenção; os trechos a seguir apresentam planos existentes, com quebras de linha ajustadas para leitura.
+
+\tikzset{
+  fluxo/.style={draw, rounded corners=2pt, align=center, text width=75mm,
+                minimum height=8mm, inner sep=3pt, font=\small},
+  escolha/.style={draw, diamond, aspect=2.5, align=center, text width=32mm,
+                  inner sep=1pt, font=\small},
+  seta/.style={-{Stealth[length=2mm]}, thick}
+}
+
+\subsubsection{Agente Proxy}
+
+O Proxy constitui o ponto de entrada do sistema de agentes. A integração Java valida dados básicos da solicitação, atribui um identificador e insere uma crença com as cartas, o histórico e os demais dados no Proxy. Ao receber essa crença, o agente envia ao Controller o objetivo de coordenar a jogada. Quando recebe o resultado do Controller, registra uma crença com o mesmo identificador, a ação, a justificativa e a análise. A integração Java procura esse resultado pelo identificador e o transforma na resposta da API. A Figura~\ref{fig:fluxo-proxy} apresenta esse percurso.
+
+O Código~\ref{cod:plano-proxy} apresenta o plano do Proxy.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Plano de encaminhamento do agente Proxy},label={cod:plano-proxy}]
++api_request(RequestId, Card1, Card2, Board, HeroPlayerId,
+             History, OpponentsInHand, PotSize, AmountToCall)
+ <- .send(controllerAgent, achieve,
+          coordinate_play(RequestId, Card1, Card2, Board,
+              HeroPlayerId, History, OpponentsInHand,
+              PotSize, AmountToCall)).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{proxyAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+O evento de adição da crença \texttt{api\_request} ativa esse plano, sem contexto explícito. O corpo usa \texttt{.send} para solicitar ao Controller o objetivo \texttt{coordinate\_play}, preservando os argumentos recebidos, inclusive \texttt{RequestId}. A crença de entrada é inserida pela integração Java, não recebida de outro agente por \texttt{tell}.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Fluxo do agente Proxy}
+\label{fig:fluxo-proxy}
+\begin{tikzpicture}[node distance=5mm]
+\node[fluxo] (a) {Receber solicitação da integração com a API};
+\node[fluxo, below=of a] (b) {Enviar objetivo de coordenação ao Controller};
+\node[fluxo, below=of b] (c) {Receber resultado do Controller};
+\node[fluxo, below=of c] (d) {Disponibilizar resultado identificado para a API};
+\draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+\subsubsection{Agente Controller}
+
+O Controller coordena a ordem de processamento sem realizar as análises especializadas. Ele recebe do Proxy o objetivo de coordenar a solicitação e encaminha os dados ao Observer. Com o estado observado, aciona o History; com o resumo do histórico, aciona o Analyzer; e, com o relatório de análise, aciona o Decision. O resultado é recebido do Executor e enviado ao Proxy. O Controller também possui planos para encaminhar ao Proxy erros de observação, histórico e análise, sem prosseguir pelas etapas seguintes. O programa do History analisado não contém um plano explícito que emita erro de histórico; a existência do tratamento no Controller não garante que toda falha nessa etapa produza essa mensagem. A Figura~\ref{fig:fluxo-controller} resume a coordenação.
+
+O Código~\ref{cod:plano-controller} apresenta o encaminhamento pelo Controller.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Plano de coordenação após observação},label={cod:plano-controller}]
++observed_state(Id, Card1, Card2, Board, Stage, Hero, History,
+                Opponents, PotSize, AmountToCall)
+                [source(observerAgent)]
+ <- .send(historyAgent, achieve,
+          analyze_history(Id, Card1, Card2, Board, Stage, Hero,
+                          History, Opponents, PotSize, AmountToCall));
+    .abolish(observed_state(Id, Card1, Card2, Board, Stage, Hero,
+                            History, Opponents, PotSize, AmountToCall)).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{controllerAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+A adição de \texttt{observed\_state}, anotada com a origem \texttt{observerAgent}, é o evento de ativação; não há contexto explícito. O plano solicita ao History a análise com os dados recebidos e a rodada \texttt{Stage}. Em seguida, \texttt{.abolish} remove a crença de resultado correspondente, evitando conservá-la após o encaminhamento.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Fluxo do agente Controller}
+\label{fig:fluxo-controller}
+\begin{tikzpicture}[node distance=4mm]
+\node[fluxo] (a) {Receber solicitação do Proxy};
+\node[fluxo, below=of a] (b) {Acionar Observer e receber estado};
+\node[fluxo, below=of b] (c) {Acionar History e receber contexto};
+\node[fluxo, below=of c] (d) {Acionar Analyzer e receber relatório};
+\node[fluxo, below=of d] (e) {Acionar Decision};
+\node[fluxo, below=of e] (f) {Receber resultado do Executor};
+\node[fluxo, below=of f] (g) {Encaminhar resultado ao Proxy};
+\node[fluxo, text width=30mm, right=13mm of c] (erro) {Encaminhar erro ao Proxy};
+\draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d); \draw[seta] (d)--(e); \draw[seta] (e)--(f); \draw[seta] (f)--(g);
+\draw[seta] (b.east) -| (erro.north); \draw[seta] (c.east)--(erro.west); \draw[seta] (d.east) -| (erro.south);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+\subsubsection{Agente Observer}
+
+O Observer recebe um retrato completo da partida e verifica se há cartas repetidas entre a mão e a mesa. Também confere se a quantidade declarada de cartas comunitárias corresponde à lista e a uma rodada válida: zero cartas para pré-flop, três para flop, quatro para turn e cinco para river. Em caso válido, devolve o estado com a rodada identificada ao Controller; caso contrário, devolve uma mensagem de erro. Não conserva o estado entre solicitações. A Figura~\ref{fig:fluxo-observer} apresenta essas verificações.
+
+O Código~\ref{cod:plano-observer} apresenta dois planos do Observer.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Planos de observação do pré-flop e de erro},label={cod:plano-observer}]
++!route_snapshot(Id, Card1, Card2, 0, [], RankCounts, SuitCounts,
+                 true, HeroPlayerId, History, OpponentsInHand,
+                 PotSize, AmountToCall)
+ <- .send(controllerAgent, tell,
+          observed_state(Id, Card1, Card2,
+              board(0, [], RankCounts, SuitCounts), preflop,
+              HeroPlayerId, History, OpponentsInHand,
+              PotSize, AmountToCall)).
+
++!route_snapshot(Id, _, _, _, _, _, _, _, _, _, _, _, _)
+ <- .send(controllerAgent, tell,
+          observation_error(Id, "invalid_board_or_duplicate_card")).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{observerAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+O objetivo \texttt{route\_snapshot} é acionado depois da verificação de unicidade. O primeiro plano corresponde ao padrão de mesa com quantidade zero, lista vazia e resultado \texttt{true} para unicidade; seu corpo envia o estado com a rodada \texttt{preflop}. O segundo é um plano genérico de erro, aplicado quando não há correspondência válida nos planos anteriores. O símbolo \texttt{\_} representa um argumento cujo valor não precisa ser utilizado naquele plano.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Fluxo do agente Observer}
+\label{fig:fluxo-observer}
+\begin{tikzpicture}[node distance=5mm]
+\node[fluxo] (a) {Receber estado da partida};
+\node[fluxo, below=of a] (b) {Verificar duplicatas e quantidade de cartas da mesa};
+\node[escolha, below=of b] (c) {Estado válido?};
+\node[fluxo, below=of c] (d) {Identificar rodada e retornar estado ao Controller};
+\node[fluxo, text width=31mm, right=12mm of c] (e) {Retornar erro ao Controller};
+\draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--node[right,font=\scriptsize]{sim}(d); \draw[seta] (c)--node[above,font=\scriptsize]{não}(e);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+\subsubsection{Agente History}
+
+O History percorre os eventos recebidos na solicitação, considerando a rodada atual e a identificação do jogador. Apostas, aumentos e modalidades correspondentes de \textit{all-in} de adversários indicam pressão, identificam o último agressor adversário e incrementam a contagem de ações agressivas adversárias. Uma resposta do jogador reconhecida pelo programa pode encerrar a pressão pendente; uma agressão adversária posterior pode restabelecê-la. Ações de outras rodadas e ações que não se enquadram nos planos de atualização não alteram esse contexto. Com histórico vazio, o resumo indica ausência de pressão, nenhum agressor e contagem zero. O agente não mantém histórico entre solicitações. A Figura~\ref{fig:fluxo-history} representa a interpretação.
+
+O Código~\ref{cod:plano-history} apresenta dois planos da varredura.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Varredura recursiva do histórico de apostas},label={cod:plano-history}]
++!scan_current_street(
+     [action_event(Player, Stage, bet, _)|Rest], Hero, Stage,
+     _, _, Aggressions, Facing, Last, FinalCount)
+ : Player \== Hero
+ <- !scan_current_street(Rest, Hero, Stage, true, Player,
+                         [Player|Aggressions], Facing, Last,
+                         FinalCount).
+
++!scan_current_street([], _, _, Facing, LastAggressor, Aggressions,
+                      Facing, LastAggressor, AggressionCount)
+ <- .length(Aggressions, AggressionCount).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{historyAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+O primeiro plano examina uma aposta \texttt{bet} no início da lista, desde que o jogador do evento seja diferente de \texttt{Hero}. A repetição de \texttt{Stage} no evento e no argumento da rodada restringe a correspondência à rodada atual. O corpo chama novamente \texttt{scan\_current\_street} com o restante da lista, pressão verdadeira, o apostador como último agressor e seu identificador acrescentado à lista de agressões. O segundo plano encerra a recursão quando a lista de eventos está vazia e calcula o tamanho da lista de agressões. Em uma solicitação com histórico vazio, ele é alcançado com pressão falsa, agressor \texttt{none} e lista de agressões vazia.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Fluxo do agente History}
+\label{fig:fluxo-history}
+\begin{tikzpicture}[node distance=5mm]
+\node[fluxo] (a) {Receber histórico e rodada atual};
+\node[escolha, below=of a] (b) {Histórico vazio?};
+\node[fluxo, below=of b] (c) {Percorrer eventos e atualizar contexto da rodada};
+\node[fluxo, below=of c] (d) {Retornar pressão, último agressor e contagem ao Controller};
+\node[fluxo, text width=31mm, right=12mm of c] (e) {Usar pressão falsa, agressor ausente e contagem zero};
+\draw[seta] (a)--(b); \draw[seta] (b)--node[right,font=\scriptsize]{não}(c); \draw[seta] (c)--(d);
+\draw[seta] (b.east) -| node[near start,above,font=\scriptsize]{sim} (e.north); \draw[seta] (e.south) |- (d.east);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+\subsubsection{Agente Analyzer}
+
+O Analyzer recebe do Controller o estado e o contexto resumido. Para analisar a mão, executa uma ação interna implementada em Java, à qual passa as cartas, o histórico e os dados opcionais de adversários, pote e valor a pagar. O relatório pode incluir categoria da mão, possibilidades de melhoria, equity estimada, pot odds e resumo do histórico dos adversários, com indicação da disponibilidade das métricas. A equity depende da quantidade de adversários; as pot odds podem usar os valores informados ou, quando possível, dados derivados do histórico. Dados insuficientes ou situações não suportadas podem tornar uma métrica indisponível. Se a ação interna retornar erro, o Analyzer comunica a falha ao Controller; caso contrário, devolve o relatório e o contexto necessário à decisão. A Figura~\ref{fig:fluxo-analyzer} resume esse processo.
+
+O Código~\ref{cod:plano-analyzer} apresenta o plano do Analyzer.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Chamada da ação interna pelo Analyzer},label={cod:plano-analyzer}]
++!analyze_snapshot(Id, Card1, Card2, Board, Stage, Hero, History,
+                   Opponents, Facing, LastAggressor,
+                   AggressionCount, PotSize, AmountToCall)
+                   [source(controllerAgent)]
+ <- com.poker.tcc.mas.analyzer.analyze(
+        Card1, Card2, Board, Hero, History, Opponents,
+        PotSize, AmountToCall, Report);
+    !route_result(Id, Card1, Card2, Board, Stage, Facing,
+                  LastAggressor, AggressionCount, Report).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{analyzerAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+O evento é o recebimento do objetivo \texttt{analyze\_snapshot} originado no Controller, sem contexto explícito. A primeira ação chama a ação interna Java, que recebe os dados e unifica \texttt{Report} com o relatório ou com \texttt{analysis\_error}. Em seguida, o objetivo \texttt{route\_result} seleciona o encaminhamento adequado: o erro é comunicado ao Controller; o relatório válido é devolvido com o estado e o contexto relevantes.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Fluxo do agente Analyzer}
+\label{fig:fluxo-analyzer}
+\begin{tikzpicture}[node distance=5mm]
+\node[fluxo] (a) {Receber estado e contexto do Controller};
+\node[fluxo, below=of a] (b) {Executar ação interna Java com dados disponíveis};
+\node[escolha, below=of b] (c) {Análise concluída?};
+\node[fluxo, below=of c] (d) {Retornar relatório e disponibilidade das métricas};
+\node[fluxo, text width=31mm, right=12mm of c] (e) {Retornar erro ao Controller};
+\draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--node[right,font=\scriptsize]{sim}(d); \draw[seta] (c)--node[above,font=\scriptsize]{não}(e);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+\subsubsection{Agente Decision}
+
+O Decision recebe a análise, o estado das cartas, a rodada e o contexto do histórico. Para cada solicitação, cria crenças identificadas pelo respectivo código, representando a mão, a mesa e características derivadas. Seus planos reconhecem padrões como par na mão, combinação com a mesa, possibilidade de \textit{flush} e características da mesa; a seleção inicial da ação segue regras heurísticas dependentes da rodada e das crenças. Por exemplo, no pré-flop, uma mão identificada como par recebe inicialmente a recomendação de aumentar.
+
+Em seguida, o agente pode ajustar a recomendação inicial. Quando o valor a pagar disponível é zero, recomendações iniciais de pagar ou desistir são convertidas em passar. Quando equity e pot odds estão disponíveis, outras regras podem modificar recomendações iniciais de pagar ou desistir, comparando as métricas com uma margem de cinco pontos percentuais. Essas regras não alteram uma recomendação inicial de aumentar. Na ausência das condições de ajuste, a recomendação inicial é mantida. O Decision envia ação, justificativa e análise ao Executor e remove as crenças temporárias da solicitação. O resultado depende dos planos implementados e não representa uma estratégia ótima comprovada. A Figura~\ref{fig:fluxo-decision} apresenta o fluxo conceitual.
+
+O Código~\ref{cod:plano-decision} apresenta dois planos do Decision.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Planos de decisão e ajuste para passar},label={cod:plano-decision}]
++!decide_action(Id) : stage(Id, preflop) & hand_type(Id, pair)
+ <- !final_action(Id, raise, "preflop_pair").
+
++!adjust_recommendation(
+    analysis(_, _, _, _, 0, available, _, _, _),
+    call, _, check, "check_no_bet_to_call")
+ <- true.
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{decisionAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+No primeiro plano, o objetivo \texttt{decide\_action} é aplicável quando as crenças associadas ao mesmo \texttt{Id} indicam pré-flop e par. Seu corpo aciona \texttt{final\_action}, que registra a recomendação inicial de aumento. O segundo plano não possui contexto explícito: seu padrão exige pot odds zero disponíveis e ação inicial \texttt{call}, e vincula a saída a \texttt{check} e à justificativa indicada. Há um plano semelhante para \texttt{fold}; uma ação inicial \texttt{raise} não corresponde a esses padrões. A ausência de alteração posterior nesse caso segue os demais planos de ajuste, inclusive o plano genérico que preserva a recomendação inicial. Após o envio ao Executor, o plano principal aciona \texttt{clear\_request} para remover as crenças dessa solicitação.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Fluxo do agente Decision}
+\label{fig:fluxo-decision}
+\begin{tikzpicture}[node distance=4mm]
+\node[fluxo] (a) {Receber estado, contexto e análise};
+\node[fluxo, below=of a] (b) {Carregar crenças temporárias da solicitação};
+\node[fluxo, below=of b] (c) {Identificar características da mão e da mesa};
+\node[fluxo, below=of c] (d) {Selecionar ação inicial por regras heurísticas};
+\node[escolha, below=of d] (e) {Ajuste aplicável?};
+\node[fluxo, below=of e] (f) {Aplicar ajuste previsto};
+\node[fluxo, text width=25mm, right=10mm of e] (i) {Manter ação inicial};
+\node[fluxo, below=of f] (g) {Enviar ação, justificativa e análise ao Executor};
+\node[fluxo, below=of g] (h) {Limpar crenças da solicitação};
+\draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d); \draw[seta] (d)--(e); \draw[seta] (e)--node[right,font=\scriptsize]{sim}(f); \draw[seta] (e)--node[above,font=\scriptsize]{não}(i); \draw[seta] (i.south) |- (g.east); \draw[seta] (f)--(g); \draw[seta] (g)--(h);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+\subsubsection{Agente Executor}
+
+O Executor recebe do Decision o identificador, a ação, a justificativa e a análise. Seu plano reúne esses elementos na mensagem esperada pelo Controller e a envia de volta. Apesar do nome, o agente não realiza uma jogada na mesa: sua função é encaminhar a recomendação produzida. A Figura~\ref{fig:fluxo-executor} ilustra essa etapa.
+
+O Código~\ref{cod:plano-executor} apresenta o plano do Executor.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Plano de encaminhamento do agente Executor},label={cod:plano-executor}]
++!execute(Id, Action, Reason, Analysis)[source(decisionAgent)]
+ <- .send(controllerAgent, tell,
+          analysis_result(Id, Action, Reason, Analysis)).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{executorAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+O plano é acionado pelo objetivo \texttt{execute} enviado pelo Decision; não há contexto explícito. Seu corpo transmite ao Controller, por \texttt{tell}, o identificador e os três componentes do resultado. O plano não contém uma ação de interação com a mesa física.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\fixedcaptiontype{figure}\caption{Fluxo do agente Executor}
+\label{fig:fluxo-executor}
+\begin{tikzpicture}[node distance=5mm]
+\node[fluxo] (a) {Receber decisão e análise do Decision};
+\node[fluxo, below=of a] (b) {Reunir resultado identificado da solicitação};
+\node[fluxo, below=of b] (c) {Enviar resultado ao Controller};
+\draw[seta] (a)--(b); \draw[seta] (b)--(c);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+\subsection{Regras de decisão}
+
+O Decision forma crenças específicas para cada identificador antes de selecionar uma ação. O trecho a seguir, de \texttt{decisionAgent.asl}, ilustra a identificação de um par na mão e uma das verificações de combinação com a mesa. O Código~\ref{cod:crencas-pares} apresenta esses planos de reconhecimento.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Formação de crenças sobre pares},label={cod:crencas-pares}]
++!extract_hand_profile(Id, card(Rank,_), card(Rank,_))
+ <- +hand_type(Id, pair).
+
++!analyze_pairs(Id) : hand_rank(Id, Rank) & board_rank(Id, Rank)
+ <- +made_hand(Id, pair_with_board).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{decisionAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+No primeiro plano, a repetição de \texttt{Rank} exige que as duas cartas tenham o mesmo valor; os naipes não são considerados nesse padrão. No segundo, o contexto exige uma crença de valor presente na mão e outra de valor presente na mesa, ambas com o mesmo identificador e valor. O corpo registra a crença usada por planos posteriores. O agente possui outros planos para classificar ás e rei, trinca, \textit{flush}, possibilidade de \textit{flush} e textura da mesa. Esses reconhecimentos são simplificados e definidos pelos padrões e pela ordem dos planos implementados; não equivalem a uma avaliação geral de todas as combinações possíveis. A categoria calculada em Java pelo Analyzer é uma informação distinta das crenças \texttt{made\_hand} produzidas pelo Decision.
+
+Com as crenças carregadas, o objetivo \texttt{decide\_action} seleciona uma recomendação inicial. Os planos são apresentados no código em ordem, com alternativas mais específicas antes do plano genérico. O Quadro~\ref{qua:regras-decisao} resume os casos previstos; quando mais de um plano puder corresponder, sua ordem na implementação influencia a escolha.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\renewcommand{\tablename}{Quadro}
+\fixedcaptiontype{table}\caption{Regras iniciais de decisão por rodada}
+\label{qua:regras-decisao}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2cm}|}
+\hline
+\textbf{Rodada} & \textbf{Condição reconhecida pelo Decision} & \textbf{Ação inicial} \\
+\hline
+Pré-flop & Ás e rei, ou par na mão. & \texttt{raise} \\
+\hline
+Pré-flop & Outra mão, com pressão adversária. & \texttt{fold} \\
+\hline
+Pré-flop & Outra mão, sem pressão adversária. & \texttt{call} \\
+\hline
+Flop & \textit{Flush} ou trinca. & \texttt{raise} \\
+\hline
+Flop & Possibilidade de \textit{flush} ou par com a mesa. & \texttt{call} \\
+\hline
+Turn & \textit{Flush}. & \texttt{raise} \\
+\hline
+Turn & Possibilidade de \textit{flush} ou par com a mesa. & \texttt{call} \\
+\hline
+River & \textit{Flush}. & \texttt{raise} \\
+\hline
+River & Par com a mesa. & \texttt{call} \\
+\hline
+Qualquer & Nenhum plano anterior aplicável. & \texttt{fold} \\
+\hline
+\end{tabularx}
+\fonte{Elaboração própria, com base em \texttt{decisionAgent.asl}.}
+\end{minipage}
+\end{center}
+
+Como exemplo de plano posterior ao pré-flop, o código seguinte seleciona \texttt{call} quando o agente reconhece par com a mesa no flop. A regra de par na mão no pré-flop já foi apresentada na descrição do Decision.
+
+O Código~\ref{cod:acao-inicial} mostra a seleção e o registro da recomendação.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Seleção e registro da ação inicial},label={cod:acao-inicial}]
++!decide_action(Id) : stage(Id, flop) & made_hand(Id, pair_with_board)
+ <- !final_action(Id, call, "flop_pair_with_board").
+
++!final_action(Id, Action, Reason)
+ <- +recommendation(Id, Action, Reason).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{decisionAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+O objetivo \texttt{final\_action} registra uma crença de recomendação, consultada pelo plano principal antes do ajuste. O quadro descreve as crenças verificadas pelos planos, não uma classificação independente da qualidade da mão. Por exemplo, não há regra inicial específica para trinca no turn ou no river; a textura da mesa é registrada, mas não aparece como condição nos planos de seleção apresentados no programa.
+
+\textbf{Ajuste da recomendação.} O objetivo \texttt{adjust\_recommendation} recebe o relatório, a ação e a justificativa iniciais, além de argumentos de saída. Os dois primeiros planos tratam pot odds disponíveis e iguais a zero: se a ação inicial for \texttt{fold} ou \texttt{call}, ela passa a \texttt{check}. O plano de \texttt{call} foi mostrado anteriormente; o de \texttt{fold} tem o mesmo padrão de métrica e a mesma saída. Essas verificações precedem as comparações entre métricas.
+
+Os três primeiros planos seguintes, reproduzidos de \texttt{decisionAgent.asl}, exigem equity e pot odds disponíveis. Os planos são transcritos integralmente, com quebras de linha adaptadas.
+
+O Código~\ref{cod:ajustes} apresenta as condições de ajuste.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Planos de ajuste por equity e pot odds},label={cod:ajustes}]
++!adjust_recommendation(
+    analysis(_, _, Equity, available, PotOdds, available, _, _, _),
+    fold, _, call, "call_equity_above_pot_odds")
+ : Equity > PotOdds + 0.05
+ <- true.
+
++!adjust_recommendation(
+    analysis(_, _, Equity, available, PotOdds, available, _, _, _),
+    call, BaseReason, call, BaseReason)
+ : Equity > PotOdds + 0.05
+ <- true.
+
++!adjust_recommendation(
+    analysis(_, _, Equity, available, PotOdds, available, _, _, _),
+    call, _, fold, "fold_equity_below_pot_odds")
+ : Equity <= PotOdds + 0.05
+ <- true.
+
++!adjust_recommendation(_, BaseAction, BaseReason,
+                        BaseAction, BaseReason)
+ <- true.
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{decisionAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+Com ambas as métricas disponíveis, \texttt{fold} inicial pode se tornar \texttt{call} quando a equity é superior às pot odds acrescidas de 0,05. Para \texttt{call} inicial, essa mesma condição mantém a ação e a justificativa; no caso complementar, inclusive na igualdade, a ação passa a \texttt{fold}. O último plano preserva a ação e a justificativa quando nenhum dos anteriores é selecionado, inclusive em situações com métricas indisponíveis. Não há nesses planos um ajuste de \texttt{fold} para \texttt{call} quando a comparação não supera a margem, nem ajuste de \texttt{raise}. O valor 0,05 corresponde a cinco pontos percentuais na escala decimal usada pelas métricas.
+
+O Quadro~\ref{qua:ajustes-decisao} sintetiza essas alternativas na ordem em que aparecem no código. As condições das linhas intermediárias pressupõem que ambas as métricas estejam disponíveis.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\renewcommand{\tablename}{Quadro}
+\fixedcaptiontype{table}\caption{Ajustes da recomendação inicial}
+\label{qua:ajustes-decisao}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2cm}|}
+\hline
+\textbf{Ação inicial} & \textbf{Condição} & \textbf{Resultado} \\
+\hline
+\texttt{fold} ou \texttt{call} & Pot odds disponíveis e iguais a zero. & \texttt{check} \\
+\hline
+\texttt{fold} & Equity superior a pot odds mais 0,05. & \texttt{call} \\
+\hline
+\texttt{call} & Equity superior a pot odds mais 0,05. & \texttt{call} \\
+\hline
+\texttt{call} & Equity menor ou igual a pot odds mais 0,05. & \texttt{fold} \\
+\hline
+Qualquer & Nenhum dos planos anteriores selecionado. & Ação inicial \\
+\hline
+\end{tabularx}
+\fonte{Elaboração própria, com base em \texttt{decisionAgent.asl}.}
+\end{minipage}
+\end{center}
+
+O plano principal consulta a crença registrada, aplica o ajuste, envia o objetivo ao Executor e aciona a limpeza. O trecho seguinte mostra essas operações; a implementação de \texttt{clear\_request} remove, entre outras crenças, as da mão, da mesa, do contexto e da recomendação identificadas por \texttt{Id}.
+
+O Código~\ref{cod:envio-limpeza} apresenta a etapa final do plano.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Consulta, ajuste, envio e limpeza da decisão},label={cod:envio-limpeza}]
+?recommendation(Id, BaseAction, BaseReason);
+!adjust_recommendation(Analysis, BaseAction, BaseReason,
+                       Action, Reason);
+.send(executorAgent, achieve, execute(Id, Action, Reason, Analysis));
+!clear_request(Id).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{decisionAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+\begingroup\emergencystretch=4em
+Em duas execuções locais pela API, utilizaram-se sete de paus e dois de ouros, mesa vazia, um adversário e histórico vazio. Com pote de 20 e valor a pagar zero, a recomendação inicial de \texttt{call} foi ajustada para \texttt{check}, com justificativa \texttt{check\_no\_bet\_to\_call}. Com pote de 1 e valor a pagar 99, a resposta foi \texttt{fold}, com justificativa \texttt{fold\_equity\_below\_pot\_odds}: o relatório indicou equity 0,3442 e pot odds 0,99. Esses casos verificam o comportamento para as entradas descritas, sem demonstrar a qualidade estratégica geral das regras.\par
+\endgroup
+
+\subsection{Tratamento de erros e limitações}
+
+A disponibilidade das métricas influencia os ajustes que o Decision pode aplicar; a Seção~\ref{sec:metricas} detalha o cálculo e as situações em que equity ou pot odds ficam indisponíveis. Na ausência de uma métrica, ainda pode haver recomendação pela heurística inicial.
+
+Antes de chegar aos agentes, o gateway valida, entre outros itens, a quantidade de cartas na mão, o intervalo de adversários e o fornecimento conjunto de pote e valor a pagar. O exemplo abaixo, de \texttt{MasRequestGateway.java}, rejeita o envio de apenas um dos dois valores. O Código~\ref{cod:validacao-aposta} mostra a validação.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Validação dos dados de aposta},label={cod:validacao-aposta}]
+if ((request.getPotSize() == null) !=
+        (request.getAmountToCall() == null)) {
+    throw new IllegalArgumentException(
+        "potSize and amountToCall must be provided together");
+}
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{MasRequestGateway.java}.\par}
+\end{minipage}
+\end{center}
+
+A validação é capturada pelo método \texttt{advise}, que retorna \texttt{ERROR} e a mensagem da exceção. Depois dessa etapa, o Observer verifica duplicidade e quantidade de cartas comunitárias. No teste local com duas cópias do sete de paus, a resposta foi \texttt{ERROR}, com motivo \texttt{invalid\_board\_or\_duplicate\_card}. O código de tratamento no Controller encaminha esse motivo ao Proxy. O Código~\ref{cod:erro-observer} mostra o encaminhamento da falha.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Encaminhamento do erro de observação},label={cod:erro-observer}]
++observation_error(Id, Reason)[source(observerAgent)]
+ <- .send(proxyAgent, tell,
+          controller_result(Id, error, Reason, none));
+    .abolish(observation_error(Id, Reason)).
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{controllerAgent.asl}.\par}
+\end{minipage}
+\end{center}
+
+Para falhas tratadas na ação interna Java, o Analyzer encaminha \texttt{analysis\_error}, que o Controller converte no motivo \texttt{analysis\_failed}. O Controller também prevê \texttt{history\_error}, mas o programa atual do History não possui um plano explícito que o emita; portanto, não se pode concluir que qualquer falha do History produza essa resposta. Falhas que não resultem nas mensagens previstas podem levar à ausência de resultado até o tempo limite do gateway, descrito na integração Java--Jason. Da mesma forma, o mecanismo de remoção das crenças no Decision ocorre após o envio normal ao Executor e não deve ser confundido com uma garantia de recuperação para toda falha possível.
+
+
+\subsection{Exemplo de processamento}
+\label{sec:exemplo-processamento}
+
+\begingroup\emergencystretch=2em
+Para acompanhar uma solicitação completa, retoma-se o cenário da seção de avaliação: dama de espadas e dama de ouros na mão, nenhuma carta comunitária, um adversário, pote de 20 fichas e valor a pagar igual a zero. Conforme definido naquele cenário, a solicitação é enviada sem histórico; portanto, a informação contextual de que o adversário completou a aposta não é transmitida como evento. Em uma execução local pela API, esses dados produziram a ação \texttt{raise}, com justificativa \texttt{preflop\_pair}. O relatório retornado indicou categoria \texttt{one\_pair}, pot odds iguais a zero e equity estimada de 0,7968 em 5.000 amostras. Essa estimativa é específica dos dados e da implementação utilizados na execução.\par
+\endgroup
+
+O percurso previsto pelos planos permite relacionar o resultado às responsabilidades dos agentes. O Proxy encaminha ao Controller o objetivo de processar a solicitação. O Observer identifica o pré-flop pela ausência de cartas comunitárias; o History recebe a lista vazia e devolve ausência de pressão, nenhum último agressor e contagem zero. O Analyzer solicita a análise Java e o Controller encaminha o relatório ao Decision. Nesse agente, as cartas geram crenças temporárias que permitem reconhecer um par na mão. O plano correspondente ao par no pré-flop seleciona inicialmente \texttt{raise}, com justificativa \texttt{preflop\_pair}. Embora o valor a pagar seja zero, a regra de conversão para \texttt{check} se aplica às ações iniciais de pagar ou desistir, não à de aumentar; por isso, esse ajuste não altera a recomendação. O Executor encaminha a resposta ao Controller e o Proxy a disponibiliza à API.
+
+O exemplo evidencia elementos da arquitetura BDI e da programação em AgentSpeak: as crenças temporárias representam informações da solicitação; objetivos acionam os planos de processamento; e mensagens \texttt{achieve} e \texttt{tell} coordenam pedidos e respostas entre agentes. A resposta observada é apresentada na Seção~\ref{sec:resultado-damas}; o percurso descrito decorre da leitura dos planos e não constitui, por si só, uma avaliação da qualidade estratégica da recomendação.
+
+\section{Análise probabilística e cálculo das métricas}
+\label{sec:metricas}
+
+O Analyzer solicita à implementação Java a estimativa de equity e o cálculo das pot odds. Essas métricas compõem o relatório encaminhado ao Decision. A estimativa representa a parcela média do pote em confrontos simulados, incluindo empates, condicionada aos dados e às hipóteses adotadas; ela não garante vitória ou ganho.
+
+\subsection{Estimativa por Monte Carlo}
+
+Quando a quantidade de adversários é informada, o programa realiza 5.000 simulações. Em cada amostra, seleciona duas cartas para cada adversário, completa as cartas comunitárias desconhecidas e compara as melhores mãos. As cartas conhecidas são excluídas do baralho disponível, e uma carta não é atribuída duas vezes no mesmo cenário. Em uma derrota, a parcela do jogador é zero; quando ele está entre $k$ vencedores, sua parcela é $1/k$. A equity estimada é a média das parcelas obtidas:
+
+\begin{equation}
+\widehat{E}=\frac{1}{N}\sum_{i=1}^{N}s_i, \qquad N=5000,
+\end{equation}
+
+em que $s_i$ é a parcela atribuída ao jogador na simulação $i$. A Figura~\ref{fig:monte-carlo} apresenta o processo. Os Códigos~\ref{cod:mc-cenarios} e~\ref{cod:mc-parcela} mostram, em sequência, trechos do método \texttt{estimateEquity}, implementado em \texttt{PokerAnalyzer.java}.
+
+\begin{center}
+\begin{minipage}{\textwidth}\centering
+\fixedcaptiontype{figure}\caption{Estimativa de equity por simulação}\label{fig:monte-carlo}
+\begin{tikzpicture}[node distance=4mm]
+\node[fluxo] (a) {Receber cartas conhecidas e adversários};
+\node[fluxo,below=of a] (b) {Preparar baralho e faixas adversárias};
+\node[fluxo,below=of b] (c) {Sortear mãos e completar a mesa};
+\node[fluxo,below=of c] (d) {Comparar mãos e acumular parcela};
+\node[escolha,below=of d] (e) {5.000 amostras?};
+\node[fluxo,below=of e] (f) {Calcular a média e retornar equity};
+\draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d); \draw[seta] (d)--(e); \draw[seta] (e)--node[right,font=\scriptsize]{sim}(f);
+\draw[seta] (e.west) -- ++(-2.2,0) |- node[near start,left,font=\scriptsize]{não} (c.west);
+\end{tikzpicture}
+\fonte{Elaboração própria.}
+\end{minipage}
+\end{center}
+
+O Código~\ref{cod:mc-cenarios} inicia cada amostra com as cartas disponíveis, sorteia mãos para adversários com faixas modeladas e completa as demais mãos com cartas disponíveis. Em seguida, completa a mesa. A função \texttt{sampleCombo} utiliza os pesos da faixa e rejeita combinações com cartas já usadas; \texttt{drawCard} escolhe entre as cartas disponíveis.
+
+\begin{center}\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Montagem dos cenários de simulação},label={cod:mc-cenarios}]
+List<Card> deck = remainingDeck(hole, board);
+SplittableRandom random = new SplittableRandom(seed);
+double share = 0;
+int missingBoard = 5 - board.size();
+int knownRanges = Math.min(opponents, model.activeRanges.size());
+for (int sample = 0; sample < SAMPLE_COUNT; sample++) {
+    List<Card> remaining = new ArrayList<>(deck);
+    Set<Integer> used = new HashSet<>();
+    board.forEach(card -> used.add(card.id()));
+    List<OpponentRange> ranges = new ArrayList<>(
+        model.activeRanges.subList(0, knownRanges));
+    for (int i = ranges.size() - 1; i > 0; i--)
+        Collections.swap(ranges, i, random.nextInt(i + 1));
+    List<List<Card>> villainHands = new ArrayList<>(opponents);
+    for (OpponentRange range : ranges) {
+        Combo combo = sampleCombo(range, used, random);
+        used.add(combo.first.id()); used.add(combo.second.id());
+        villainHands.add(List.of(combo.first, combo.second));
+    }
+    while (villainHands.size() < opponents) {
+        Card first = drawCard(remaining, used, random); used.add(first.id());
+        Card second = drawCard(remaining, used, random); used.add(second.id());
+        villainHands.add(List.of(first, second));
+    }
+    List<Card> finalBoard = new ArrayList<>(board);
+    List<Card> runoutDeck = remaining.stream()
+        .filter(card -> !used.contains(card.id()))
+        .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+    for (int i = 0; i < missingBoard; i++) {
+        finalBoard.add(runoutDeck.remove(random.nextInt(runoutDeck.size())));
+    }
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{PokerAnalyzer.java}; assinatura do método omitida e quebras de linha adaptadas.\par}
+\end{minipage}\end{center}
+
+O Código~\ref{cod:mc-parcela} continua o mesmo laço. O avaliador compara cada mão adversária com a melhor encontrada; \texttt{tied} conta quantos jogadores compartilham essa melhor mão. Se o jogador estiver entre eles, sua parcela é somada a \texttt{share}. Ao final das amostras, a soma é dividida por \texttt{SAMPLE\_COUNT}.
+
+\begin{center}\begin{minipage}{\textwidth}
+\begin{lstlisting}[caption={Avaliação dos confrontos e média das parcelas},label={cod:mc-parcela}]
+    HandRank heroRank = evaluate(concat(hole, finalBoard));
+    HandRank best = heroRank;
+    int tied = 1;
+    for (List<Card> villain : villainHands) {
+        HandRank villainRank = evaluate(concat(villain, finalBoard));
+        int compare = villainRank.compareTo(best);
+        if (compare > 0) { best = villainRank; tied = 1; }
+        else if (compare == 0) tied++;
+    }
+    if (heroRank.compareTo(best) == 0) share += 1d / tied;
+}
+return share / SAMPLE_COUNT;
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{PokerAnalyzer.java}; continuação e retorno do método.\par}
+\end{minipage}\end{center}
+
+A estimativa só é executada quando o número de adversários está disponível. Caso contrário, a equity permanece ausente, com o estado \texttt{OPPONENT\_COUNT\_MISSING}, como mostra o Código~\ref{cod:equity-disponivel}.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\small
+\begin{lstlisting}[caption={Disponibilidade da estimativa de equity},label={cod:equity-disponivel}]
+Double equity = null;
+String equityStatus = "OPPONENT_COUNT_MISSING";
+Integer samples = 0;
+if (opponents != null) {
+    equity = estimateEquity(hole, board, opponents,
+                            stableSeed(snapshotSeed), rangeModel);
+    equityStatus = "AVAILABLE";
+    samples = SAMPLE_COUNT;
+}
+\end{lstlisting}
+\par{\footnotesize Fonte: elaboração própria, arquivo \texttt{PokerAnalyzer.java}.\par}
+\end{minipage}
+\end{center}
+
+\subsection{Hipóteses sobre adversários}
+
+Quando há histórico e identificação do jogador, o modelo atribui pesos às combinações adversárias conforme ações, força estimada, possibilidades de melhoria e tamanho relativo das apostas. O cálculo considera as cartas comunitárias visíveis na rodada de cada ação. Adversários sem faixa modelada recebem cartas disponíveis por sorteio. O relatório informa a cobertura das faixas; se o número de adversários ativos modelados exceder o número informado, a cobertura é considerada inconsistente e as faixas são descartadas para a simulação. Sem histórico, o resumo é desconhecido e não há faixas modeladas.
+
+A semente pseudoaleatória deriva das cartas conhecidas e do número de adversários; o histórico também influencia os pesos das faixas. A repetibilidade pressupõe a mesma entrada e implementação, e não apenas a mesma semente. O número finito de amostras introduz variação na estimativa e não elimina sua dependência das hipóteses do modelo.
+
+\subsection{Pot odds e uso na decisão}
+
+Com pote $P$ e valor adicional a pagar $C$ fornecidos, as pot odds são $C/(P+C)$; quando ambos são zero, o código retorna zero. Sem esses valores, o analisador tenta derivá-los do histórico. Histórico ou identificação insuficiente gera \texttt{HISTORY\_MISSING}; a derivação com evento de \textit{all-in} gera \texttt{SIDE\_POT\_UNSUPPORTED}. Valores explícitos permitem o cálculo mesmo com esse histórico. Sem número de adversários, a equity fica indisponível. O Decision utiliza as métricas nas condições e na ordem apresentadas no Quadro~\ref{qua:ajustes-decisao}, com margem de 0,05; a implementação não calcula o valor esperado completo das ações.
+
+Nos exemplos da seção anterior, a equity de 0,7968 para o par de damas representa a parcela média simulada do pote. Já no caso de sete de paus e dois de ouros, a equity de 0,3442 foi comparada às pot odds de 0,99 acrescidas da margem. Esses resultados ilustram o cálculo e seu uso na decisão, sem constituir uma avaliação estratégica abrangente.
 
 \section{Interface e limitações}
 
 A interface apresenta a leitura, as opções de correção, a recomendação e sua justificativa. Erros de leitura e rede são informados ao usuário. Não há captura contínua, rastreamento espacial ou sobreposição de cartas na imagem.
 
+\chapter{Resultados e discussão}
+
+\section{Validação da estimativa de equity}
+
+A Tabela~\ref{tab:validacao-equity} apresenta os sete cenários de river e a Tabela~\ref{tab:validacao-turn} os dois de turn. Em todos, considera-se um adversário, histórico vazio e 5.000 amostras. Os símbolos $\spadesuit$, $\heartsuit$, $\diamondsuit$ e $\clubsuit$ indicam espadas, copas, ouros e paus; $T$ representa dez. As contagens são apresentadas na ordem vitórias, empates e derrotas do jogador, e as diferenças são calculadas antes do arredondamento.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\fixedcaptiontype{table}\caption{Comparação da equity estimada com a enumeração no river}\label{tab:validacao-equity}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|c|c|c|}
+\hline
+\textbf{Mão e mesa} & \textbf{Vitórias / empates / derrotas} & \textbf{Referência} & \textbf{Estimativa} & \textbf{Erro} \\
+\hline
+$2\clubsuit\ 3\diamondsuit$; mesa $T\heartsuit\ J\heartsuit\ Q\heartsuit\ K\heartsuit\ A\heartsuit$ & 0 / 990 / 0 & 50,00\% & 50,00\% & 0,00 p.p. \\
+\hline
+$A\heartsuit\ K\heartsuit$; mesa $Q\heartsuit\ J\heartsuit\ T\heartsuit\ 2\clubsuit\ 3\diamondsuit$ & 990 / 0 / 0 & 100,00\% & 100,00\% & 0,00 p.p. \\
+\hline
+$Q\spadesuit\ Q\diamondsuit$; mesa $A\spadesuit\ A\clubsuit\ 2\clubsuit\ 7\heartsuit\ 9\diamondsuit$ & 887 / 1 / 102 & 89,65\% & 90,29\% & 0,64 p.p. \\
+\hline
+$K\heartsuit\ J\diamondsuit$; mesa $K\clubsuit\ 8\spadesuit\ 4\diamondsuit\ 2\heartsuit\ 9\clubsuit$ & 871 / 6 / 113 & 88,28\% & 87,52\% & 0,76 p.p. \\
+\hline
+$7\clubsuit\ 2\diamondsuit$; mesa $A\spadesuit\ K\diamondsuit\ 9\heartsuit\ 4\clubsuit\ 3\spadesuit$ & 28 / 9 / 953 & 3,28\% & 3,08\% & 0,20 p.p. \\
+\hline
+$A\heartsuit\ 5\heartsuit$; mesa $2\heartsuit\ 8\heartsuit\ K\heartsuit\ Q\spadesuit\ 3\clubsuit$ & 990 / 0 / 0 & 100,00\% & 100,00\% & 0,00 p.p. \\
+\hline
+$9\clubsuit\ 8\diamondsuit$; mesa $5\spadesuit\ 6\heartsuit\ 7\clubsuit\ K\diamondsuit\ 2\spadesuit$ & 981 / 9 / 0 & 99,55\% & 99,62\% & 0,07 p.p. \\
+\hline
+\end{tabularx}
+\fonte{Elaboração própria, a partir da enumeração e das respostas do protótipo.}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\fixedcaptiontype{table}\caption{Comparação da equity estimada com a enumeração no turn}\label{tab:validacao-turn}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|c|c|c|}
+\hline
+\textbf{Mão e mesa} & \textbf{Vitórias / empates / derrotas} & \textbf{Referência} & \textbf{Estimativa} & \textbf{Erro} \\
+\hline
+$Q\spadesuit\ Q\diamondsuit$; mesa $A\spadesuit\ A\clubsuit\ 2\clubsuit\ 7\heartsuit$ & 39525 / 44 / 5971 & 86,84\% & 86,51\% & 0,33 p.p. \\
+\hline
+$A\heartsuit\ J\heartsuit$; mesa $2\heartsuit\ 8\heartsuit\ K\clubsuit\ 3\diamondsuit$ & 26386 / 315 / 18839 & 58,29\% & 57,42\% & 0,87 p.p. \\
+\hline
+\end{tabularx}
+\fonte{Elaboração própria, a partir da enumeração e das respostas do protótipo.}
+\end{minipage}\end{center}
+
+No primeiro caso, o \textit{royal flush} na mesa pertence a ambos os jogadores; a parcela é metade do pote em todas as combinações. No segundo, o jogador possui o \textit{royal flush} e vence todos os confrontos enumerados. No terceiro, a enumeração encontrou 887 vitórias, um empate e 102 derrotas; a equity de referência é $(887+0,5)/990$, aproximadamente 89,65\%. A estimativa foi 90,29\%, com diferença absoluta aproximada de 0,64 ponto percentual.
+
+A maior diferença absoluta entre os nove casos das tabelas foi de aproximadamente 0,87 ponto percentual, e a média das diferenças não arredondadas foi de aproximadamente 0,32 ponto percentual. Três situações em que todos os confrontos têm o mesmo resultado contribuem com erro zero; considerando apenas os seis demais casos, a média foi de aproximadamente 0,48 ponto percentual.
+
+Além desses casos, foram executados 55 estados gerados por sorteio. A Tabela~\ref{tab:equity-ampliada} resume as diferenças absolutas dos 64 estados, incluindo os nove anteriores. A média e a mediana foram calculadas antes do arredondamento.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\fixedcaptiontype{table}\caption{Resumo das diferenças na bateria ampliada}\label{tab:equity-ampliada}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Grupo} & \textbf{Casos} & \textbf{Média} & \textbf{Mediana} & \textbf{Maior} \\
+\hline
+River & 57 & 0,38 p.p. & 0,25 p.p. & 1,25 p.p. \\
+\hline
+Turn & 7 & 0,53 p.p. & 0,34 p.p. & 1,25 p.p. \\
+\hline
+Total & 64 & 0,39 p.p. & 0,28 p.p. & 1,25 p.p. \\
+\hline
+\end{tabular}
+\fonte{Elaboração própria, a partir da enumeração e das respostas do protótipo.}
+\end{minipage}\end{center}
+
+Em seis dos 64 estados, a diferença superou um ponto percentual. A maior ocorreu no river com dama e quatro de paus e mesa quatro de copas, rei de ouros, valete de copas, dois de paus e três de copas: a referência foi aproximadamente 59,70\%, e a estimativa, 60,95\%. Os resultados completos identificam as cartas e contagens de cada confronto.
+
+Para essa bateria, a diferença média de 0,39 ponto percentual e a mediana de 0,28 ponto percentual indicam proximidade entre as estimativas e a referência nos estados examinados. Ao mesmo tempo, os seis casos acima de um ponto percentual e o máximo de 1,25 ponto percentual mostram que a média não descreve igualmente todos os resultados. Trata-se de um resultado favorável nas condições testadas, não de uma garantia de precisão para qualquer situação de jogo.
+
+Esses números descrevem apenas as entradas e sementes utilizadas. Os estados sorteados não caracterizam necessariamente partidas reais e a composição dos grupos inclui casos selecionados; a bateria não mede a variação entre sementes para uma mesma entrada, nem permite generalizar a precisão para outras rodadas, múltiplos adversários ou faixas ponderadas. O avaliador independente foi desenvolvido para esta verificação, e os resultados não comprovam que a recomendação estratégica seja ótima.
+
+\section{Estudo de caso: par de damas no pré-flop}
+\label{sec:resultado-damas}
+
+A solicitação apresentada na metodologia foi executada pela API com dama de espadas e dama de ouros, mesa vazia, um adversário, pote de 20 fichas e valor a pagar igual a zero. O histórico não foi enviado. A Tabela~\ref{tab:resultado-damas} apresenta a resposta observada; a solicitação e a resposta completas são reproduzidas pelo programa \path{poker-ai/scripts/verify-queens-case.py}.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\fixedcaptiontype{table}\caption{Resposta para o par de damas no pré-flop}\label{tab:resultado-damas}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Campo} & \textbf{Resultado} \\
+\hline
+Ação e justificativa & \texttt{raise}; \texttt{preflop\_pair} \\
+\hline
+Categoria da mão & \texttt{one\_pair} \\
+\hline
+Equity e amostras & 0,7968; 5.000 amostras \\
+\hline
+Pot odds & 0,0000 \\
+\hline
+\end{tabularx}
+\fonte{Elaboração própria, a partir da resposta da API.}
+\end{minipage}\end{center}
+
+A resposta recomendou aumentar. Pela leitura dos planos, a mesa vazia é identificada como pré-flop e o par na mão ativa a regra que seleciona \texttt{raise}. Embora as pot odds disponíveis sejam zero, os planos que convertem uma ação para \texttt{check} correspondem às ações iniciais \texttt{call} ou \texttt{fold}; a recomendação de aumentar é preservada. Essa explicação é uma inferência a partir da implementação, não uma observação direta da troca de mensagens.
+
+A distribuição das responsabilidades entre os agentes para esse cenário é apresentada no exemplo de processamento da Seção~\ref{sec:exemplo-processamento}. A tabela registra os valores observados na resposta; a relação com as etapas internas é inferida a partir dos planos, sem uma trilha direta das mensagens.
+
+A equity de 0,7968 representa a parcela média do pote estimada nas simulações, sob as hipóteses do modelo. Como não há histórico informado, o resumo adversário retornou classificação e cobertura desconhecidas. O resultado confirma a resposta para esta entrada, mas não demonstra que aumentar seja estrategicamente ótimo. A comparação com uma referência estratégica equivalente permanece pendente.
+
+\section{Estudo de caso: mão final de 2003}
+
+Para o ponto de decisão no flop descrito na metodologia, o protótipo recebeu cinco de ouros e quatro de espadas na mão; valete de espadas, cinco de espadas e quatro de paus na mesa; um adversário; e valor a pagar de 175.000 fichas. O histórico informado registra somente o \textit{check} de Moneymaker e a aposta de Farha no flop. A resposta para o pote estimado de 385.000 fichas é apresentada na Tabela~\ref{tab:caso-historico-resultado}.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\fixedcaptiontype{table}\caption{Resposta do protótipo no caso histórico}\label{tab:caso-historico-resultado}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Campo} & \textbf{Resultado} \\
+\hline
+Ação e justificativa & \texttt{call}; \texttt{flop\_pair\_with\_board} \\
+\hline
+Categoria e possibilidades & \texttt{two\_pair}; lista de possibilidades vazia \\
+\hline
+Equity e amostras & 0,7502; 5.000 amostras \\
+\hline
+Pot odds & 0,3125 \\
+\hline
+Resumo adversário & \texttt{STRONG}; cobertura \texttt{COMPLETE}; um adversário modelado e uma ação agressiva \\
+\hline
+\end{tabularx}
+\fonte{Elaboração própria, a partir da resposta da API.}
+\end{minipage}\end{center}
+
+\begingroup\emergencystretch=4em
+O relatório Java classificou a mão como dois pares. No resumo adversário, \texttt{STRONG} indica que a força média da faixa ponderada modelada ultrapassou 0,65 na escala usada pela implementação. A cobertura \texttt{COMPLETE} indica que a quantidade de adversários ativos com faixas modeladas coincide com a quantidade informada; ela não significa que todo o histórico seja conhecido. Neste caso, há um adversário informado e uma faixa modelada a partir da aposta registrada. Esses rótulos descrevem a heurística, não as cartas reais do adversário.
+
+A justificativa \texttt{flop\_pair\_with\_board}, por sua vez, corresponde à regra simplificada usada pelo Decision para reconhecer um valor da mão também presente na mesa; ela não é uma classificação completa dos dois pares. Pela leitura dos planos, essa regra seleciona inicialmente \texttt{call}. Como a equity retornada é superior às pot odds acrescidas de 0,05, o plano de ajuste preserva a ação e a justificativa. Essa explicação do percurso decorre da análise do código; a resposta da API, por si só, não registra uma trilha de execução dos agentes.\par
+\endgroup
+
+Essa diferença evidencia que a regra utilizada para selecionar a ação não expressa toda a informação presente na classificação da mão. Uma evolução possível é incorporar mais características do relatório às regras de decisão e às justificativas, tornando explícito como elas influenciam a sugestão. O resultado observado, por si só, não estabelece que pagar seja uma decisão incorreta.
+
+Na distribuição de responsabilidades prevista para esse caso, o Proxy encaminha a solicitação ao Controller, que aciona os demais agentes. O Observer identifica o flop pelas três cartas comunitárias e verifica o estado recebido. O History percorre os eventos informados e identifica a aposta de Farha como ação agressiva na rodada. O Analyzer solicita a análise Java, cujo relatório inclui a classificação de dois pares, a equity, as pot odds e o resumo adversário. O Decision utiliza o estado e o relatório nas regras descritas acima e envia a decisão ao Executor; este a encaminha ao Controller, que a retorna ao Proxy e à integração com a API. Os campos da tabela foram observados na resposta, enquanto a sequência de responsabilidades é interpretada a partir da implementação, sem registro direto das mensagens internas.
+
+Na variante com pote de 375.000 fichas, mantendo as demais entradas, a API retornou a mesma ação, justificativa e equity, enquanto as pot odds passaram a aproximadamente 0,3182. Assim, as duas hipóteses de pote consideradas não alteraram a recomendação nessa execução. Os valores de pote são estimativas, e o histórico informado é parcial; a equity de 0,7502 é condicionada às hipóteses de amostragem e aos pesos produzidos pelo modelo, não à mão real de Farha. A classificação \texttt{STRONG} e a cobertura \texttt{COMPLETE} são rótulos do resumo implementado, e não uma medida validada de certeza sobre as cartas do adversário.
+
+O protótipo recomendou pagar, enquanto os relatos adotados registram que Moneymaker aumentou após a aposta de Farha (CARD PLAYER, 2006; LUCCHESI, 2008). A divergência descreve ações diferentes no ponto reconstruído, mas não determina qual delas seria estrategicamente superior. Além das incertezas sobre o pote e as divergências entre relatos, o protótipo não recebe posição, tamanho das pilhas ou características pessoais do adversário. O desfecho histórico não é consequência da ação simulada pelo sistema e, portanto, não valida nem invalida a recomendação.
+
+\section{Demonstração do fluxo no Android}
+
+Foi realizada uma demonstração funcional em um dispositivo Android, com o aplicativo executado pelo Expo Go e conectado aos serviços pela rede. Nessa execução, foi fotografada uma imagem de duas cartas exibidas em outra tela. Na revisão, o aplicativo apresentou valete e dois de paus, com a rodada pré-flop selecionada e sem cartas comunitárias; o pote e o valor a pagar apareciam como não visíveis. Após a confirmação, a interface exibiu a sugestão de pagar e a classificação de carta alta. As telas são apresentadas na Figura~\ref{fig:aplicativo-android}; elas registram a revisão e a resposta, mas não permitem, por si só, verificar se as cartas apresentadas correspondem à imagem fotografada.
+
+Essa observação registra uma execução pontual do percurso entre captura, leitura, revisão e resposta. Ela não constitui uma avaliação abrangente de integração, usabilidade ou precisão visual em diferentes dispositivos e condições de captura. A qualidade estratégica da recomendação apresentada também não foi avaliada nessa demonstração.
+
+\section{Discussão geral}
+
+As avaliações apresentadas examinam aspectos complementares do protótipo. A comparação com a enumeração independente indica proximidade da estimativa de equity nos 64 estados de turn e river considerados, com um adversário e sem histórico. Os casos de decisão mostram que a API retornou ações e justificativas para as entradas selecionadas; a leitura dos planos permite relacionar essas respostas às regras implementadas. A demonstração no Android, por sua vez, registra uma execução do percurso da fotografia à apresentação da sugestão após a revisão pelo usuário.
+
+Em conjunto, as evidências mostram que o protótipo produz sugestões justificadas nas condições examinadas, mas não demonstram sua utilidade ou superioridade. A avaliação da equity não abrange todas as configurações, e o caso histórico não determina a qualidade estratégica da ação. A avaliação das recomendações exige referências estratégicas e participação de jogadores ou especialistas.
+
 \chapter{Conclusões e trabalhos futuros}
 
-O protótipo integra captura de fotografias, leitura visual, confirmação pelo usuário e recomendações de um sistema multiagente. Essa integração demonstra o fluxo entre os componentes, mas não comprova precisão suficiente em condições variadas nem melhora nas decisões dos jogadores. A avaliação com imagens revisadas e testes de uso permanece necessária.
+Este trabalho demonstrou, nos cenários examinados, que um sistema multiagente implementado em Jason, no contexto da plataforma JaCaMo, pode analisar informações representadas de uma partida de Texas Hold'em e gerar sugestões de ação acompanhadas de justificativa. A abordagem BDI permitiu organizar o processamento em agentes com responsabilidades, crenças, objetivos e planos definidos. A partir do estado confirmado pelo usuário, os agentes são responsáveis pela validação, pela interpretação do histórico, pela análise da mão e pela seleção e encaminhamento de uma recomendação.
+
+As execuções dos casos do par de damas no pré-flop e da mão histórica reconstruída retornaram sugestões e justificativas para situações distintas. A leitura dos planos permitiu relacionar essas respostas às responsabilidades dos agentes e às regras implementadas; as respostas da API, contudo, não registram uma trilha completa das mensagens internas. O protótipo também integrou captura de fotografia, leitura visual, revisão pelo usuário e apresentação da recomendação, percurso demonstrado em uma execução no Android.
+
+Essas sugestões seguem regras identificáveis aplicadas às informações da solicitação. No caso do par de damas, a regra para um par no pré-flop seleciona \texttt{raise}, e a justificativa retornada foi \texttt{preflop\_pair}. No caso histórico, a regra que reconhece um valor da mão também presente na mesa seleciona \texttt{call}, com a justificativa \texttt{flop\_pair\_with\_board}; a equity e as pot odds disponíveis são consideradas no ajuste posterior, que preserva a ação nessa execução. A relação entre essas regras e as respostas, inferida pela leitura da implementação, mostra como a seleção da ação segue heurísticas aplicadas ao estado e às métricas. A estimativa de equity, por sua vez, utiliza amostragem aleatória pelo método de Monte Carlo. Isso caracteriza o comportamento implementado, mas não demonstra, por si só, a qualidade estratégica das regras.
+
+Como parte da análise empregada pelo sistema, a estimativa de equity foi comparada à enumeração independente em 64 estados de turn e river, com um adversário e sem histórico. A diferença absoluta média foi de 0,39 ponto percentual. Esse resultado se limita às entradas e sementes utilizadas e não valida a estimativa para outras condições ou faixas ponderadas.
+
+As evidências obtidas demonstram o funcionamento do protótipo nas condições examinadas, mas não estabelecem que as sugestões sejam úteis, melhorem decisões ou constituam uma estratégia ótima. No caso histórico, a sugestão de pagar diferiu do aumento relatado, sem que essa comparação permita concluir qual ação seria superior. A precisão do reconhecimento em condições variadas e a experiência em dispositivo físico também permanecem sem avaliação suficiente. Uma avaliação com jogadores ou especialistas é necessária para investigar a clareza e a utilidade das recomendações.
 
 \section{Trabalhos futuros}
 
@@ -226,9 +1828,12 @@ As próximas etapas incluem:
 \item Avaliar a captura, as permissões e o envio de imagens em dispositivos físicos.
 \item Reunir e revisar um conjunto de fotografias representativas para medir precisão e latência do reconhecimento.
 \item Ampliar os cenários de teste e revisar a política de decisão, incluindo limitações de ranges, apostas e potes paralelos.
-\item Avaliar a usabilidade e a utilidade das recomendações com participantes, antes de propor conclusões sobre seu efeito nas decisões.
-\item Investigar sobreposições ou outras formas de interação como possíveis evoluções, caso voltem ao escopo.
+\item Avaliar, com jogadores ou especialistas e cenários definidos, a clareza, a pertinência e a utilidade das recomendações e justificativas, antes de propor conclusões sobre seu efeito nas decisões.
+\item Investigar a captura e o acompanhamento contínuos da mesa, com identificação das informações e atualização das sugestões em tempo real.
+\item Explorar a apresentação das informações e recomendações por meio de realidade aumentada em dispositivos como o Meta Quest, considerando interação, posicionamento das informações e limitações do dispositivo.
 
 
 
 \end{itemize}
+
+A investigação de vídeo contínuo pode tomar como referência o trabalho de Hung, Moberly e Souliman (2024), que aborda a identificação do estado de uma mesa física a partir de vídeo. A aplicação em realidade aumentada exige estudos adicionais de integração e interação e não foi implementada no protótipo apresentado, que utiliza fotografias e confirmação do usuário.

@@ -25,6 +25,6 @@ Se estiver usando Overleaf, envie toda esta pasta e selecione `main.tex` como do
 - Confirme com a coordenação/orientador se há orientação interna mais recente do SIN/INE.
 - Converta o resultado final para PDF/A antes do depósito no Repositório Institucional.
 
-O arquivo `conteudo.tex` é a fonte principal do texto. A versão atual do protótipo usa fotografias e confirmação manual; não implementa sobreposições em tempo real. O título e o texto acadêmico ainda precisam ser revisados com o orientador para refletir o escopo atual e os resultados efetivamente medidos. As imagens das equações e o brasão foram recuperados das fontes originais.
+O arquivo `conteudo.tex` é a fonte principal do texto. A versão atual do protótipo usa fotografias e confirmação manual; não implementa sobreposições em tempo real. O título escolhido e o texto acadêmico ainda devem ser revisados com o orientador. As equações são compostas em LaTeX; o brasão e as imagens de terceiros têm suas fontes indicadas no documento.
 
 O `main.pdf` incluído no repositório é anterior às alterações nos arquivos `.tex` e deve ser recompilado antes de ser utilizado.
