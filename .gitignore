@@ -12,3 +12,4 @@ monografia-latex/*.toc
 monografia-latex/*.out
 monografia-latex/*.fls
 monografia-latex/*.fdb_latexmk
+monografia-latex/build/

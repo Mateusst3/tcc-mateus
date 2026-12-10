@@ -8,16 +8,54 @@
 \usepackage{indentfirst}
 \usepackage{lastpage}
 \usepackage{setspace}
+\usepackage{newfloat}
+\DeclareFloatingEnvironment[name=Algoritmo,listname={Lista de algoritmos},within=chapter]{algorithm}
+\usepackage{algpseudocode}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage{bookmark}
 \usepackage{enumitem}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
+\usepackage{tabularx}
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Lista de códigos}
+\makeatletter
+\AtBeginDocument{\@addtoreset{lstlisting}{chapter}%
+  \renewcommand{\thelstlisting}{\thechapter.\arabic{lstlisting}}}
+\makeatother
+\lstset{basicstyle=\footnotesize\ttfamily, numbers=left,
+  numberstyle=\tiny, numbersep=8pt, xleftmargin=2em,
+  columns=fullflexible, keepspaces=true, showstringspaces=false,
+  breaklines=true, captionpos=t, abovecaptionskip=4pt, belowcaptionskip=4pt}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Saída:}}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit}
+\makeatletter
+\newcommand{\fixedcaptiontype}[1]{\def\@captype{#1}}
+\makeatother
 
 \graphicspath{{figuras/}}
+
+% Repositório do projeto e listagens lidas diretamente dos arquivos-fonte,
+% com a numeração original das linhas.
+\newcommand{\repourl}{\url{https://github.com/Mateusst3/tcc-mateus}}
+\newcommand{\codepath}{..}
+% \codigofonte{arquivo}{intervalos}{legenda}{rótulo}{nota da fonte}
+\newcommand{\codigofonte}[5]{%
+  \begin{center}\begin{minipage}{\textwidth}
+  \lstinputlisting[linerange={#2},consecutivenumbers=false,caption={#3},label={#4}]{\codepath/#1}
+  \par{\footnotesize Fonte: elaboração própria, a partir do arquivo \nolinkurl{#1} do repositório do projeto, linhas #5.\par}
+  \end{minipage}\end{center}}
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
 \setlist[itemize]{noitemsep,topsep=.5\baselineskip,leftmargin=1.25cm}
 \SingleSpacing
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
 
 % NBR 14724:2024 e orientacao BU/UFSC: 3 cm superior/esquerda,
 % 2 cm inferior/direita, corpo 12 e entrelinha 1,5.
@@ -25,7 +63,7 @@
 \setulmarginsandblock{3cm}{2cm}{*}
 \checkandfixthelayout
 
-\titulo{Sistema multiagente para reconhecimento de jogadas, auxílio estratégico e predição de movimentos em pôquer por meio de aplicativo móvel de realidade aumentada}
+\titulo{Sistema multiagente desenvolvido em Jason para apoio à decisão em partidas de pôquer Texas Hold'em por meio de aplicativo móvel}
 \autor{Mateus Silva Teixeira}
 \local{Florianópolis}
 \data{2026}
@@ -107,31 +145,78 @@
     \vfill
 
     \assinatura{Prof. Dr. Maicon Rafael Zatelli\\Orientador\\Universidade Federal de Santa Catarina}
-    \assinatura{Nome do membro da banca\\Universidade ou instituição}
-    \assinatura{Nome do membro da banca\\Universidade ou instituição}
+    \assinatura{Jerusa Marchi\\Universidade Federal de Santa Catarina}
+    \assinatura{Alexandre Gonçalves Silva\\Universidade Federal de Santa Catarina}
     \vfill
     {\imprimirlocal}
   \end{center}
 \end{folhadeaprovacao}
 
+\begin{agradecimentos}
+\OnehalfSpacing
+Agradeço primeiramente à minha noiva e futura esposa, Beatriz Rabelo, por ter me acompanhado durante todo esse processo e o tornado mais leve. Meus eternos agradecimentos pela companhia diária, pela parceria e por sempre ter acreditado em mim, eu te amo.
+
+Aos meus pais, Márcio Murilo Abreu Teixeira e Marlise Alves Silva Teixeira, por terem investido na minha educação e sempre terem me apoiado ao longo da minha formação. Sem vocês, não teria chegado até aqui. Agradeço também ao meu irmão, Miguel Silva Teixeira, por ter me apoiado e deixado esse processo mais leve.
+
+Quero agradecer à minha avó, Lea Abreu Teixeira (in memoriam), que sempre apoiou a conclusão do meu curso e foi a primeira a ouvir a minha ideia de TCC. Espero que, onde você estiver, vó, você se orgulhe do seu neto. Daqui, sinto saudades.
+
+À minha avó, Marly Alves Silva, por sempre me apoiar na conclusão da faculdade, por me lembrar o quanto a educação importa e por transbordar de orgulho toda vez que falo que vou me formar, minha eterna gratidão.
+
+Aos meus sogros, Rosilene Sardá Rabelo e Sergio Murilo Rabelo, por todo o apoio que vocês me deram durante esses anos, além de me relembrarem a importância da faculdade em nossas vidas.
+
+Aos amigos que fiz ao longo da vida, Rodrigo Soares Prazeres, Lucas Barão Machado e Guilherme Hoeller, pela parceria durante todos esses anos. Vocês tornaram a minha caminhada até aqui mais leve e divertida. Muito obrigado por tudo.
+
+Um agradecimento aos amigos que fiz durante a faculdade, Arthur Pellenz Winck, Felipe de Souze Goulart, Thiago Xikota e Block Serena. Sou muito sortudo por ter conhecido vocês. Muito obrigado por tudo que passamos até aqui.
+
+Um agradecimento especial aos meus pets, que, mesmo não vendo essa mensagem, merecem um lugar especial por terem, de suas próprias maneiras, me apoiado ao longo dessa jornada: Nick, Oliver, Elle, Charlotte, Miranda e Lilo. Amo vocês. Aos meus anjinhos Fígaro (in memoriam) e Olaf (in memoriam), espero que, onde vocês estiverem, sintam orgulho. Daqui, sinto saudades.
+
+A São Carlo Acutis, por sua intercessão perante a Deus e proteção ao longo dessa jornada acadêmica, concedendo-me força e perseverança para superar os desafios encontrados. Nunca jamais desanimeis, embora venham ventos contrários.
+
+Por fim, agradeço ao meu professor orientador, Dr. Maicon Rafael Zatelli, por ter acreditado em mim e no meu tema e me apoiado na decisão. Agradeço também à banca.
+\mbox{}
+\end{agradecimentos}
+
 \begin{resumo}
-Este trabalho apresenta um protótipo móvel de apoio à decisão em partidas presenciais de \textit{poker}. O aplicativo, desenvolvido com Expo e React Native, captura ou seleciona uma fotografia e envia a imagem a um serviço de visão em Python e FastAPI. Após revisar as cartas e os demais dados reconhecidos, o usuário encaminha o estado da partida a uma API Spring Boot integrada a agentes Jason. Os agentes analisam o estado e retornam uma recomendação com justificativa. A identificação visual utiliza DeepSeek, enquanto a decisão de jogo permanece no sistema multiagente. O protótipo permite correção manual e não apresenta sobreposições em tempo real. A precisão do reconhecimento em condições variadas, a usabilidade no dispositivo e a qualidade estratégica das recomendações ainda exigem avaliação adicional.
+Este trabalho apresenta o desenvolvimento de um sistema multiagente para apoiar decisões em partidas de Texas Hold'em. Implementado em Jason no contexto da plataforma JaCaMo e baseado na arquitetura BDI, o sistema distribui entre agentes a validação do estado da partida, a interpretação do histórico, a análise da mão e a geração de uma sugestão de ação acompanhada de justificativa. O sistema integra um protótipo móvel que utiliza fotografias para auxiliar a identificação das cartas e permite ao usuário revisar as informações antes da análise. A avaliação compreendeu a execução de dois cenários de decisão, uma demonstração do fluxo no Android e a comparação da \textit{equity} estimada com uma enumeração independente. Em 64 estados de \textit{turn} e \textit{river}, com um adversário e sem histórico, a diferença absoluta média foi de 0,39 ponto percentual. Nos cenários de decisão, o sistema retornou sugestões e justificativas relacionadas às regras implementadas. Os resultados demonstram o funcionamento nas condições examinadas, mas não estabelecem a qualidade estratégica ou a utilidade das recomendações.
 
 \vspace{\onelineskip}
 \noindent
-\textbf{Palavras-chave}: aplicações móveis; visão computacional; sistemas multiagentes; \textit{poker}; React Native.
+\textbf{Palavras-chave}: sistemas multiagentes; arquitetura BDI; Jason; apoio à decisão; Texas Hold'em.
 \end{resumo}
 
 \begin{resumo}[Abstract]
 \begin{otherlanguage*}{english}
-This work presents a mobile prototype to support decisions in in-person poker games. The application, built with Expo and React Native, captures or selects a photograph and sends it to a Python and FastAPI vision service. After reviewing the recognized cards and other data, the user submits the game state to a Spring Boot API integrated with Jason agents. The agents analyze the state and return a recommendation with an explanation. The vision service uses DeepSeek, while the multi-agent system makes the game decision. The prototype supports manual correction and does not provide real-time overlays. Recognition accuracy under varied conditions, usability on a physical device, and the strategic quality of recommendations require further evaluation.
+This work presents the development of a multi-agent system to support decisions in Texas Hold'em games. Implemented in Jason within the JaCaMo platform and based on the BDI architecture, the system distributes game state validation, history interpretation, hand analysis, and the generation of an action suggestion with an explanation among agents. The system is integrated into a mobile prototype that uses photographs to assist in identifying cards and allows users to review the information before analysis. The evaluation comprised two decision scenarios, a demonstration of the workflow on Android, and a comparison of estimated equity with an independent enumeration. Across 64 turn and river states with one opponent and no history, the mean absolute difference was 0.39 percentage points. In the decision scenarios, the system returned suggestions and explanations related to the implemented rules. The results demonstrate operation under the conditions examined, but do not establish the strategic quality or usefulness of the recommendations.
 
 \vspace{\onelineskip}
 \noindent
-\textbf{Keywords}: mobile applications; computer vision; multi-agent systems; poker; React Native.
+{\emergencystretch=2em\textbf{Keywords}: multi-agent systems; BDI architecture; Jason; decision support; Texas Hold'em.\par}
 \end{otherlanguage*}
 \end{resumo}
 
+\lstlistoflistings
+\cleardoublepage
+\begin{siglas}
+  \item[API] \textit{Application Programming Interface} (interface de programação de aplicações)
+  \item[BDI] \textit{Belief--Desire--Intention} (crença, desejo e intenção)
+  \item[CFR] \textit{Counterfactual Regret Minimization} (minimização de arrependimento contrafactual)
+  \item[EV] \textit{Expected Value} (valor esperado)
+  \item[HTTP] \textit{Hypertext Transfer Protocol} (protocolo de transferência de hipertexto)
+  \item[IA] Inteligência artificial
+  \item[IBM] \textit{International Business Machines}
+  \item[JDK] \textit{Java Development Kit} (kit de desenvolvimento Java)
+  \item[JPEG] \textit{Joint Photographic Experts Group}
+  \item[JSON] \textit{JavaScript Object Notation} (notação de objetos JavaScript)
+  \item[MCCFR] \textit{Monte Carlo Counterfactual Regret Minimization} (minimização de arrependimento contrafactual por Monte Carlo)
+  \item[MCTS] \textit{Monte Carlo Tree Search} (busca em árvore de Monte Carlo)
+  \item[ONNX] \textit{Open Neural Network Exchange}
+  \item[PNG] \textit{Portable Network Graphics}
+  \item[REST] \textit{Representational State Transfer} (transferência de estado representacional)
+  \item[SMA] Sistema multiagente
+  \item[URL] \textit{Uniform Resource Locator} (localizador uniforme de recursos)
+  \item[WSOP] \textit{World Series of Poker}
+\end{siglas}
+\cleardoublepage
 \pdfbookmark[0]{\contentsname}{toc}
 \tableofcontents*
 \cleardoublepage
@@ -149,33 +234,91 @@ This work presents a mobile prototype to support decisions in in-person poker ga
 \begin{flushleft}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{\baselineskip}
+
+BILLINGS, Darse; DAVIDSON, Aaron; SCHAEFFER, Jonathan; SZAFRON, Duane. The challenge of poker. \textbf{Artificial Intelligence}, v. 134, n. 1--2, p. 201--240, 2002. DOI: \url{https://doi.org/10.1016/S0004-3702(01)00130-8}.
+
+BOISSIER, Olivier et al. Multi-agent oriented programming with JaCaMo. \textbf{Science of Computer Programming}, v. 78, n. 6, p. 747--761, 2013. DOI: \url{https://doi.org/10.1016/j.scico.2011.10.004}.
+
 BORDINI, Rafael H.; HÜBNER, Jomi Fred; WOOLDRIDGE, Michael. \textbf{Programming Multi-Agent Systems in AgentSpeak using Jason}. Chichester: John Wiley \& Sons, 2007.
 
-BROWN, Noam; SANDHOLM, Tuomas. Superhuman AI for heads-up no-limit poker: Libratus beats top professionals. \textbf{Science}, v. 359, n. 6374, p. 418--424, 2018.
+BOWLING, Michael; BURCH, Neil; JOHANSON, Michael; TAMMELIN, Oskari. Heads-up limit hold'em poker is solved. \textbf{Science}, v. 347, n. 6218, p. 145--149, 2015. DOI: \url{https://doi.org/10.1126/science.1259433}.
+
+BROWN, Noam; SANDHOLM, Tuomas. Safe and nested subgame solving for imperfect-information games. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 31., 2017, Long Beach. \textbf{Advances in Neural Information Processing Systems 30}. Red Hook: Curran Associates, 2017. p. 689--699.
+
+BROWN, Noam; SANDHOLM, Tuomas. Superhuman AI for heads-up no-limit poker: Libratus beats top professionals. \textbf{Science}, v. 359, n. 6374, p. 418--424, 2018. DOI: \url{https://doi.org/10.1126/science.aao1733}.
+
+BROWN, Noam; SANDHOLM, Tuomas. Superhuman AI for multiplayer poker. \textbf{Science}, v. 365, n. 6456, p. 885--890, 2019. DOI: \url{https://doi.org/10.1126/science.aay2400}.
+
+BROWNE, Cameron B. et al. A survey of Monte Carlo tree search methods. \textbf{IEEE Transactions on Computational Intelligence and AI in Games}, v. 4, n. 1, p. 1--43, 2012. DOI: \url{https://doi.org/10.1109/TCIAIG.2012.2186810}.
+
+BURCH, Neil; JOHANSON, Michael; BOWLING, Michael. Solving imperfect information games using decomposition. In: AAAI CONFERENCE ON ARTIFICIAL INTELLIGENCE, 28., 2014, Québec. \textbf{Proceedings [...]}. Palo Alto: AAAI Press, 2014. p. 602--608. DOI: \url{https://doi.org/10.1609/aaai.v28i1.8810}.
 
 CAMPBELL, Murray; HOANE JR., A. Joseph; HSU, Feng-hsiung. Deep Blue. \textbf{Artificial Intelligence}, v. 134, n. 1--2, p. 57--83, 2002.
 
-CHEN, Bill; ANKENMAN, Jerrod. \textbf{The Mathematics of Poker}. Pittsburgh: ConJelCo, 2006.
+CARD PLAYER. Give No Quarter, Ask No Quarter, and Win 10 Million Quarters. \textbf{Card Player Poker Magazine}, v. 16, n. 12, 2006. Disponível em: \url{https://www.cardplayer.com/cardplayer-poker-magazines/64-chris-moneymaker-16-12/articles/13289-give-no-quarter-ask-no-quarter-and-win-10-million-quarters}. Acesso em: 9 nov. 2026.
+
+DEEPSEEK. \textbf{Vision}. [s.d.]. Disponível em: \url{https://api-docs.deepseek.com/guides/vision/}. Acesso em: 9 nov. 2026.
+
+EXPO. \textbf{Expo documentation}. [s.d.]. Disponível em: \url{https://docs.expo.dev/}. Acesso em: 16 set. 2026.
+
+FASTAPI. \textbf{FastAPI documentation}. [s.d.]. Disponível em: \url{https://fastapi.tiangolo.com/}. Acesso em: 18 set. 2026.
 
 GIL, Antonio Carlos. \textbf{Métodos e técnicas de pesquisa social}. 7. ed. São Paulo: Atlas, 2019.
 
-EXPO. \textbf{Expo documentation}. Disponível em: \url{https://docs.expo.dev/}. Acesso em: 16 set. 2026.
+GILPIN, Andrew; SANDHOLM, Tuomas. Lossless abstraction of imperfect information games. \textbf{Journal of the ACM}, v. 54, n. 5, art. 25, 2007. DOI: \url{https://doi.org/10.1145/1284320.1284324}.
 
-FASTAPI. \textbf{FastAPI documentation}. Disponível em: \url{https://fastapi.tiangolo.com/}. Acesso em: 18 set. 2026.
+HUNG, Jack; MOBERLY, Luke; SOULIMAN, Michael. \textbf{Poker Game State Detection}. Stanford University, 2024. Disponível em: \url{https://cs231n.stanford.edu/2024/papers/poker-game-state-detection.pdf}. Acesso em: 8 nov. 2026.
 
-RAO, Anand S.; GEORGEFF, Michael P. BDI agents: from theory to practice. In: INTERNATIONAL CONFERENCE ON MULTI-AGENT SYSTEMS, 1., 1995, San Francisco. \textbf{Proceedings [...]}. Menlo Park: AAAI Press, 1995. p. 312--319.
+KOLLER, Daphne; PFEFFER, Avi. Generating and solving imperfect information games. In: INTERNATIONAL JOINT CONFERENCE ON ARTIFICIAL INTELLIGENCE, 14., 1995. \textbf{Proceedings [...]}. p. 1185--1192. Disponível em: \url{https://ijcai.org/proceedings/1995/153}. Acesso em: 9 nov. 2026.
 
-RUSSELL, Stuart; NORVIG, Peter. \textbf{Artificial Intelligence: A Modern Approach}. 3. ed. Upper Saddle River: Prentice Hall, 2010.
+LANCTOT, Marc; WAUGH, Kevin; ZINKEVICH, Martin; BOWLING, Michael. Monte Carlo sampling for regret minimization in extensive games. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 23., 2009, Vancouver. \textbf{Advances in Neural Information Processing Systems 22}. Red Hook: Curran Associates, 2009. p. 1078--1086.
+
+LUCCHESI, Ryan. WSOP: history --- 2003 recap. \textbf{Card Player}, 12 jul. 2008. Disponível em: \url{https://www.cardplayer.com/poker-news/4658-wsop-history-2003-recap}. Acesso em: 9 nov. 2026.
+
+MARTINS, Paulo; REIS, Luís Paulo; TEÓFILO, Luís. Poker vision: playing cards and chips identification based on image processing. In: IBERIAN CONFERENCE ON PATTERN RECOGNITION AND IMAGE ANALYSIS, 5., 2011, Las Palmas. \textbf{Pattern Recognition and Image Analysis}. Berlin: Springer, 2011. p. 436--443. DOI: \url{https://doi.org/10.1007/978-3-642-21257-4_54}.
+
+MAY, Jess. Final day --- WSOP 2003. \textbf{ISA-GUIDE}, 24 maio 2003. Disponível em: \url{https://www.isa-guide.de/english-news/final-day-wsop-2003/}. Acesso em: 9 nov. 2026.
+
+META PLATFORMS. \textbf{React Native: learn once, write anywhere}. [s.d.]. Disponível em: \url{https://reactnative.dev/}. Acesso em: 16 set. 2026.
+
+METROPOLIS, Nicholas; ULAM, Stanislaw. The Monte Carlo method. \textbf{Journal of the American Statistical Association}, v. 44, n. 247, p. 335--341, 1949. DOI: \url{https://doi.org/10.1080/01621459.1949.10483310}.
+
+MONTES, Nieves et al. Combining theory of mind and abductive reasoning in agent-oriented programming. \textbf{Autonomous Agents and Multi-Agent Systems}, v. 37, art. 36, 2023. DOI: \url{https://doi.org/10.1007/s10458-023-09613-w}.
+
+MORAV\v{C}ÍK, Matej et al. DeepStack: expert-level artificial intelligence in heads-up no-limit poker. \textbf{Science}, v. 356, n. 6337, p. 508--513, 2017. DOI: \url{https://doi.org/10.1126/science.aam6960}.
+
+NASH, John. Non-cooperative games. \textbf{Annals of Mathematics}, v. 54, n. 2, p. 286--295, 1951.
+
+OPENAI. \textbf{Codex}. [s.d.]. Disponível em: \url{https://openai.com/codex/}. Acesso em: 9 nov. 2026.
+
+POKERSTARS. \textbf{Poker hand rankings}. [s.d.]. Disponível em: \url{https://cms.rationalcdn.com/v3/assets/blteecf9626d9a38b03/blt9f1b71a3128ccd42/687de34de43f35e1c2c417d0/Poker_Hand_Rankings_Webpage_New_en-US.pdf}. Acesso em: 9 nov. 2026.
+
+RAO, Anand S. AgentSpeak(L): BDI agents speak out in a logical computable language. In: VAN DE VELDE, Walter; PERRAM, John W. (ed.). \textbf{Agents Breaking Away}. Berlin: Springer, 1996. p. 42--55. (Lecture Notes in Computer Science, v. 1038). DOI: \url{https://doi.org/10.1007/BFb0031845}.
+
+RAO, Anand S.; GEORGEFF, Michael P. BDI agents: from theory to practice. In: INTERNATIONAL CONFERENCE ON MULTI-AGENT SYSTEMS, 1., 1995, San Francisco. \textbf{Proceedings [...]}. Menlo Park: AAAI Press, 1995. p. 312--319. Disponível em: \url{https://cdn.aaai.org/ICMAS/1995/ICMAS95-042.pdf}. Acesso em: 8 nov. 2026.
+
+ROBERT, Christian P.; CASELLA, George. \textbf{Monte Carlo statistical methods}. 2. ed. New York: Springer, 2004.
+
+SILVER, David. \textbf{Deep Reinforcement Learning}. Google DeepMind, 17 jun. 2016. Disponível em: \url{https://deepmind.google/blog/deep-reinforcement-learning/}. Acesso em: 9 nov. 2026.
 
 SILVER, David et al. Mastering the game of Go with deep neural networks and tree search. \textbf{Nature}, v. 529, p. 484--489, 2016.
 
 SKLANSKY, David. \textbf{The Theory of Poker}. Henderson: Two Plus Two Publishing, 1999.
 
-META PLATFORMS. \textbf{React Native: learn once, write anywhere}. Disponível em: \url{https://reactnative.dev/}. Acesso em: 16 set. 2026.
+VASWANI, Ashish et al. Attention is all you need. In: \textbf{Advances in Neural Information Processing Systems}, v. 30, 2017. Disponível em: \url{https://arxiv.org/abs/1706.03762}. Acesso em: 9 nov. 2026.
 
-VON NEUMANN, John; MORGENSTERN, Oskar. \textbf{Theory of Games and Economic Behavior}. Princeton: Princeton University Press, 1944.
+WORLD SERIES OF POKER. \textbf{2012 WSOP Media Guide}. Las Vegas: World Series of Poker, 2012. Disponível em: \url{https://www.wsop.com/pdfs/reports/12101/2012%20WSOP%20Media%20Guide.pdf}. Acesso em: 9 nov. 2026.
 
-WOOLDRIDGE, Michael. \textbf{An Introduction to MultiAgent Systems}. 2. ed. Chichester: John Wiley \& Sons, 2009.
+ZAGRE JUNIOR, Robson. \textbf{Kitsune AI: uma arquitetura utilizando agente BDI e aprendizagem por reforço para jogar jogos de NES}. 2022. Trabalho de Conclusão de Curso (Graduação em Ciências da Computação) -- Universidade Federal de Santa Catarina, Florianópolis, 2022. Disponível em: \url{https://repositorio.ufsc.br/handle/123456789/237816}. Acesso em: 8 nov. 2026.
+
+ZINKEVICH, Martin; JOHANSON, Michael; BOWLING, Michael; PICCIONE, Carmelo. Regret minimization in games with incomplete information. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 21., 2007, Vancouver. \textbf{Advances in Neural Information Processing Systems 20}. Red Hook: Curran Associates, 2007. p. 1729--1736.
 \end{flushleft}
+
+\begin{apendicesenv}
+\partapendices
+\chapter{Código-fonte do protótipo}\label{ap:codigo}
+
+\input{apendice-codigo}
+\end{apendicesenv}
 
 \end{document}
